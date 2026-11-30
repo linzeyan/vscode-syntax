@@ -60,9 +60,9 @@ interface Selection {
 }
 
 // The tree's order and labels, and which of transform's routes poly offers:
-// not Browser Fingerprint, which would measure VSCode's Electron, nor Text
-// Diff, which the built-in compare does. tools/transform-assets.js fails the
-// build when the page no longer has one of these routes.
+// not Browser Fingerprint, which would measure VSCode's Electron.
+// tools/transform-assets.js fails the build when the page no longer has one of
+// these routes.
 const GROUPS: Group[] = require("./toolbox.json");
 
 const zh = () => /^zh-(tw|hant)/.test(vscode.env.language.toLowerCase());

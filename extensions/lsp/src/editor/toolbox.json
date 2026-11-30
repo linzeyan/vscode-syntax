@@ -62,6 +62,15 @@
         "enHint": "IPv4 and IPv6 CIDR, ranges and formats",
         "zhHint": "IPv4／IPv6 的 CIDR、範圍與格式",
         "input": true
+      },
+      {
+        "id": "converter-diff",
+        "icon": "diff",
+        "en": "Text Diff",
+        "zh": "文字比對",
+        "enHint": "Two texts side by side, the changed words marked",
+        "zhHint": "兩段文字並排比對，標出改動的字詞",
+        "input": true
       }
     ]
   },
