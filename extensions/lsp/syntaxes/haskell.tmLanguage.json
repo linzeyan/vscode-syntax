@@ -2147,8 +2147,7 @@
           "include": "#string_literal"
         },
         {
-          "match": "'[^']'",
-          "name": "invalid"
+          "include": "#char_literal"
         },
         {
           "include": "#type_application"
