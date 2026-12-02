@@ -6,15 +6,15 @@
     }
   },
   "microsoft/vscode": {
-    "sha": "1306698e328e5e531f5e632301d30020aa994eff",
+    "sha": "acadfee2289187c9a7cb5d7d975ec1215c433321",
     "files": {
       "extensions/swift/syntaxes/swift.tmLanguage.json": "acd12f33c06092e1",
-      "extensions/csharp/syntaxes/csharp.tmLanguage.json": "152d4586a2ddf518",
+      "extensions/csharp/syntaxes/csharp.tmLanguage.json": "5fb8e321eb9a961d",
       "extensions/lua/syntaxes/lua.tmLanguage.json": "df7f02454e0a284b",
-      "extensions/go/syntaxes/go.tmLanguage.json": "de8f2fa64ff273ec",
+      "extensions/go/syntaxes/go.tmLanguage.json": "bd69348f63e984ea",
       "extensions/cpp/syntaxes/c.tmLanguage.json": "9d0a305bc6595526",
-      "extensions/cpp/syntaxes/cpp.embedded.macro.tmLanguage.json": "a99612957109efeb",
-      "extensions/cpp/syntaxes/cpp.tmLanguage.json": "595766a3721e2ab8",
+      "extensions/cpp/syntaxes/cpp.embedded.macro.tmLanguage.json": "54d0a4de51e0ae23",
+      "extensions/cpp/syntaxes/cpp.tmLanguage.json": "f4b615b0e8be281a",
       "extensions/cpp/syntaxes/platform.tmLanguage.json": "9e73e3ecf009c624",
       "extensions/cpp/syntaxes/cuda-cpp.tmLanguage.json": "4dae61eeef3cebd9",
       "extensions/xml/syntaxes/xml.tmLanguage.json": "bb51c7b202f20254",
@@ -48,8 +48,8 @@
       "extensions/html/syntaxes/html-derivative.tmLanguage.json": "0d6495edf9edfb25",
       "extensions/python/syntaxes/MagicPython.tmLanguage.json": "ca981430eb3df004",
       "extensions/python/syntaxes/MagicRegExp.tmLanguage.json": "d44f8811521bd35e",
-      "extensions/java/syntaxes/java.tmLanguage.json": "7152b50446fc97b2",
-      "extensions/php/syntaxes/php.tmLanguage.json": "dea92689034f8780",
+      "extensions/java/syntaxes/java.tmLanguage.json": "d9aa80381e174f56",
+      "extensions/php/syntaxes/php.tmLanguage.json": "3cb4bd58ec0362d0",
       "extensions/php/syntaxes/html.tmLanguage.json": "4eec00e50017cd82",
       "extensions/ruby/syntaxes/ruby.tmLanguage.json": "050632ddb85d98e2",
       "extensions/powershell/syntaxes/powershell.tmLanguage.json": "86a0d7bdc6b8c665",
@@ -60,14 +60,14 @@
       "extensions/perl/syntaxes/perl6.tmLanguage.json": "29e4e23b69f780cf",
       "extensions/r/syntaxes/r.tmLanguage.json": "aeb268a3246e041b",
       "extensions/julia/syntaxes/julia.tmLanguage.json": "3bee1fdae1c51dc4",
-      "extensions/latex/syntaxes/TeX.tmLanguage.json": "de8ffe2d7122eeba",
-      "extensions/latex/syntaxes/LaTeX.tmLanguage.json": "c1a90ceb8ca799f6",
+      "extensions/latex/syntaxes/TeX.tmLanguage.json": "99b5d4b9caee4125",
+      "extensions/latex/syntaxes/LaTeX.tmLanguage.json": "5f754aeffac9756f",
       "extensions/latex/syntaxes/Bibtex.tmLanguage.json": "842fc61e06259016",
       "extensions/latex/syntaxes/markdown-latex-combined.tmLanguage.json": "3d096cd9160c9744",
-      "extensions/latex/syntaxes/cpp-grammar-bailout.tmLanguage.json": "a4dd8d3ab4b85901",
+      "extensions/latex/syntaxes/cpp-grammar-bailout.tmLanguage.json": "bfbc71bc04bee1c3",
       "extensions/markdown-math/syntaxes/md-math.tmLanguage.json": "5ee8e0c43738602f",
       "extensions/markdown-math/syntaxes/md-math-block.tmLanguage.json": "d920f686c8a0b34c",
-      "extensions/markdown-math/syntaxes/md-math-inline.tmLanguage.json": "338078e126e0f313",
+      "extensions/markdown-math/syntaxes/md-math-inline.tmLanguage.json": "da093c2166366976",
       "extensions/markdown-math/syntaxes/md-math-fence.tmLanguage.json": "af645bc670fa53d8",
       "extensions/objective-c/syntaxes/objective-c.tmLanguage.json": "6b65c883fb844ec6",
       "extensions/objective-c/syntaxes/objective-c++.tmLanguage.json": "c0d37e0275a1d9ef",
@@ -77,8 +77,8 @@
       "extensions/git-base/syntaxes/git-commit.tmLanguage.json": "ab22b2dab5076daf",
       "extensions/git-base/syntaxes/git-rebase.tmLanguage.json": "3c45cc21be0af9a5",
       "extensions/git-base/syntaxes/ignore.tmLanguage.json": "1a3ed223e92899c4",
-      "extensions/log/syntaxes/log.tmLanguage.json": "a54e1e87d5f7264b",
-      "extensions/dart/syntaxes/dart.tmLanguage.json": "307e24043abca176",
+      "extensions/log/syntaxes/log.tmLanguage.json": "297c31885549d43b",
+      "extensions/dart/syntaxes/dart.tmLanguage.json": "7d60cd01da1c706f",
       "extensions/groovy/syntaxes/groovy.tmLanguage.json": "7e61dc6646a8e931",
       "extensions/clojure/syntaxes/clojure.tmLanguage.json": "0ba6a4b3e022af12",
       "extensions/coffeescript/syntaxes/coffeescript.tmLanguage.json": "097c4da7143a2e71",
@@ -86,7 +86,7 @@
       "extensions/vb/syntaxes/asp-vb-net.tmLanguage.json": "d507207ef0bbdca5",
       "extensions/hlsl/syntaxes/hlsl.tmLanguage.json": "8b122d67bdae6bbd",
       "extensions/shaderlab/syntaxes/shaderlab.tmLanguage.json": "56faa4d5de6eda07",
-      "extensions/razor/syntaxes/cshtml.tmLanguage.json": "bb8e60362084de6b",
+      "extensions/razor/syntaxes/cshtml.tmLanguage.json": "051dd8e80b3abd2d",
       "extensions/restructuredtext/syntaxes/rst.tmLanguage.json": "9ec7e7ec40cb50d7",
       "extensions/prompt-basics/syntaxes/prompt.tmLanguage.json": "be756e8792823908"
     },
@@ -427,13 +427,13 @@
     }
   },
   "sveltejs/language-tools": {
-    "sha": "e980054bc66ecc0f6a5fd9b7e229baef3882fbf2",
+    "sha": "b04d574bcc932b9bb8b3c08908d9ab2ab8a2aed4",
     "files": {
       "packages/svelte-vscode/syntaxes/svelte.tmLanguage.src.yaml": "0c40ce3a54793da2"
     }
   },
   "graphql/graphiql": {
-    "sha": "eeaa50e4085aa19de328da253834aef204f07324",
+    "sha": "7a6311da0c617e7d2759b59036442c6ef26ced3d",
     "files": {
       "packages/vscode-graphql-syntax/grammars/graphql.json": "163350abd98686f1",
       "packages/vscode-graphql-syntax/grammars/graphql.js.json": "4269c1a350282898",
@@ -449,7 +449,7 @@
     }
   },
   "vuejs/language-tools": {
-    "sha": "c59f9908b4912ee20141b53a99b1ce485bff0dc7",
+    "sha": "2c4c8b27a5f911010add44c06e5d836b6d0a5369",
     "contributes": {
       "text.html.vue": {
         "embeddedLanguages": {
@@ -544,9 +544,9 @@
     }
   },
   "microsoft/vscode-cmake-tools": {
-    "sha": "e0969b894e56d8ea5e6641d48a82e5ba3babcc38",
+    "sha": "c757bfc851ca01d18601b64178ea40190e72d5d1",
     "files": {
-      "syntaxes/CMake.tmLanguage.json": "97a1a711279fdabe",
+      "syntaxes/CMake.tmLanguage.json": "7cfbce4edfdd0bb3",
       "syntaxes/CMakeCache.tmLanguage.json": "fbbfecaf5ba5584b"
     }
   },
@@ -621,7 +621,7 @@
     }
   },
   "elixir-lang/elixir-tmbundle": {
-    "sha": "eb63f1a5da138634cff0caf3d777ba147b47670d",
+    "sha": "2b5739d5bb22cab32cd0bc5657b41bd694ad92c0",
     "files": {
       "Syntaxes/Elixir.tmLanguage": "12a7045829d66d42"
     }
@@ -633,9 +633,9 @@
     }
   },
   "justusadam/language-haskell": {
-    "sha": "28d1986362cba0d9d37209c5ab15cd89920201b6",
+    "sha": "36c48222a4b6d09ff7b7747fbf7f06f14a1d3046",
     "files": {
-      "syntaxes/haskell.YAML-tmLanguage": "94a43000df8c49d6",
+      "syntaxes/haskell.YAML-tmLanguage": "d3c831f3e14b61a1",
       "syntaxes/codeblock-haskell.json": "4db0bba35b150b18",
       "syntaxes/cabal.YAML-tmLanguage": "7883b534046119af",
       "syntaxes/codeblock-cabal.json": "f4e6b9e35780b90e"
@@ -654,7 +654,7 @@
     }
   },
   "ocamllabs/vscode-ocaml-platform": {
-    "sha": "4f5c9477096b002a0440ff6c4eadf375e88664c3",
+    "sha": "1513bae609b8411a2e0c0268f73f6d995954ef43",
     "files": {
       "syntaxes/ocaml.json": "9feef32bae7a404b",
       "syntaxes/ocaml-markdown-codeblock.json": "d39e8739966911d3",
@@ -672,10 +672,10 @@
     }
   },
   "samuelcolvin/jinjahtml-vscode": {
-    "sha": "d8daf5fd43941deec8803be2335b35922e3e1eeb",
+    "sha": "ac0eede7492eabb7c66d0e1be48491c761be704a",
     "files": {
-      "syntaxes/jinja.tmLanguage.json": "4eec232c4d6d39e0",
-      "syntaxes/jinja-html.tmLanguage.json": "5953337542b3e603",
+      "syntaxes/jinja.tmLanguage.json": "8755df0448240127",
+      "syntaxes/jinja-html.tmLanguage.json": "617824c782a7da50",
       "syntaxes/jinja-yaml.tmLanguage.json": "cac7540730facf3b",
       "syntaxes/jinja-json.tmLanguage.json": "ca96c7940d773c34",
       "syntaxes/jinja-toml.tmLanguage.json": "1184450fbcf3a7a8",
@@ -693,7 +693,7 @@
     }
   },
   "software-mansion/vscode-cairo": {
-    "sha": "fc66d5aaf6eb2b29816c9bb869d78f06bd8647fc",
+    "sha": "adcc32c1963b6e563e5a36280bc74626df864e30",
     "files": {
       "syntaxes/cairo.tmLanguage.json": "3d4491dbaa543907"
     }
@@ -705,7 +705,7 @@
     }
   },
   "mattmeyers/vscode-dbml": {
-    "sha": "c4497752a4acc51aff53fe9fd688e4ca867e4bae",
+    "sha": "2898d22871e9580a8afa672a68d5be7c9ee4dbe7",
     "files": {
       "syntaxes/dbml.tmLanguage.json": "be2e1411fb89d36c",
       "snippets/dbml.json": "53071bf639fa26b3"
