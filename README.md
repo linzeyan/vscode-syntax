@@ -518,7 +518,18 @@ code --uninstall-extension ricky.poly-syntax
 
 ### 只要 CLI
 
-不必裝 extension。macOS／Linux：
+不必裝 extension。用 Homebrew（macOS、Linux）或 Scoop（Windows）：
+
+```sh
+brew install linzeyan/tools/poly
+```
+
+```powershell
+scoop bucket add linzeyan https://github.com/linzeyan/homebrew-tools
+scoop install linzeyan/poly
+```
+
+或用安裝腳本。macOS／Linux：
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/linzeyan/vscode-syntax/main/install.sh | sh

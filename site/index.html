@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poly — 一個 extension、一個 CLI，取代整排語言外掛</title>
+<meta name="description" content="Poly 用一個 VSCode extension 加一個 CLI，取代為各語言 highlight、lint、format 安裝的一大堆 extension。編輯器與 CI 共用同一個 binary、同一份設定。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Poly — 一個 extension、一個 CLI，取代整排語言外掛">
+<meta property="og:description" content="編輯器與 CI 共用同一個 binary、同一份設定，本機存檔跟 pipeline 的結果一定一致。">
+<meta property="og:url" content="https://linzeyan.github.io/vscode-syntax/">
+<meta property="og:image" content="https://linzeyan.github.io/vscode-syntax/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root {
+  --bg: #F3F2FA;
+  --surface: #FFFFFF;
+  --ink: #1B1840;
+  --muted: #5A5882;
+  --rule: #D9D7EE;
+  --code: #E9E7F7;
+  --accent: #4B3FD6;
+  --accent-ink: #FFFFFF;
+  --gone: #8F8DB3;
+  --kept-bg: #E3E0FB;
+  --ok: #0B7A5A;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F0D24;
+    --surface: #17143A;
+    --ink: #ECEBFA;
+    --muted: #A5A3CC;
+    --rule: #2B2860;
+    --code: #0A0919;
+    --accent: #9A90FF;
+    --accent-ink: #0F0D24;
+    --gone: #7F7CAD;
+    --kept-bg: #26226B;
+    --ok: #4FD6A5;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+code, pre { font-family: var(--mono); font-size: 0.875rem; }
+p code, li code, td code { background: var(--code); padding: 0.1em 0.38em; border-radius: 5px; overflow-wrap: anywhere; }
+pre {
+  margin: 0;
+  background: var(--code);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  line-height: 1.65;
+  tab-size: 2;
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.2; }
+p, li { text-wrap: pretty; }
+.install, .stepbody, .stack { grid-template-columns: minmax(0, 1fr); }
+.hero > *, .grid > *, .split > *, .step > *, .same > * { min-width: 0; }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; padding: 1rem 0; }
+.brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+@media (prefers-color-scheme: dark) { .brand img { outline-color: oklch(1 0 0 / 0.1); } }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; list-style: none; margin: 0; padding: 0; }
+nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; display: inline-flex; align-items: center; min-height: 44px; }
+nav a:hover { color: var(--ink); }
+
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; padding: 3rem 0 4.5rem; }
+.eyebrow { font: 500 0.8125rem var(--mono); color: var(--muted); letter-spacing: 0.03em; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); word-break: keep-all; overflow-wrap: anywhere; font-weight: 850; letter-spacing: -0.03em; line-height: 1.08; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { color: var(--muted); font-size: 1.15rem; max-width: 34rem; margin: 1.4rem 0 2rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.3rem; border-radius: 10px;
+  font-weight: 650; text-decoration: none; border: 1px solid var(--rule); color: var(--ink); background: var(--surface);
+  transition-property: scale, background-color, border-color; transition-duration: 0.15s; transition-timing-function: ease-out;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { scale: 0.96; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { background: var(--accent); filter: brightness(1.08); }
+
+.pane { background: var(--surface); border-radius: 16px; padding: 0.5rem; box-shadow: 0 0 0 1px var(--rule), 0 1px 2px oklch(0.3 0.1 280 / 0.06), 0 12px 32px -12px oklch(0.3 0.1 280 / 0.25); }
+.pane-head { font: 600 0.75rem var(--mono); letter-spacing: 0.08em; color: var(--muted); padding: 0.7rem 0.9rem 0.5rem; display: flex; justify-content: space-between; }
+.pane ul { list-style: none; margin: 0; padding: 0; }
+.pane li { display: flex; align-items: center; gap: 0.7rem; padding: 0.42rem 0.9rem; border-radius: 10px; font-family: var(--mono); font-size: 0.8125rem; color: var(--gone); }
+.pane li s { text-decoration-thickness: 1.5px; text-decoration-color: var(--gone); }
+.pane li::before { content: "×"; width: 1rem; text-align: center; color: var(--gone); }
+.pane li.kept {
+  background: var(--kept-bg); color: var(--ink); font-family: var(--sans); font-weight: 700; font-size: 1rem; padding: 0.8rem 0.9rem; margin-top: 0.4rem;
+}
+.pane li.kept::before { content: ""; width: 28px; height: 28px; background: url(icon.svg) center/contain no-repeat; border-radius: 7px; }
+.pane li.kept span { margin-left: auto; font: 500 0.75rem var(--mono); color: var(--ok); }
+
+section { padding: 3.5rem 0; border-top: 1px solid var(--rule); }
+.sec-head { max-width: 46rem; margin-bottom: 2.25rem; }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; }
+.sec-head p { color: var(--muted); margin: 0.9rem 0 0; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.card { background: var(--surface); border-radius: 14px; padding: 1.4rem; box-shadow: 0 0 0 1px var(--rule); }
+.card p { color: var(--muted); margin: 0.6rem 0 0; font-size: 1rem; }
+.card .tag { font: 500 0.75rem var(--mono); color: var(--accent); margin: 0 0 0.6rem; display: block; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.split .card ul { margin: 0.8rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 1rem; }
+.split .card li { margin: 0.35rem 0; }
+.split .card h3 code { background: none; padding: 0; font-size: 1.1rem; color: var(--accent); }
+
+.same { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.node { background: var(--surface); box-shadow: 0 0 0 1px var(--rule); border-radius: 12px; padding: 0.9rem 1.1rem; font: 500 0.875rem var(--mono); text-align: center; }
+.node.core { background: var(--accent); color: var(--accent-ink); box-shadow: none; font-weight: 700; padding: 1.2rem 1.6rem; }
+.arrows { font: 500 0.8125rem var(--mono); color: var(--muted); }
+.stack { display: grid; gap: 0.6rem; }
+
+.langs { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.langs li { font: 500 0.8125rem var(--mono); background: var(--surface); box-shadow: 0 0 0 1px var(--rule); border-radius: 999px; padding: 0.3rem 0.8rem; }
+.note { color: var(--muted); font-size: 0.95rem; margin: 1.25rem 0 0; max-width: 46rem; }
+
+.install { display: grid; gap: 1.5rem; }
+.step { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; align-items: start; }
+.step h3 { padding-top: 0.2rem; }
+.step h3 small { display: block; font-weight: 400; color: var(--muted); font-size: 0.875rem; margin-top: 0.2rem; }
+.stepbody { display: grid; gap: 0.8rem; min-width: 0; }
+.stepbody p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--ink); }
+
+@media (max-width: 62rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 1.5rem; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 44rem) {
+  body { font-size: 1rem; }
+  .grid, .split, .same { grid-template-columns: minmax(0, 1fr); }
+  .arrows { text-align: center; }
+  .step { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  section { padding: 2.5rem 0; }
+  .cta .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="icon.png" width="36" height="36" alt="">Poly</a>
+    <nav aria-label="頁面章節">
+      <ul>
+        <li><a href="#features">功能</a></li>
+        <li><a href="#languages">語言</a></li>
+        <li><a href="#install">安裝</a></li>
+        <li><a href="#ci">CI</a></li>
+        <li><a href="https://github.com/linzeyan/vscode-syntax">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">poly-lsp &middot; poly &middot; v0.21.10</p>
+        <h1>一個 extension，<br>取代<em>整排</em>語言外掛。</h1>
+        <p class="lede">為了各語言的 highlight、lint、format 裝了一大堆 extension？Poly 用一個 VSCode extension 加一個 CLI 取代它們。編輯器與 CI 共用同一個 binary、同一份設定，本機存檔跟 pipeline 的結果一定一致。</p>
+        <div class="cta">
+          <a class="btn primary" href="#install">安裝</a>
+          <a class="btn" href="https://github.com/linzeyan/vscode-syntax/releases/latest">下載最新 release</a>
+        </div>
+      </div>
+
+      <div class="pane" role="img" aria-label="Poly 取代的 extension 清單：cipchk.zh-hans-tt-hant-vscode、huacnlee.autocorrect、usernamehw.errorlens、jebbs.plantuml 等，全部由 poly-lsp 一個取代">
+        <div class="pane-head" aria-hidden="true"><span>EXTENSIONS</span><span>取代了</span></div>
+        <ul aria-hidden="true">
+          <li style="--i:0"><s>usernamehw.errorlens</s></li>
+          <li style="--i:1"><s>mhutchie.git-graph</s></li>
+          <li style="--i:2"><s>formulahendry.code-runner</s></li>
+          <li style="--i:3"><s>jebbs.plantuml</s></li>
+          <li style="--i:4"><s>marp-team.marp-vscode</s></li>
+          <li style="--i:5"><s>yzane.markdown-pdf</s></li>
+          <li style="--i:6"><s>adpyke.codesnap</s></li>
+          <li style="--i:7"><s>huacnlee.autocorrect</s></li>
+          <li style="--i:8"><s>arjun.swagger-viewer</s></li>
+          <li style="--i:9"><s>pomdtr.excalidraw-editor</s></li>
+          <li style="--i:10"><s>RandomFractalsInc.vscode-data-preview</s></li>
+          <li style="--i:11"><s>mushan.vscode-paste-image</s></li>
+          <li style="--i:12"><s>cipchk.zh-hans-tt-hant-vscode</s></li>
+          <li class="kept" style="--i:13">poly-lsp<span>1 個就夠</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="sec-head">
+        <h2>編輯器裡的一切，CLI 裡也有</h2>
+        <p>兩個產出物各管一半，格式化與 lint 走同一個引擎。</p>
+      </div>
+      <div class="split">
+        <div class="card">
+          <h3><code>poly-lsp</code></h3>
+          <ul>
+            <li>多語言 syntax highlighting，接管全部 VSCode 內建語言文法</li>
+            <li>存檔即時 lint、format，Format Selection 只動選取範圍</li>
+            <li>專案有 <code>.editorconfig</code> 就直接沿用</li>
+            <li>編輯器便利功能預設全關，需要才打開</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><code>poly</code></h3>
+          <ul>
+            <li>單一 binary CLI，供 CI、pre-commit、終端批次使用</li>
+            <li><code>poly fmt</code>、<code>poly check</code>、<code>poly deadcode</code></li>
+            <li>內嵌引擎免安裝、離線可用；外部工具受管下載並驗 sha256</li>
+            <li>偵測到專案的 biome、prettier、eslint、rustfmt 就用它們</li>
+          </ul>
+        </div>
+      </div>
+      <div class="same" aria-label="編輯器與 CI 共用同一個 binary">
+        <div class="stack"><div class="node">VSCode 存檔</div><div class="node">終端機</div></div>
+        <div class="node core">同一個 poly binary<br>同一份 poly.toml</div>
+        <div class="stack"><div class="node">CI pipeline</div><div class="node">pre-commit</div></div>
+      </div>
+    </section>
+
+    <section id="more">
+      <div class="sec-head">
+        <h2>順手取代的其他外掛</h2>
+        <p>以下都在 poly-lsp 裡，設定放在 <code>poly.*</code>，名稱同原本的 extension；原 extension 還裝著時 poly 讓開。</p>
+      </div>
+      <div class="grid">
+        <div class="card"><span class="tag">usernamehw.errorlens</span><h3>Error Lens</h3><p>問題訊息寫在那一行的行尾，整行依嚴重度上色。</p></div>
+        <div class="card"><span class="tag">mhutchie.git-graph</span><h3>Git History</h3><p>所有分支、tag 與 stash 畫成一張圖，可看單一檔案或資料夾的歷史。</p></div>
+        <div class="card"><span class="tag">formulahendry.code-runner</span><h3>Code Runner</h3><p>執行目前的檔案或選取的程式碼，結果在輸出面板。</p></div>
+        <div class="card"><span class="tag">jebbs.plantuml</span><h3>PlantUML</h3><p>旁邊預覽、匯出 12 種格式，另有補全與檢查。</p></div>
+        <div class="card"><span class="tag">marp-team.marp-vscode</span><h3>Marp 投影片</h3><p>預覽、directive 補全，匯出 HTML、PDF、PPTX、圖片。</p></div>
+        <div class="card"><span class="tag">yzane.markdown-pdf</span><h3>Markdown 匯出</h3><p>匯出 PDF、HTML、PNG、JPEG，支援 KaTeX、PlantUML、mermaid。</p></div>
+        <div class="card"><span class="tag">huacnlee.autocorrect</span><h3>AutoCorrect</h3><p>中日韓文字與英數之間補空白、全半形標點、詞彙拼寫。</p></div>
+        <div class="card"><span class="tag">cipchk.zh-hans-tt-hant-vscode</span><h3>簡繁轉換</h3><p>OpenCC 詞組字典，含台灣用詞版本，一次 undo 復原。</p></div>
+        <div class="card"><span class="tag">arjun.swagger-viewer</span><h3>Swagger 預覽</h3><p>Swagger 2.0 與 OpenAPI 3 在旁邊預覽，打字時跟著更新。</p></div>
+      </div>
+      <p class="note">另有 Excalidraw、CodeSnap、貼上圖片、資料預覽、工具箱、跨檔案 next／previous change、引用與實作 CodeLens 等，完整清單見 <a href="https://github.com/linzeyan/vscode-syntax#readme">README</a>。</p>
+    </section>
+
+    <section id="languages">
+      <div class="sec-head">
+        <h2>現有的 color theme 直接生效</h2>
+        <p>接管 49 個 VSCode 內建語言，另加 49 個內建沒有的語言。輸出標準 TextMate scope，不自帶配色；文法一律以 pinned commit 從上游同步，不手改。</p>
+      </div>
+      <ul class="langs" aria-label="內建沒有、由 Poly 加入的語言（部分）">
+        <li>HCL / Terraform</li><li>nginx</li><li>zig</li><li>dotenv</li><li>protobuf</li><li>mermaid</li><li>caddyfile</li><li>systemd unit</li><li>jsonnet</li><li>just</li><li>nix</li><li>cabal</li><li>dune</li><li>ssh_config</li><li>Solidity</li><li>Cairo</li><li>Vyper</li><li>DBML</li><li>PlantUML</li><li>CSV / TSV rainbow</li>
+      </ul>
+      <p class="note">格式化與 lint 的內嵌引擎涵蓋 TypeScript／JavaScript、JSON、Markdown、TOML、YAML、CSS／SCSS／LESS、HTML／Vue／Svelte／Astro、Python（ruff）、SQL、XML、GraphQL、Dockerfile、Lua、PHP、Protobuf、PowerShell；shellcheck、shfmt、actionlint、tflint、gofumpt、golangci-lint、swiftlint 等外部工具由 poly 受管下載。</p>
+    </section>
+
+    <section id="install">
+      <div class="sec-head">
+        <h2>安裝</h2>
+        <p>需要 VSCode 1.85 以上。poly 不在 Marketplace 上，從 Releases 下載 VSIX。</p>
+      </div>
+      <div class="install">
+        <div class="step">
+          <h3>VSCode extension<small>poly-lsp</small></h3>
+          <div class="stepbody">
+            <p>從 <a href="https://github.com/linzeyan/vscode-syntax/releases/latest">Releases</a> 下載 <code>poly-lsp-&lt;平台&gt;-&lt;版本&gt;.vsix</code>，要挑對平台：<code>darwin-arm64</code>（Apple Silicon）、<code>win32-x64</code>、<code>linux-x64</code>（WSL 也用這個）。側邊欄 Extensions → 右上角 <code>...</code> → <strong>Install from VSIX...</strong> → 選檔案 → 重新載入視窗。或用命令列：</p>
+<pre><code>code --install-extension poly-lsp-darwin-arm64-0.21.10.vsix</code></pre>
+            <p>之後的版本由 extension 自己下載安裝。不想自動更新就關掉 <code>poly.updateCheck.enabled</code>。</p>
+          </div>
+        </div>
+        <div class="step">
+          <h3>只要 CLI<small>Homebrew／Scoop</small></h3>
+          <div class="stepbody">
+<pre><code>brew install linzeyan/tools/poly</code></pre>
+<pre><code>scoop bucket add linzeyan https://github.com/linzeyan/homebrew-tools
+scoop install linzeyan/poly</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <h3>只要 CLI<small>macOS／Linux</small></h3>
+          <div class="stepbody">
+<pre><code>curl -fsSL https://raw.githubusercontent.com/linzeyan/vscode-syntax/main/install.sh | sh</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <h3>只要 CLI<small>Windows（PowerShell）</small></h3>
+          <div class="stepbody">
+<pre><code>irm https://raw.githubusercontent.com/linzeyan/vscode-syntax/main/install.ps1 | iex</code></pre>
+            <p>腳本挑對平台、對 <code>SHA256SUMS</code> 驗 sha256、把 binary 放進 <code>~/.local/bin</code>（Windows 是 <code>%LOCALAPPDATA%\Programs\poly</code>，並寫進使用者 PATH）。要換位置或釘版本就設環境變數：</p>
+<pre><code>POLY_VERSION=0.21.10 POLY_INSTALL_DIR=~/bin sh install.sh</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <h3>驗證裝好了<small>任何平台</small></h3>
+          <div class="stepbody">
+<pre><code>poly tools          # 列出每個外部工具解析到哪裡
+poly fmt --check .  # 對整個 repo 做 dry-run</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ci">
+      <div class="sec-head">
+        <h2>在 CI、容器與 pre-commit 裡用</h2>
+        <p>同一個 binary，所以本機綠就是 CI 綠。</p>
+      </div>
+      <div class="install">
+        <div class="step">
+          <h3>GitHub Actions<small>linzeyan/vscode-syntax</small></h3>
+          <div class="stepbody">
+<pre><code>- uses: linzeyan/vscode-syntax@v0
+- run: poly check --strict .</code></pre>
+            <p><code>@v0</code> 會跟著最新的 release 走。要釘死版本就寫 <code>with: { version: "0.21.10" }</code>——poly 會改寫檔案，所以新版本自己跑進來有可能把綠的分支變紅。Action 會對 <code>SHA256SUMS</code> 驗 sha256，並快取 poly 之後會下載的外部 linter。</p>
+          </div>
+        </div>
+        <div class="step">
+          <h3>容器<small>linux/amd64、arm64</small></h3>
+          <div class="stepbody">
+<pre><code>docker run --rm -v "$PWD:/work" ghcr.io/linzeyan/poly check --strict .</code></pre>
+            <p>image 不含任何語言 toolchain，只含 poly 自己會下載的那些 linter。</p>
+          </div>
+        </div>
+        <div class="step">
+          <h3>pre-commit<small>.git/hooks/pre-commit</small></h3>
+          <div class="stepbody">
+<pre><code>#!/bin/sh
+poly fmt --check --changed || {
+  echo "run: poly fmt --changed" >&2
+  exit 1
+}
+poly check --changed --strict</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <h3>CLI 用法<small>常用指令</small></h3>
+          <div class="stepbody">
+<pre><code>poly fmt &lt;paths...&gt;            # 就地格式化
+poly fmt --check &lt;paths...&gt;    # 只回報，不改檔（CI 用）
+poly check &lt;paths...&gt;          # 跑 lint
+poly check --strict &lt;paths...&gt; # 工具缺席時視為錯誤，而不是跳過（fmt 也吃）
+poly fmt --changed             # 只處理 git 變更的檔案（pre-commit 用）</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Poly v0.21.10</span>
+    <span><a href="https://github.com/linzeyan/vscode-syntax">GitHub</a> &middot; <a href="https://github.com/linzeyan/vscode-syntax/releases/latest">Releases</a> &middot; <a href="https://github.com/linzeyan/vscode-syntax#readme">README</a></span>
+  </div>
+</footer>
+</body>
+</html>
