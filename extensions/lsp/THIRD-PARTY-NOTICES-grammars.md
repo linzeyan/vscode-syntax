@@ -7,7 +7,7 @@ unmodified, and its line names the commit that is its Source Code Form.
 
 - https://github.com/dustypomerleau/rust-syntax (MIT) @ 88604ff85fd2
   files: rust.tmLanguage.json
-- https://github.com/microsoft/vscode (MIT) @ 1306698e328e
+- https://github.com/microsoft/vscode (MIT) @ acadfee22891
   files: asp-vb-net.tmLanguage.json, batchfile.tmLanguage.json, bibtex.tmLanguage.json, c.tmLanguage.json, clojure.tmLanguage.json, coffeescript.tmLanguage.json, cpp-grammar-bailout.tmLanguage.json, cpp.embedded.macro.tmLanguage.json, cpp.tmLanguage.json, csharp.tmLanguage.json, cshtml.tmLanguage.json, css.tmLanguage.json, cuda-cpp.tmLanguage.json, dart.tmLanguage.json, diff.tmLanguage.json, docker.tmLanguage.json, fsharp.tmLanguage.json, git-commit.tmLanguage.json, git-rebase.tmLanguage.json, go.tmLanguage.json, groovy.tmLanguage.json, handlebars.tmLanguage.json, hlsl.tmLanguage.json, html-derivative.tmLanguage.json, html.tmLanguage.json, ignore.tmLanguage.json, ini.tmLanguage.json, java.tmLanguage.json, javascript.regexp.tmLanguage.json, javascript.tmLanguage.json, javascriptreact.tmLanguage.json, jsdoc.js.injection.tmLanguage.json, jsdoc.ts.injection.tmLanguage.json, json.tmLanguage.json, jsonc.tmLanguage.json, jsonl.tmLanguage.json, julia.tmLanguage.json, latex.tmLanguage.json, less.tmLanguage.json, log.tmLanguage.json, lua.tmLanguage.json, make.tmLanguage.json, markdown-latex-combined.tmLanguage.json, markdown.tmLanguage.json, md-math-block.tmLanguage.json, md-math-fence.tmLanguage.json, md-math-inline.tmLanguage.json, md-math.tmLanguage.json, objective-c++.tmLanguage.json, objective-c.tmLanguage.json, perl.tmLanguage.json, perl6.tmLanguage.json, php-html.tmLanguage.json, php.tmLanguage.json, platform.tmLanguage.json, powershell.tmLanguage.json, prompt.tmLanguage.json, pug.tmLanguage.json, python.regexp.tmLanguage.json, python.tmLanguage.json, r.tmLanguage.json, rst.tmLanguage.json, ruby.tmLanguage.json, sassdoc.tmLanguage.json, scss.tmLanguage.json, shaderlab.tmLanguage.json, shell-unix-bash.tmLanguage.json, snippets.tmLanguage.json, sql.tmLanguage.json, swift.tmLanguage.json, tex.tmLanguage.json, typescript.tmLanguage.json, typescriptreact.tmLanguage.json, xml.tmLanguage.json, xsl.tmLanguage.json, yaml-1.0.tmLanguage.json, yaml-1.1.tmLanguage.json, yaml-1.2.tmLanguage.json, yaml-1.3.tmLanguage.json, yaml-embedded.tmLanguage.json, yaml.tmLanguage.json
 - https://github.com/hashicorp/syntax (MPL-2.0) @ 956f4991da90 — source https://github.com/hashicorp/syntax/tree/956f4991da9046c48ad0c97ecbf1422d4552d6ab (https://mozilla.org/MPL/2.0/)
   files: hcl.tmLanguage.json, terraform.tmLanguage.json
@@ -25,15 +25,15 @@ unmodified, and its line names the commit that is its Source Code Form.
   files: proto3.codeblock.json, proto3.tmLanguage.json
 - https://github.com/bpruitt-goddard/vscode-mermaid-syntax-highlight (MIT) @ unpinned
   files: mermaid.markdown.tmLanguage.json, mermaid.tmLanguage.json
-- https://github.com/sveltejs/language-tools (MIT) @ e980054bc66e
+- https://github.com/sveltejs/language-tools (MIT) @ b04d574bcc93
   files: svelte.tmLanguage.json
-- https://github.com/graphql/graphiql (MIT) @ eeaa50e4085a
+- https://github.com/graphql/graphiql (MIT) @ 7a6311da0c61
   files: graphql.js.tmLanguage.json, graphql.markdown.codeblock.tmLanguage.json, graphql.python.tmLanguage.json, graphql.tmLanguage.json
-- https://github.com/vuejs/language-tools (MIT) @ c59f9908b491
+- https://github.com/vuejs/language-tools (MIT) @ 2c4c8b27a5f9
   files: vue-directives.tmLanguage.json, vue-interpolations.tmLanguage.json, vue-markdown.tmLanguage.json, vue-sfc-script-leading-operator-fix.tmLanguage.json, vue-sfc-style-variable-injection.tmLanguage.json, vue.tmLanguage.json
 - https://github.com/fwcd/vscode-kotlin (MIT) @ 4a7c15387548
   files: kotlin-markdown.tmLanguage.json, kotlin.tmLanguage.json
-- https://github.com/microsoft/vscode-cmake-tools (MIT) @ e0969b894e56
+- https://github.com/microsoft/vscode-cmake-tools (MIT) @ c757bfc851ca
   files: cmake.tmLanguage.json, cmakecache.tmLanguage.json
 - https://github.com/grafana/vscode-jsonnet (Apache-2.0) @ 3870b0259b75
   files: jsonnet.tmLanguage.json
@@ -49,23 +49,23 @@ unmodified, and its line names the commit that is its Source Code Form.
   files: scala.tmLanguage.json
 - https://github.com/mrmlnc/vscode-apache (MIT) @ 0585b0bb3d39
   files: apache.tmLanguage.json
-- https://github.com/elixir-lang/elixir-tmbundle (Apache-2.0) @ eb63f1a5da13
+- https://github.com/elixir-lang/elixir-tmbundle (Apache-2.0) @ 2b5739d5bb22
   files: elixir.tmLanguage.json
 - https://github.com/erlang-ls/grammar (Apache-2.0) @ 49f7a9ab6a69
   files: erlang.tmLanguage.json
-- https://github.com/justusadam/language-haskell (BSD-3-Clause) @ 28d1986362cb
+- https://github.com/justusadam/language-haskell (BSD-3-Clause) @ 36c48222a4b6
   files: cabal-markdown.tmLanguage.json, cabal.tmLanguage.json, haskell-markdown.tmLanguage.json, haskell.tmLanguage.json
-- https://github.com/ocamllabs/vscode-ocaml-platform (ISC) @ 4f5c9477096b
+- https://github.com/ocamllabs/vscode-ocaml-platform (ISC) @ 1513bae609b8
   files: dune-project.tmLanguage.json, dune.tmLanguage.json, ocaml-interface.tmLanguage.json, ocaml-markdown.tmLanguage.json, ocaml.tmLanguage.json, opam.tmLanguage.json
-- https://github.com/samuelcolvin/jinjahtml-vscode (MIT) @ d8daf5fd4394
+- https://github.com/samuelcolvin/jinjahtml-vscode (MIT) @ ac0eede7492e
   files: jinja-dockerfile.tmLanguage.json, jinja-html.tmLanguage.json, jinja-json.tmLanguage.json, jinja-nginx.tmLanguage.json, jinja-py.tmLanguage.json, jinja-shell.tmLanguage.json, jinja-sql.tmLanguage.json, jinja-toml.tmLanguage.json, jinja-yaml.tmLanguage.json, jinja.tmLanguage.json
 - https://github.com/juanfranblanco/vscode-solidity (MIT) @ 3757fdb6e9bd
   files: solidity.tmLanguage.json
-- https://github.com/software-mansion/vscode-cairo (Apache-2.0) @ fc66d5aaf6eb
+- https://github.com/software-mansion/vscode-cairo (Apache-2.0) @ adcc32c1963b
   files: cairo.tmLanguage.json
 - https://github.com/vyperlang/vscode-vyper (MIT) @ 8cb5090a7ce5
   files: vyper.tmLanguage.json
-- https://github.com/mattmeyers/vscode-dbml (MIT) @ c4497752a4ac
+- https://github.com/mattmeyers/vscode-dbml (MIT) @ 2898d22871e9
   files: dbml.tmLanguage.json
   snippets (MIT): dbml.json
 - https://github.com/qjebbs/vscode-plantuml (MIT) @ 7bc1758ed73d
@@ -106,7 +106,7 @@ SOFTWARE.
 
 ### microsoft/vscode
 
-From https://github.com/microsoft/vscode/blob/1306698e328e5e531f5e632301d30020aa994eff/LICENSE.txt
+From https://github.com/microsoft/vscode/blob/acadfee2289187c9a7cb5d7d975ec1215c433321/LICENSE.txt
 
 ```text
 MIT License
@@ -132,7 +132,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-From https://github.com/microsoft/vscode/blob/1306698e328e5e531f5e632301d30020aa994eff/ThirdPartyNotices.txt
+From https://github.com/microsoft/vscode/blob/acadfee2289187c9a7cb5d7d975ec1215c433321/ThirdPartyNotices.txt
 
 ```text
 NOTICES
@@ -4160,7 +4160,7 @@ SOFTWARE.
 
 ### sveltejs/language-tools
 
-From https://github.com/sveltejs/language-tools/blob/e980054bc66ecc0f6a5fd9b7e229baef3882fbf2/LICENSE
+From https://github.com/sveltejs/language-tools/blob/b04d574bcc932b9bb8b3c08908d9ab2ab8a2aed4/LICENSE
 
 ```text
 Copyright (c) 2020-Present [these people](https://github.com/sveltejs/language-tools/graphs/contributors)
@@ -4174,7 +4174,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### graphql/graphiql
 
-From https://github.com/graphql/graphiql/blob/eeaa50e4085aa19de328da253834aef204f07324/LICENSE
+From https://github.com/graphql/graphiql/blob/7a6311da0c617e7d2759b59036442c6ef26ced3d/LICENSE
 
 ```text
 MIT License
@@ -4202,7 +4202,7 @@ SOFTWARE.
 
 ### vuejs/language-tools
 
-From https://github.com/vuejs/language-tools/blob/c59f9908b4912ee20141b53a99b1ce485bff0dc7/LICENSE
+From https://github.com/vuejs/language-tools/blob/2c4c8b27a5f911010add44c06e5d836b6d0a5369/LICENSE
 
 ```text
 MIT License
@@ -4247,7 +4247,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### microsoft/vscode-cmake-tools
 
-From https://github.com/microsoft/vscode-cmake-tools/blob/e0969b894e56d8ea5e6641d48a82e5ba3babcc38/LICENSE.txt
+From https://github.com/microsoft/vscode-cmake-tools/blob/c757bfc851ca01d18601b64178ea40190e72d5d1/LICENSE.txt
 
 ```text
 MIT License
@@ -4273,7 +4273,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-From https://github.com/microsoft/vscode-cmake-tools/blob/e0969b894e56d8ea5e6641d48a82e5ba3babcc38/ThirdPartyNotices.txt
+From https://github.com/microsoft/vscode-cmake-tools/blob/c757bfc851ca01d18601b64178ea40190e72d5d1/ThirdPartyNotices.txt
 
 ```text
 NOTICES AND INFORMATION
@@ -4295,7 +4295,7 @@ required to debug changes to any libraries licensed under the GNU Lesser General
 
 ---------------------------------------------------------
 
-fast-uri 3.1.5 - BSD-3-Clause
+fast-uri 3.1.9 - BSD-3-Clause
 https://github.com/fastify/fast-uri
 
 Copyright 2011 Gary Court
@@ -4729,6 +4729,75 @@ https://creativecommons.org/licenses/by-sa/4.0/
 
 ---------------------------------------------------------
 
+glob 14.0.3 - BlueOak-1.0.0
+https://github.com/isaacs/node-glob
+
+All packages under `src/` are licensed according to the terms in
+their respective `LICENSE` or `LICENSE.md` files.
+
+The remainder of this project is licensed under the Blue Oak
+Model License, as follows:
+
+-----
+
+# Blue Oak Model License
+
+Version 1.0.0
+
+## Purpose
+
+This license gives everyone as much permission to work with
+this software as possible, while protecting contributors
+from liability.
+
+## Acceptance
+
+In order to receive this license, you must agree to its
+rules. The rules of this license are both obligations
+under that agreement and conditions to your license.
+You must not do anything with this software that triggers
+a rule that you cannot or will not follow.
+## Copyright
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe that contributor's
+copyright in it.
+
+## Notices
+
+You must ensure that everyone who gets a copy of
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+## Excuse
+
+If anyone notifies you in writing that you have not
+complied with [Notices](#notices), you can keep your
+license by taking all practical steps to comply within 30
+days after the notice. If you do not do so, your license
+ends immediately.
+
+## Patent
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe any patent claims
+they can license or become able to license.
+
+## Reliability
+
+No contributor can revoke this license.
+## No Liability
+
+**_As far as the law allows, this software comes as is,
+without any warranty or condition, and no contributor
+will be liable to anyone for any damages related to this
+software or this license, under any kind of legal claim._**
+
+
+---------------------------------------------------------
+
+---------------------------------------------------------
+
 inflight 1.0.6 - ISC
 https://github.com/isaacs/inflight
 
@@ -4828,6 +4897,67 @@ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
 WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+---------------------------------------------------------
+
+---------------------------------------------------------
+
+minimatch 11.0.3 - BlueOak-1.0.0
+https://github.com/isaacs/minimatch
+
+# Blue Oak Model License
+
+Version 1.0.0
+
+## Purpose
+
+This license gives everyone as much permission to work with
+this software as possible, while protecting contributors
+from liability.
+
+## Acceptance
+
+In order to receive this license, you must agree to its
+rules. The rules of this license are both obligations
+under that agreement and conditions to your license.
+You must not do anything with this software that triggers
+a rule that you cannot or will not follow.
+## Copyright
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe that contributor's
+copyright in it.
+
+## Notices
+
+You must ensure that everyone who gets a copy of
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+## Excuse
+
+If anyone notifies you in writing that you have not
+complied with [Notices](#notices), you can keep your
+license by taking all practical steps to comply within 30
+days after the notice. If you do not do so, your license
+ends immediately.
+
+## Patent
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe any patent claims
+they can license or become able to license.
+
+## Reliability
+
+No contributor can revoke this license.
+## No Liability
+
+**_As far as the law allows, this software comes as is,
+without any warranty or condition, and no contributor
+will be liable to anyone for any damages related to this
+software or this license, under any kind of legal claim._**
 
 
 ---------------------------------------------------------
@@ -5661,14 +5791,17 @@ SOFTWARE.
 
 ---------------------------------------------------------
 
-balanced-match 1.0.2 - MIT
-https://github.com/juliangruber/balanced-match
+balanced-match 4.0.4 - MIT
+https://github.com/juliangruber/balanced-match#readme
 
-Copyright (c) 2013 Julian Gruber <julian@juliangruber.com>
+Copyright Isaac Z. Schlueter <i@izs.me>
+Copyright Julian Gruber <julian@juliangruber.com>
 
 (MIT)
 
-Copyright (c) 2013 Julian Gruber &lt;julian@juliangruber.com&gt;
+Original code Copyright Julian Gruber <julian@juliangruber.com>
+
+Port to TypeScript Copyright Isaac Z. Schlueter <i@izs.me>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in
@@ -5693,14 +5826,17 @@ SOFTWARE.
 
 ---------------------------------------------------------
 
-brace-expansion 1.1.18 - MIT
-https://github.com/juliangruber/brace-expansion
+brace-expansion 5.0.12 - MIT
+https://github.com/juliangruber/brace-expansion#readme
 
-Copyright (c) 2013 Julian Gruber <julian@juliangruber.com>
+Copyright Isaac Z. Schlueter <i@izs.me>
+Copyright Julian Gruber <julian@juliangruber.com>
 
 MIT License
 
-Copyright (c) 2013 Julian Gruber <julian@juliangruber.com>
+Copyright Julian Gruber <julian@juliangruber.com>
+
+TypeScript port Copyright Isaac Z. Schlueter <i@izs.me>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -7308,7 +7444,7 @@ SOFTWARE.
 
 ---------------------------------------------------------
 
-js-yaml 4.3.1 - MIT
+js-yaml 4.3.2 - MIT
 https://github.com/nodeca/js-yaml#readme
 
 Copyright (c) 2011-2015 by Vitaly Puzrin
@@ -8962,7 +9098,7 @@ SOFTWARE.
 
 ### elixir-lang/elixir-tmbundle
 
-From https://github.com/elixir-lang/elixir-tmbundle/blob/eb63f1a5da138634cff0caf3d777ba147b47670d/LICENSE
+From https://github.com/elixir-lang/elixir-tmbundle/blob/2b5739d5bb22cab32cd0bc5657b41bd694ad92c0/LICENSE
 
 ```text
 Copyright 2012 Plataformatec.
@@ -9190,7 +9326,7 @@ From https://github.com/erlang-ls/grammar/blob/49f7a9ab6a69a11e097482a1e885e2321
 
 ### justusadam/language-haskell
 
-From https://github.com/justusadam/language-haskell/blob/28d1986362cba0d9d37209c5ab15cd89920201b6/LICENSE
+From https://github.com/justusadam/language-haskell/blob/36c48222a4b6d09ff7b7747fbf7f06f14a1d3046/LICENSE
 
 ```text
 Copyright (c) 2017 Justus Adam
@@ -9227,7 +9363,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### ocamllabs/vscode-ocaml-platform
 
-From https://github.com/ocamllabs/vscode-ocaml-platform/blob/4f5c9477096b002a0440ff6c4eadf375e88664c3/LICENSE
+From https://github.com/ocamllabs/vscode-ocaml-platform/blob/1513bae609b8411a2e0c0268f73f6d995954ef43/LICENSE
 
 ```text
 ISC License
@@ -9249,7 +9385,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ### samuelcolvin/jinjahtml-vscode
 
-From https://github.com/samuelcolvin/jinjahtml-vscode/blob/d8daf5fd43941deec8803be2335b35922e3e1eeb/LICENSE
+From https://github.com/samuelcolvin/jinjahtml-vscode/blob/ac0eede7492eabb7c66d0e1be48491c761be704a/LICENSE
 
 ```text
 The MIT License (MIT)
@@ -9301,7 +9437,7 @@ SOFTWARE.
 
 ### software-mansion/vscode-cairo
 
-From https://github.com/software-mansion/vscode-cairo/blob/fc66d5aaf6eb2b29816c9bb869d78f06bd8647fc/LICENSE
+From https://github.com/software-mansion/vscode-cairo/blob/adcc32c1963b6e563e5a36280bc74626df864e30/LICENSE
 
 ```text
                                  Apache License
@@ -9537,7 +9673,7 @@ SOFTWARE.
 
 ### mattmeyers/vscode-dbml
 
-From https://github.com/mattmeyers/vscode-dbml/blob/c4497752a4acc51aff53fe9fd688e4ca867e4bae/LICENSE
+From https://github.com/mattmeyers/vscode-dbml/blob/2898d22871e9580a8afa672a68d5be7c9ee4dbe7/LICENSE
 
 ```text
 MIT License
