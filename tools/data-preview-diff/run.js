@@ -121,12 +121,16 @@ async function fixtures() {
 
   const avro = lib("avsc");
   await new Promise((done, fail) => {
-    const encoder = avro.createFileEncoder(join(FIXTURES, "events.avro"), {
-      type: "record",
-      name: "Event",
-      fields: [{ name: "id", type: "int" }, { name: "name", type: "string" }],
-      // A fixed sync marker, so that both sides read the same bytes run to run.
-    }, { syncMarker: Buffer.alloc(16, 7) }).on("finish", done).on("error", fail);
+    const encoder = avro.createFileEncoder(
+      join(FIXTURES, "events.avro"),
+      {
+        type: "record",
+        name: "Event",
+        fields: [{ name: "id", type: "int" }, { name: "name", type: "string" }],
+        // A fixed sync marker, so that both sides read the same bytes run to run.
+      },
+      { syncMarker: Buffer.alloc(16, 7) },
+    ).on("finish", done).on("error", fail);
     encoder.write({ id: 1, name: "tea" });
     encoder.end();
   });

@@ -435,11 +435,11 @@ const SCENARIOS = [
         "git@example.com:m.git",
       ),
     (p, run, r) =>
-      p.editRemote(run, { name: "origin", url: git(r, "remote", "get-url", "origin").trim() }, {
-        name: "mirror",
-        url: "https://example.com/m.git",
-        pushUrl: "git@example.com:m.git",
-      }),
+      p.editRemote(
+        run,
+        { name: "origin", url: git(r, "remote", "get-url", "origin").trim() },
+        { name: "mirror", url: "https://example.com/m.git", pushUrl: "git@example.com:m.git" },
+      ),
   ],
   ["delete a remote", true, (g, r) => g.deleteRemote(r, "origin"), (p, run) => p.deleteRemote(run, "origin")],
   ["prune a remote", true, (g, r) => g.pruneRemote(r, "origin"), (p, run) => p.pruneRemote(run, "origin")],

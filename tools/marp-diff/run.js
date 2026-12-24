@@ -246,10 +246,10 @@ function manifestProblems(extensions) {
     }
     // A markdown description renders its links; a plain one prints them.
     for (
-      const [plain, markdown] of [["description", "markdownDescription"], [
-        "enumDescriptions",
-        "markdownEnumDescriptions",
-      ]]
+      const [plain, markdown] of [
+        ["description", "markdownDescription"],
+        ["enumDescriptions", "markdownEnumDescriptions"],
+      ]
     ) {
       const kind = (one) => (one[markdown] ? markdown : one[plain] ? plain : null);
       if (kind(spec) !== kind(setting)) problems.push(`setting ${key}: upstream ${kind(spec)} poly ${kind(setting)}`);

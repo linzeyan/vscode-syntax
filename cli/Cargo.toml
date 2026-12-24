@@ -24,9 +24,8 @@ content_inspector = "0.2"
 # The types deno_lint hands a finding back in: MediaType, ModuleSpecifier, the
 # `Diagnostic` trait a diagnostic's message and documentation URL come from, and
 # StartSourcePos for turning its positions into byte offsets. Named directly
-# because deno_lint re-exports none of them. Already in the tree --
-# dprint-plugin-typescript is built on it -- so the version has to be the one
-# that resolves there: two deno_asts means two `SourcePos` types, and the one
+# because deno_lint re-exports none of them, so the version has to be the one
+# deno_lint resolves to: two deno_asts means two `SourcePos` types, and the one
 # deno_lint returns would be the other.
 #
 # `codegen` re-exports swc_ecma_codegen, which is how `poly minify` prints
@@ -42,7 +41,7 @@ deno_ast = { version = "0.53", features = ["codegen"] }
 # bump can change which rules the recommended set contains.
 deno_lint = "=0.84.1"
 dprint-plugin-dockerfile = "0.6"
-dprint-plugin-json = "0.23"
+dprint-plugin-json = "0.28"
 # 0.24, and the floor is load-bearing rather than housekeeping: 0.22 rewrites a
 # paragraph's continuation line at the column the paragraph starts at, which is
 # a column where markers interrupt. `1. a` / `   10. b` / `       - c` is one
@@ -56,8 +55,8 @@ dprint-plugin-json = "0.23"
 # markdown files the bump fixes 36 whose meaning `poly fmt` was changing and
 # breaks none.
 dprint-plugin-markdown = "0.24"
-dprint-plugin-toml = "0.8"
-dprint-plugin-typescript = "0.96"
+dprint-plugin-toml = "0.11"
+dprint-plugin-typescript = "0.104"
 # .editorconfig parsing. Worth a dependency rather than a hand-rolled INI
 # reader: the format's globs are their own dialect ({a,b} and {n1..n2}, which
 # globset does not do), the file chain stops at `root = true`, and
@@ -268,7 +267,7 @@ serde_yaml = "0.9"
 # would be the one piece of this that nobody could review by reading it.
 similar = "3"
 # sqruff's lib API is unstable; exact pin required (M0 decision).
-sqruff-lib = "=0.40.0"
+sqruff-lib = "=0.45.0"
 # See selene-lib above for the pin and the feature list.
 stylua = { version = "=2.5.2", default-features = false, features = [
   "cfxlua",

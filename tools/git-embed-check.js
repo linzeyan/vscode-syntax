@@ -185,10 +185,10 @@ async function checkRepo(repo, lib, tolerant) {
   if (listed[0]?.hash === "*") await check("uncommitted changes", (run) => lib.uncommittedChanges(run));
   const pairs = [];
   if (commits.length > 1) {
-    pairs.push([commits[commits.length - 1].hash, commits[0].hash], [
-      commits[Math.floor(commits.length / 2)].hash,
-      commits[0].hash,
-    ]);
+    pairs.push(
+      [commits[commits.length - 1].hash, commits[0].hash],
+      [commits[Math.floor(commits.length / 2)].hash, commits[0].hash],
+    );
   }
   if (commits.length > 0) pairs.push([commits[Math.min(3, commits.length - 1)].hash, "*"]);
   for (const [from, to] of pairs) {

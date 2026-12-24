@@ -678,23 +678,29 @@ suite("poly-lsp in a real editor", () => {
       assert.deepStrictEqual(await titles(), [], "a lens over R with nothing answering for R");
       const declared = new vscode.Range(0, 0, 0, 3);
       subscriptions.push(
-        vscode.languages.registerDocumentSymbolProvider({ language: "r" }, {
-          provideDocumentSymbols: () => [
-            new vscode.DocumentSymbol(
-              "add",
-              "",
-              vscode.SymbolKind.Function,
-              new vscode.Range(0, 0, 0, 27),
-              declared,
-            ),
-          ],
-        }),
-        vscode.languages.registerReferenceProvider({ language: "r" }, {
-          provideReferences: () => [
-            new vscode.Location(uri, declared),
-            new vscode.Location(uri, new vscode.Range(1, 0, 1, 3)),
-          ],
-        }),
+        vscode.languages.registerDocumentSymbolProvider(
+          { language: "r" },
+          {
+            provideDocumentSymbols: () => [
+              new vscode.DocumentSymbol(
+                "add",
+                "",
+                vscode.SymbolKind.Function,
+                new vscode.Range(0, 0, 0, 27),
+                declared,
+              ),
+            ],
+          },
+        ),
+        vscode.languages.registerReferenceProvider(
+          { language: "r" },
+          {
+            provideReferences: () => [
+              new vscode.Location(uri, declared),
+              new vscode.Location(uri, new vscode.Range(1, 0, 1, 3)),
+            ],
+          },
+        ),
       );
       const drawn = await eventually("the R lens", async () => {
         const said = await titles();
@@ -719,14 +725,18 @@ suite("poly-lsp in a real editor", () => {
     const use = new vscode.Range(21, 0, 21, 3);
     await setPoly("referencesCodeLens.enabled", true, vscode.ConfigurationTarget.Workspace);
     const subscriptions = [
-      vscode.languages.registerDocumentSymbolProvider({ language: "r" }, {
-        provideDocumentSymbols: () => [
-          new vscode.DocumentSymbol("add", "", vscode.SymbolKind.Function, new vscode.Range(0, 0, 0, 27), declared),
-        ],
-      }),
-      vscode.languages.registerReferenceProvider({ language: "r" }, {
-        provideReferences: () => [new vscode.Location(uri, declared), new vscode.Location(uri, use)],
-      }),
+      vscode.languages.registerDocumentSymbolProvider(
+        { language: "r" },
+        {
+          provideDocumentSymbols: () => [
+            new vscode.DocumentSymbol("add", "", vscode.SymbolKind.Function, new vscode.Range(0, 0, 0, 27), declared),
+          ],
+        },
+      ),
+      vscode.languages.registerReferenceProvider(
+        { language: "r" },
+        { provideReferences: () => [new vscode.Location(uri, declared), new vscode.Location(uri, use)] },
+      ),
     ];
     try {
       const editor = await vscode.window.showTextDocument(document, { selection: new vscode.Range(11, 0, 11, 0) });
@@ -1282,7 +1292,7 @@ suite("poly-lsp in a real editor", () => {
         "the typed scope in poly.syntaxColors",
         () =>
           vscode.workspace.getConfiguration("poly").inspect<Record<string, string>>("syntaxColors")?.globalValue
-              ?.comment === "#6A9955 italic" || undefined,
+            ?.comment === "#6A9955 italic" || undefined,
       );
     } finally {
       window.showInputBox = showInputBox;

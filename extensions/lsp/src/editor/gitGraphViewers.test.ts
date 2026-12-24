@@ -68,9 +68,10 @@ test("a reformat difftastic finds no change in has nothing to show", () => {
 
 test("a created file is all change, cut at the row limit like any other", () => {
   const view = difftView({ status: "created", language: "Text" }, "", "a\nb\nc\n", 3, 2);
-  assert.deepEqual(view.hunks, [[{ right: { n: 1, runs: [["a", "normal"]] } }, {
-    right: { n: 2, runs: [["b", "normal"]] },
-  }]]);
+  assert.deepEqual(view.hunks, [[
+    { right: { n: 1, runs: [["a", "normal"]] } },
+    { right: { n: 2, runs: [["b", "normal"]] } },
+  ]]);
   assert.equal(view.omitted, 1);
 });
 

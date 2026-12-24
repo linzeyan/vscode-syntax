@@ -274,31 +274,34 @@ exports.observeProto = async function observeProto() {
       { scheme: "file", language: "go" },
       { provideDocumentSymbols: (document) => go[basename(document.uri.path)] ?? [] },
     ),
-    vscode.languages.registerImplementationProvider({ scheme: "file", language: "go" }, {
-      provideImplementation(document, position) {
-        // At the generated server method and nowhere else. An implementation
-        // query at the client's identically named method, at the interface
-        // itself, or at a position composed from the wrong name has to come
-        // back empty -- asking the wrong question is the defect this is here
-        // to catch, and a provider that answers everywhere would hide it.
-        if (basename(document.uri.path) !== "greet_grpc.pb.go" || !method.contains(position)) {
-          return [];
-        }
-        // The declaration among them, because poly must subtract it either way
-        // and a fixture that leaves it out never exercises that.
-        return [
-          new vscode.Location(uriOf("greet_grpc.pb.go"), method),
-          new vscode.Location(
-            uriOf("server.go"),
-            symbol(SERVER_GO, Method, "SayHello", "func (s *greetServer) SayHello").selectionRange,
-          ),
-          new vscode.Location(
-            uriOf("fake.go"),
-            symbol(FAKE_GO, Method, "SayHello", "func (f *fakeGreeter) SayHello").selectionRange,
-          ),
-        ];
+    vscode.languages.registerImplementationProvider(
+      { scheme: "file", language: "go" },
+      {
+        provideImplementation(document, position) {
+          // At the generated server method and nowhere else. An implementation
+          // query at the client's identically named method, at the interface
+          // itself, or at a position composed from the wrong name has to come
+          // back empty -- asking the wrong question is the defect this is here
+          // to catch, and a provider that answers everywhere would hide it.
+          if (basename(document.uri.path) !== "greet_grpc.pb.go" || !method.contains(position)) {
+            return [];
+          }
+          // The declaration among them, because poly must subtract it either way
+          // and a fixture that leaves it out never exercises that.
+          return [
+            new vscode.Location(uriOf("greet_grpc.pb.go"), method),
+            new vscode.Location(
+              uriOf("server.go"),
+              symbol(SERVER_GO, Method, "SayHello", "func (s *greetServer) SayHello").selectionRange,
+            ),
+            new vscode.Location(
+              uriOf("fake.go"),
+              symbol(FAKE_GO, Method, "SayHello", "func (f *fakeGreeter) SayHello").selectionRange,
+            ),
+          ];
+        },
       },
-    }),
+    ),
   ];
 
   const uri = uriOf("greet.proto");

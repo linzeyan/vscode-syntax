@@ -157,10 +157,10 @@ test("an Avro file's records are rows, and its schema is written beside it", asy
   const schema: avro.Schema = {
     type: "record",
     name: "Row",
-    fields: [{ name: "id", type: "int" }, {
-      name: "tag",
-      type: { type: "record", name: "Tag", fields: [{ name: "v", type: "string" }] },
-    }],
+    fields: [
+      { name: "id", type: "int" },
+      { name: "tag", type: { type: "record", name: "Tag", fields: [{ name: "v", type: "string" }] } },
+    ],
   };
   await new Promise((resolve, reject) => {
     const encoder = avro.createFileEncoder(file, schema).on("finish", resolve).on("error", reject);

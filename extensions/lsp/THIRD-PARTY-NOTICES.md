@@ -154,15 +154,14 @@ published from.
 - dirs 6.0.0 (MIT OR Apache-2.0) — https://github.com/soc/dirs-rs
 - dirs-sys 0.5.0 (MIT OR Apache-2.0) — https://github.com/dirs-dev/dirs-sys-rs
 - displaydoc 0.2.7 (MIT OR Apache-2.0) — https://github.com/yaahc/displaydoc
-- dprint-core 0.67.4 (MIT) — https://github.com/dprint/dprint
-- dprint-core 0.68.5 (MIT) — https://github.com/dprint/dprint
 - dprint-core 0.69.1 (MIT) — https://github.com/dprint/dprint
+- dprint-core 0.80.9 (MIT) — https://github.com/dprint/dprint
 - dprint-core-macros 0.1.0 (MIT) — https://github.com/dprint/dprint
 - dprint-plugin-dockerfile 0.6.0 (MIT) — https://github.com/dprint/dprint-plugin-dockerfile
-- dprint-plugin-json 0.23.0 (MIT) — https://github.com/dprint/dprint-plugin-json
+- dprint-plugin-json 0.28.3 (MIT) — https://github.com/dprint/dprint-plugin-json
 - dprint-plugin-markdown 0.24.0 (MIT) — https://github.com/dprint/dprint-plugin-markdown
-- dprint-plugin-toml 0.8.0 (MIT) — https://github.com/dprint/dprint-plugin-toml
-- dprint-plugin-typescript 0.96.1 (MIT) — https://github.com/dprint/dprint-plugin-typescript
+- dprint-plugin-toml 0.11.3 (MIT) — https://github.com/dprint/dprint-plugin-toml
+- dprint-plugin-typescript 0.104.2 (MIT) — https://github.com/dprint/dprint-plugin-typescript
 - dprint-swc-ext 0.26.1 (MIT) — https://github.com/dprint/dprint-swc-ext
 - dragonbox_ecma 0.0.5 (Apache-2.0 WITH LLVM-exception OR BSL-1.0) — https://github.com/magic-akari/dragonbox
 - drop_bomb 0.1.5 (MIT OR Apache-2.0) — https://github.com/matklad/drop_bomb
@@ -190,6 +189,7 @@ published from.
 - etcetera 0.11.0 (MIT OR Apache-2.0) — https://github.com/lunacookies/etcetera
 - fancy-regex 0.17.0 (MIT) — https://github.com/fancy-regex/fancy-regex
 - fancy-regex 0.19.0 (MIT) — https://github.com/fancy-regex/fancy-regex
+- fancy-regex 0.21.0 (MIT) — https://github.com/fancy-regex/fancy-regex
 - faster-hex 0.10.1 (MIT) — https://github.com/NervosFoundation/faster-hex
 - fastrand 2.5.0 (Apache-2.0 OR MIT) — https://github.com/smol-rs/fastrand
 - fern 0.7.1 (MIT) — https://github.com/daboross/fern
@@ -289,13 +289,15 @@ published from.
 - http 1.5.0 (MIT OR Apache-2.0) — https://github.com/hyperium/http
 - httparse 1.10.1 (MIT OR Apache-2.0) — https://github.com/seanmonstar/httparse
 - human-panic 2.0.8 (MIT OR Apache-2.0) — https://github.com/rust-cli/human-panic
-- icu_collections 2.3.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
-- icu_locale_core 2.3.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
-- icu_normalizer 2.3.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
-- icu_normalizer_data 2.3.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
-- icu_properties 2.3.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
-- icu_properties_data 2.3.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
-- icu_provider 2.3.1 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- icu_casemap 2.4.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- icu_casemap_data 2.4.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- icu_collections 2.4.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- icu_locale_core 2.4.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- icu_normalizer 2.4.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- icu_normalizer_data 2.4.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- icu_properties 2.4.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- icu_properties_data 2.4.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- icu_provider 2.4.0 (Unicode-3.0) — https://github.com/unicode-org/icu4x
 - id-arena 2.3.0 (MIT/Apache-2.0) — https://github.com/fitzgen/id-arena
 - ident_case 1.0.1 (MIT/Apache-2.0) — https://github.com/TedDriggs/ident_case
 - idna 1.1.0 (MIT OR Apache-2.0) — https://github.com/servo/rust-url/
@@ -326,6 +328,7 @@ published from.
 - js-sys 0.3.104 (MIT OR Apache-2.0) — https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys
 - json-escape-simd 3.1.2 (MIT) — https://github.com/napi-rs/escape-simd
 - jsonc-parser 0.33.1 (MIT) — https://github.com/dprint/jsonc-parser
+- jsonc-parser 0.34.2 (MIT) — https://github.com/dprint/jsonc-parser
 - jsonschema 0.58.5 (MIT) — https://github.com/Stranger6667/jsonschema
 - jsonschema-regex 0.58.5 (MIT) — https://github.com/Stranger6667/jsonschema
 - jsonschema-value 0.58.5 (MIT) — https://github.com/Stranger6667/jsonschema
@@ -334,7 +337,7 @@ published from.
 - lazy-regex 3.6.1 (MIT) — https://github.com/Canop/lazy-regex
 - lazy-regex-proc_macros 3.6.1 (MIT) — https://github.com/Canop/lazy-regex/tree/main/src/proc_macros
 - lazy_static 1.5.0 (MIT OR Apache-2.0) — https://github.com/rust-lang-nursery/lazy-static.rs
-- libc 0.2.189 (MIT OR Apache-2.0) — https://github.com/rust-lang/libc
+- libc 0.2.192 (MIT OR Apache-2.0) — https://github.com/rust-lang/libc
 - libcst 1.8.6 (MIT AND (MIT AND PSF-2.0)) — https://github.com/Instagram/LibCST
 - libcst_derive 1.8.6 (MIT) — https://github.com/Instagram/LibCST
 - libmimalloc-sys 0.1.49 (MIT) — https://github.com/purpleprotocol/mimalloc_rust/tree/master/libmimalloc-sys
@@ -396,6 +399,7 @@ published from.
 - ntapi 0.4.3 (Apache-2.0 OR MIT) — https://github.com/MSxDOS/ntapi
 - num 0.4.3 (MIT OR Apache-2.0) — https://github.com/rust-num/num
 - num-bigint 0.4.8 (MIT OR Apache-2.0) — https://github.com/rust-num/num-bigint
+- num-bigint 0.5.1 (MIT OR Apache-2.0) — https://github.com/rust-num/num-bigint
 - num-cmp 0.1.0 (MIT/Apache-2.0) — https://github.com/lifthrasiir/num-cmp
 - num-complex 0.4.6 (MIT OR Apache-2.0) — https://github.com/rust-num/num-complex
 - num-integer 0.1.47 (MIT OR Apache-2.0) — https://github.com/rust-num/num-integer
@@ -419,24 +423,38 @@ published from.
 - oxc-browserslist 2.3.1 (MIT) — https://github.com/oxc-project/oxc-browserslist
 - oxc-miette 2.7.1 (Apache-2.0) — https://github.com/oxc-project/oxc-miette
 - oxc-miette-derive 2.7.1 (Apache-2.0) — https://github.com/oxc-project/oxc-miette
+- oxc_allocator 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_allocator 0.95.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_ast 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_ast 0.95.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_ast_macros 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_ast_macros 0.95.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_ast_visit 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_ast_visit 0.95.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_codegen 0.95.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_compat 0.95.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_data_structures 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_data_structures 0.95.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_diagnostics 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_diagnostics 0.95.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_ecmascript 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_ecmascript 0.95.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_estree 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_estree 0.95.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_index 4.1.0 (MIT) — https://github.com/oxc-project/oxc-index-vec
+- oxc_index 5.0.1 (MIT) — https://github.com/oxc-project/oxc-index-vec
 - oxc_mangler 0.95.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_minifier 0.95.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_parser 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_parser 0.95.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_regular_expression 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_regular_expression 0.95.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_semantic 0.95.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_sourcemap 6.1.1 (MIT) — https://github.com/oxc-project/oxc-sourcemap
+- oxc_span 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_span 0.95.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_str 0.160.0 (MIT) — https://github.com/oxc-project/oxc
+- oxc_syntax 0.160.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_syntax 0.95.0 (MIT) — https://github.com/oxc-project/oxc
 - oxc_traverse 0.95.0 (MIT) — https://github.com/oxc-project/oxc
 - par-core 2.0.0 (Apache-2.0) — https://github.com/dudykr/ddbase.git
@@ -624,9 +642,9 @@ published from.
 - smawk 0.3.3 (MIT) — https://github.com/mgeisler/smawk
 - smol_str 0.3.6 (MIT OR Apache-2.0) — https://github.com/rust-lang/rust-analyzer/tree/master/lib/smol_str
 - sptr 0.3.2 (MIT OR Apache-2.0) — https://github.com/Gankra/sptr
-- sqruff-lib 0.40.0 (Apache-2.0) — https://github.com/quarylabs/sqruff
-- sqruff-lib-core 0.40.0 (Apache-2.0) — https://github.com/quarylabs/sqruff
-- sqruff-lib-dialects 0.40.0 (Apache-2.0) — https://github.com/quarylabs/sqruff
+- sqruff-lib 0.45.0 (Apache-2.0) — https://github.com/quarylabs/sqruff
+- sqruff-lib-core 0.45.0 (Apache-2.0) — https://github.com/quarylabs/sqruff
+- sqruff-lib-dialects 0.45.0 (Apache-2.0) — https://github.com/quarylabs/sqruff
 - stable_deref_trait 1.2.1 (MIT OR Apache-2.0) — https://github.com/storyyeller/stable_deref_trait
 - stacker 0.1.25 (MIT OR Apache-2.0) — https://github.com/rust-lang/stacker
 - static_assertions 1.1.0 (MIT OR Apache-2.0) — https://github.com/nvzqz/static-assertions-rs
@@ -667,6 +685,7 @@ published from.
 - syn 2.0.119 (MIT OR Apache-2.0) — https://github.com/dtolnay/syn
 - syn 3.0.4 (MIT OR Apache-2.0) — https://github.com/dtolnay/syn
 - synstructure 0.13.2 (MIT) — https://github.com/mystor/synstructure
+- synstructure 0.14.0 (MIT) — https://github.com/mystor/synstructure
 - sysinfo 0.38.4 (MIT) — https://github.com/GuillaumeGomez/sysinfo
 - tap 1.0.1 (MIT) — https://github.com/myrrlyn/tap
 - tar 0.4.46 (MIT OR Apache-2.0) — https://github.com/composefs/tar-rs
@@ -687,7 +706,7 @@ published from.
 - tikv-jemallocator 0.6.1 (MIT/Apache-2.0) — https://github.com/tikv/jemallocator
 - tiny_pretty 0.2.1 (MIT) — https://github.com/g-plane/tiny_pretty
 - tiny_pretty 0.4.3 (MIT) — https://github.com/g-plane/tiny_pretty
-- tinystr 0.8.4 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- tinystr 0.8.5 (Unicode-3.0) — https://github.com/unicode-org/icu4x
 - tinyvec 1.12.0 (Zlib OR Apache-2.0 OR MIT) — https://github.com/Lokathor/tinyvec
 - tinyvec_macros 0.1.1 (MIT OR Apache-2.0 OR Zlib) — https://github.com/Soveu/tinyvec_macros
 - toml 0.7.8 (MIT OR Apache-2.0) — https://github.com/toml-rs/toml
@@ -776,6 +795,7 @@ published from.
 - vsimd 0.8.0 (MIT) — https://github.com/Nugine/simd
 - vte 0.14.1 (Apache-2.0 OR MIT) — https://github.com/alacritty/vte
 - walkdir 2.5.0 (Unlicense/MIT) — https://github.com/BurntSushi/walkdir
+- walkdir 3.1.1 (Unlicense OR MIT) — https://github.com/BurntSushi/walkdir
 - wasi 0.11.1+wasi-snapshot-preview1 (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) — https://github.com/bytecodealliance/wasi
 - wasip2 1.0.4+wasi-0.2.12 (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) — https://github.com/bytecodealliance/wasi-rs
 - wasm-bindgen 0.2.127 (MIT OR Apache-2.0) — https://github.com/wasm-bindgen/wasm-bindgen
@@ -831,20 +851,21 @@ published from.
 - xmlem 0.5.0 (Apache-2.0 OR MIT) — https://github.com/xmlem/xmlem
 - yaml_parser 0.3.0 (MIT) — https://github.com/g-plane/pretty_yaml
 - yansi 1.0.1 (MIT OR Apache-2.0) — https://github.com/SergioBenitez/yansi
-- yoke 0.8.3 (Unicode-3.0) — https://github.com/unicode-org/icu4x
-- yoke-derive 0.8.2 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- yoke 0.8.4 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- yoke-derive 0.8.4 (Unicode-3.0) — https://github.com/unicode-org/icu4x
 - zerocopy 0.8.56 (BSD-2-Clause OR Apache-2.0 OR MIT) — https://github.com/google/zerocopy
 - zerocopy-derive 0.8.56 (BSD-2-Clause OR Apache-2.0 OR MIT) — https://github.com/google/zerocopy
 - zerofrom 0.1.8 (Unicode-3.0) — https://github.com/unicode-org/icu4x
 - zerofrom-derive 0.1.7 (Unicode-3.0) — https://github.com/unicode-org/icu4x
 - zeroize 1.9.0 (Apache-2.0 OR MIT) — https://github.com/RustCrypto/utils
 - zerotrie 0.2.5 (Unicode-3.0) — https://github.com/unicode-org/icu4x
-- zerovec 0.11.8 (Unicode-3.0) — https://github.com/unicode-org/icu4x
-- zerovec-derive 0.11.6 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- zerovec 0.11.9 (Unicode-3.0) — https://github.com/unicode-org/icu4x
+- zerovec-derive 0.11.7 (Unicode-3.0) — https://github.com/unicode-org/icu4x
 - zip 8.6.0 (MIT) — https://github.com/zip-rs/zip2
 - zip 9.1.3 (MIT) — https://github.com/zip-rs/zip2
 - zlib-rs 0.6.7 (Zlib) — https://github.com/trifectatechfoundation/zlib-rs
 - zmij 1.0.23 (MIT) — https://github.com/dtolnay/zmij
+- zmij_ecma 1.0.23 (MIT) — https://github.com/magic-akari/zmij_ecma
 - zopfli 0.8.3 (Apache-2.0) — https://github.com/zopfli-rs/zopfli
 
 ## License texts
@@ -908,7 +929,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### addr2line 0.25.1, ahash 0.7.8, ahash 0.8.12, arc-swap 1.9.2, arrayvec 0.7.8, autocfg 1.5.1, backtrace 0.3.76, base64 0.22.1, base64 0.23.1, bit-set 0.8.0, bit-vec 0.8.0, bitflags 1.3.2, bitflags 2.13.1, block-buffer 0.10.4, bstr 1.13.1, bumpalo 3.19.0, bytes-str 0.2.8, camino 1.2.5, cc 1.4.4, cfg-if 1.0.4, chacha20 0.10.1, clap 3.2.25, clap_derive 3.2.25, clap_lex 0.2.4, codespan 0.11.1, codespan-reporting 0.11.1, codespan-reporting 0.13.1, common-path 1.0.0, content_inspector 0.2.4, countme 3.0.1, cpufeatures 0.2.17, cpufeatures 0.3.0, crossbeam-channel 0.5.16, crossbeam-deque 0.8.7, crossbeam-epoch 0.9.20, crossbeam-queue 0.3.13, crossbeam-utils 0.8.22, crypto-common 0.1.7, data-url 0.1.1, data-url 0.3.2, debugid 0.8.0, defmt 0.3.100, defmt 1.1.1, defmt-macros 1.1.1, defmt-parser 1.0.0, derive-where 1.6.1, digest 0.10.7, displaydoc 0.2.7, drop_bomb 0.1.5, ec4rs 1.2.0, either 1.18.0, embedded-io 0.4.0, embedded-io 0.6.1, encode_unicode 1.0.0, encoding_rs 0.8.35, equivalent 1.0.2, errno 0.3.14, fastrand 2.5.0, filetime 0.2.29, find-msvc-tools 0.1.11, flate2 1.1.9, fnv 1.0.7, form_urlencoded 1.2.2, fraction 0.17.0, getopts 0.2.24, gimli 0.32.3, gix-imara-diff 0.3.3, glob 0.3.4, hash32 0.3.1, hashbrown 0.12.3, hashbrown 0.14.5, hashbrown 0.15.5, hashbrown 0.16.1, hashbrown 0.17.1, hashlink 0.12.1, heapless 0.8.0, heck 0.4.1, heck 0.5.0, hermit-abi 0.1.19, hermit-abi 0.5.3, hipstr 0.6.0, hstr 3.0.6, httparse 1.10.1, id-arena 2.3.0, idna 1.1.0, idna_adapter 1.2.2, if_chain 1.0.3, indexmap 1.9.3, indexmap 2.14.0, intrusive-collections 0.10.3, is-macro 0.3.8, itertools 0.10.5, itertools 0.13.0, itertools 0.14.0, itertools 0.15.0, js-sys 0.3.104, lazy_static 1.5.0, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.34, miette 7.6.0, nohash-hasher 0.2.0, ntapi 0.4.3, num 0.4.3, num-bigint 0.4.8, num-complex 0.4.6, num-integer 0.1.47, num-iter 0.1.46, num-rational 0.4.2, num-traits 0.2.19, num_cpus 1.17.0, object 0.37.3, object 0.39.1, once_cell 1.21.4, ordermap 1.2.0, oxc-miette 2.7.1, par-core 2.0.0, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, postcard 1.1.3, profiling 1.0.18, profiling-procmacros 1.0.18, prost 0.14.4, prost-derive 0.14.4, prost-types 0.14.4, protox-parse 0.9.0, psm 0.1.32, quick-junit 0.6.1, rayon 1.12.0, rayon-core 1.13.0, regex 1.13.1, regex-automata 0.4.18, regex-syntax 0.8.11, rowan 0.16.1, rustc-demangle 0.1.28, rustc-hash 1.1.0, rustc_version 0.4.1, rustix 1.1.4, rustls 0.23.46, salsa 0.28.2, salsa-macro-rules 0.28.2, salsa-macros 0.28.2, scoped-tls 1.0.1, scopeguard 1.2.0, self_cell 1.3.0, serde-content 0.1.2, servo_arc 0.4.3, sha1 0.10.7, sha1dc 0.1.5, sha2 0.10.9, shellexpand 3.1.2, similar 2.7.0, similar 3.2.0, smallvec 1.15.2, smol_str 0.3.6, stable_deref_trait 1.2.1, stacker 0.1.25, static_assertions 1.1.0, strip-ansi-escapes 0.2.1, syn 1.0.109, tar 0.4.46, tempfile 3.27.0, text-size 1.1.1, thread_local 1.1.10, threadpool 1.8.1, tikv-jemalloc-sys 0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7, tikv-jemallocator 0.6.1, tinyvec 1.12.0, triomphe 0.1.16, typed-builder 0.21.2, typed-builder-macro 0.21.2, unic-char-property 0.9.0, unic-char-range 0.9.0, unic-common 0.9.0, unic-ucd 0.9.0, unic-ucd-age 0.9.0, unic-ucd-bidi 0.9.0, unic-ucd-block 0.9.0, unic-ucd-case 0.9.0, unic-ucd-category 0.9.0, unic-ucd-common 0.9.0, unic-ucd-hangul 0.9.0, unic-ucd-ident 0.9.0, unic-ucd-name 0.9.0, unic-ucd-name_aliases 0.9.0, unic-ucd-normal 0.9.0, unic-ucd-segment 0.9.0, unic-ucd-version 0.9.0, unicase 2.9.0, unicode-linebreak 0.1.5, unicode-normalization 0.1.25, unicode-segmentation 1.13.3, unicode-width 0.1.14, unicode-width 0.2.2, unicode-xid 0.2.6, unicode_names2 1.3.0, unicode_names2_generator 1.3.0, ureq 3.4.0, ureq-proto 0.6.1, url 2.5.8, utf8_iter 1.0.4, uuid 1.25.0, version_check 0.9.5, vlq 0.5.1, wasi 0.11.1+wasi-snapshot-preview1, wasip2 1.0.4+wasi-0.2.12, wasm-bindgen 0.2.127, wasm-bindgen-macro 0.2.127, wasm-bindgen-macro-support 0.2.127, wasm-bindgen-shared 0.2.127, wit-bindgen 0.57.1, xattr 1.6.1, xmlem 0.5.0, zeroize 1.9.0
+### addr2line 0.25.1, ahash 0.7.8, ahash 0.8.12, arc-swap 1.9.2, arrayvec 0.7.8, autocfg 1.5.1, backtrace 0.3.76, base64 0.22.1, base64 0.23.1, bit-set 0.8.0, bit-vec 0.8.0, bitflags 1.3.2, bitflags 2.13.1, block-buffer 0.10.4, bstr 1.13.1, bumpalo 3.19.0, bytes-str 0.2.8, camino 1.2.5, cc 1.4.4, cfg-if 1.0.4, chacha20 0.10.1, clap 3.2.25, clap_derive 3.2.25, clap_lex 0.2.4, codespan 0.11.1, codespan-reporting 0.11.1, codespan-reporting 0.13.1, common-path 1.0.0, content_inspector 0.2.4, countme 3.0.1, cpufeatures 0.2.17, cpufeatures 0.3.0, crossbeam-channel 0.5.16, crossbeam-deque 0.8.7, crossbeam-epoch 0.9.20, crossbeam-queue 0.3.13, crossbeam-utils 0.8.22, crypto-common 0.1.7, data-url 0.1.1, data-url 0.3.2, debugid 0.8.0, defmt 0.3.100, defmt 1.1.1, defmt-macros 1.1.1, defmt-parser 1.0.0, derive-where 1.6.1, digest 0.10.7, displaydoc 0.2.7, drop_bomb 0.1.5, ec4rs 1.2.0, either 1.18.0, embedded-io 0.4.0, embedded-io 0.6.1, encode_unicode 1.0.0, encoding_rs 0.8.35, equivalent 1.0.2, errno 0.3.14, fastrand 2.5.0, filetime 0.2.29, find-msvc-tools 0.1.11, flate2 1.1.9, fnv 1.0.7, form_urlencoded 1.2.2, fraction 0.17.0, getopts 0.2.24, gimli 0.32.3, gix-imara-diff 0.3.3, glob 0.3.4, hash32 0.3.1, hashbrown 0.12.3, hashbrown 0.14.5, hashbrown 0.15.5, hashbrown 0.16.1, hashbrown 0.17.1, hashlink 0.12.1, heapless 0.8.0, heck 0.4.1, heck 0.5.0, hermit-abi 0.1.19, hermit-abi 0.5.3, hipstr 0.6.0, hstr 3.0.6, httparse 1.10.1, id-arena 2.3.0, idna 1.1.0, idna_adapter 1.2.2, if_chain 1.0.3, indexmap 1.9.3, indexmap 2.14.0, intrusive-collections 0.10.3, is-macro 0.3.8, itertools 0.10.5, itertools 0.13.0, itertools 0.14.0, itertools 0.15.0, js-sys 0.3.104, lazy_static 1.5.0, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.34, miette 7.6.0, nohash-hasher 0.2.0, ntapi 0.4.3, num 0.4.3, num-bigint 0.4.8, num-bigint 0.5.1, num-complex 0.4.6, num-integer 0.1.47, num-iter 0.1.46, num-rational 0.4.2, num-traits 0.2.19, num_cpus 1.17.0, object 0.37.3, object 0.39.1, once_cell 1.21.4, ordermap 1.2.0, oxc-miette 2.7.1, par-core 2.0.0, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, postcard 1.1.3, profiling 1.0.18, profiling-procmacros 1.0.18, prost 0.14.4, prost-derive 0.14.4, prost-types 0.14.4, protox-parse 0.9.0, psm 0.1.32, quick-junit 0.6.1, rayon 1.12.0, rayon-core 1.13.0, regex 1.13.1, regex-automata 0.4.18, regex-syntax 0.8.11, rowan 0.16.1, rustc-demangle 0.1.28, rustc-hash 1.1.0, rustc_version 0.4.1, rustix 1.1.4, rustls 0.23.46, salsa 0.28.2, salsa-macro-rules 0.28.2, salsa-macros 0.28.2, scoped-tls 1.0.1, scopeguard 1.2.0, self_cell 1.3.0, serde-content 0.1.2, servo_arc 0.4.3, sha1 0.10.7, sha1dc 0.1.5, sha2 0.10.9, shellexpand 3.1.2, similar 2.7.0, similar 3.2.0, smallvec 1.15.2, smol_str 0.3.6, stable_deref_trait 1.2.1, stacker 0.1.25, static_assertions 1.1.0, strip-ansi-escapes 0.2.1, syn 1.0.109, tar 0.4.46, tempfile 3.27.0, text-size 1.1.1, thread_local 1.1.10, threadpool 1.8.1, tikv-jemalloc-sys 0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7, tikv-jemallocator 0.6.1, tinyvec 1.12.0, triomphe 0.1.16, typed-builder 0.21.2, typed-builder-macro 0.21.2, unic-char-property 0.9.0, unic-char-range 0.9.0, unic-common 0.9.0, unic-ucd 0.9.0, unic-ucd-age 0.9.0, unic-ucd-bidi 0.9.0, unic-ucd-block 0.9.0, unic-ucd-case 0.9.0, unic-ucd-category 0.9.0, unic-ucd-common 0.9.0, unic-ucd-hangul 0.9.0, unic-ucd-ident 0.9.0, unic-ucd-name 0.9.0, unic-ucd-name_aliases 0.9.0, unic-ucd-normal 0.9.0, unic-ucd-segment 0.9.0, unic-ucd-version 0.9.0, unicase 2.9.0, unicode-linebreak 0.1.5, unicode-normalization 0.1.25, unicode-segmentation 1.13.3, unicode-width 0.1.14, unicode-width 0.2.2, unicode-xid 0.2.6, unicode_names2 1.3.0, unicode_names2_generator 1.3.0, ureq 3.4.0, ureq-proto 0.6.1, url 2.5.8, utf8_iter 1.0.4, uuid 1.25.0, version_check 0.9.5, vlq 0.5.1, wasi 0.11.1+wasi-snapshot-preview1, wasip2 1.0.4+wasi-0.2.12, wasm-bindgen 0.2.127, wasm-bindgen-macro 0.2.127, wasm-bindgen-macro-support 0.2.127, wasm-bindgen-shared 0.2.127, wit-bindgen 0.57.1, xattr 1.6.1, xmlem 0.5.0, zeroize 1.9.0
 
 From https://github.com/TheDaemoness/ec4rs/blob/14bbca047324cedd5791b89f858eb5e17e6b0b3c/LICENSE.txt
 From https://github.com/aclysma/profiling/blob/740d74c82212f1f0584cfa5c6d884c5ab5367101/LICENSE-APACHE
@@ -1345,7 +1366,7 @@ AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
 OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### adler2 2.0.1, allocator-api2 0.2.21, anyhow 1.0.104, borsh 1.8.0, camino 1.2.5, content_inspector 0.2.4, countme 3.0.1, displaydoc 0.2.7, drop_bomb 0.1.5, dtoa 1.0.11, dyn-clone 1.0.20, etcetera 0.11.0, fastrand 2.5.0, gix 0.90.0, gix-actor 0.44.1, gix-attributes 0.37.1, gix-bitmap 0.6.1, gix-chunk 0.10.1, gix-command 0.12.1, gix-commitgraph 0.42.0, gix-config 0.62.2, gix-config-value 0.21.1, gix-date 0.18.1, gix-diff 0.70.0, gix-dir 0.32.0, gix-discover 0.57.1, gix-error 0.5.2, gix-filter 0.36.1, gix-fs 0.24.1, gix-glob 0.29.1, gix-hash 0.28.1, gix-hashtable 0.18.1, gix-ignore 0.24.1, gix-index 0.58.0, gix-lock 26.0.1, gix-macros 0.2.0, gix-note 0.3.1, gix-object 0.66.1, gix-odb 0.87.0, gix-pack 0.77.0, gix-packetline 0.24.1, gix-parallel 0.50.1, gix-path 0.14.1, gix-pathspec 0.22.1, gix-protocol 0.68.0, gix-quote 0.10.1, gix-ref 0.69.1, gix-refspec 0.47.1, gix-revision 0.52.0, gix-revwalk 0.38.0, gix-sec 0.16.1, gix-shallow 0.15.1, gix-status 0.37.0, gix-submodule 0.36.1, gix-tempfile 26.0.1, gix-trace 0.3.1, gix-transport 0.62.0, gix-traverse 0.64.0, gix-url 0.40.1, gix-utils 0.5.2, gix-validate 0.13.1, gix-worktree 0.59.0, gix-worktree-stream 0.39.0, gix-zlib 0.4.0, hermit-abi 0.1.19, hermit-abi 0.5.3, indoc 2.0.7, inventory 0.3.24, itoa 1.0.18, linux-raw-sys 0.12.1, lsp-server 0.7.9, once_cell 1.21.4, paste 1.0.15, pastey 0.1.1, pathdiff 0.2.3, pin-project-lite 0.2.17, portable-atomic 1.15.0, portable-atomic-util 0.2.8, prettyplease 0.2.37, proc-macro2 1.0.107, protox-parse 0.9.0, quote 1.0.47, ref-cast 1.0.27, ref-cast-impl 1.0.27, rowan 0.16.1, rustc-hash 1.1.0, rustc-hash 2.1.3, rustix 1.1.4, rustversion 1.0.23, salsa 0.28.2, salsa-macro-rules 0.28.2, salsa-macros 0.28.2, seahash 4.1.0, semver 1.0.28, seq-macro 0.3.6, serde 1.0.229, serde-content 0.1.2, serde_bytes 0.11.19, serde_core 1.0.229, serde_derive 1.0.229, serde_derive_internals 0.30.0, serde_json 1.0.151, serde_repr 0.1.21, serde_yaml 0.9.34+deprecated, servo_arc 0.4.3, smol_str 0.3.6, syn 1.0.109, syn 2.0.119, syn 3.0.4, text-size 1.1.1, thin-vec 0.2.19, thiserror 1.0.69, thiserror 2.0.20, thiserror-impl 1.0.69, thiserror-impl 2.0.20, tinyvec 1.12.0, typed-builder 0.21.2, typed-builder-macro 0.21.2, typed-path 0.12.3, typed-path 0.13.0, typeid 1.0.3, unic-char-property 0.9.0, unic-char-range 0.9.0, unic-common 0.9.0, unic-ucd 0.9.0, unic-ucd-age 0.9.0, unic-ucd-bidi 0.9.0, unic-ucd-block 0.9.0, unic-ucd-case 0.9.0, unic-ucd-category 0.9.0, unic-ucd-common 0.9.0, unic-ucd-hangul 0.9.0, unic-ucd-ident 0.9.0, unic-ucd-name 0.9.0, unic-ucd-name_aliases 0.9.0, unic-ucd-normal 0.9.0, unic-ucd-segment 0.9.0, unic-ucd-version 0.9.0, unicode-id-start 1.4.0, unicode-ident 1.0.24, unsafe-libyaml 0.2.11, utf8-zero 0.8.1, wasi 0.11.1+wasi-snapshot-preview1, wasip2 1.0.4+wasi-0.2.12, winnow 0.5.40, winnow 0.7.15, winnow 1.0.4, wit-bindgen 0.57.1, zmij 1.0.23
+### adler2 2.0.1, allocator-api2 0.2.21, anyhow 1.0.104, borsh 1.8.0, camino 1.2.5, content_inspector 0.2.4, countme 3.0.1, displaydoc 0.2.7, drop_bomb 0.1.5, dtoa 1.0.11, dyn-clone 1.0.20, etcetera 0.11.0, fastrand 2.5.0, gix 0.90.0, gix-actor 0.44.1, gix-attributes 0.37.1, gix-bitmap 0.6.1, gix-chunk 0.10.1, gix-command 0.12.1, gix-commitgraph 0.42.0, gix-config 0.62.2, gix-config-value 0.21.1, gix-date 0.18.1, gix-diff 0.70.0, gix-dir 0.32.0, gix-discover 0.57.1, gix-error 0.5.2, gix-filter 0.36.1, gix-fs 0.24.1, gix-glob 0.29.1, gix-hash 0.28.1, gix-hashtable 0.18.1, gix-ignore 0.24.1, gix-index 0.58.0, gix-lock 26.0.1, gix-macros 0.2.0, gix-note 0.3.1, gix-object 0.66.1, gix-odb 0.87.0, gix-pack 0.77.0, gix-packetline 0.24.1, gix-parallel 0.50.1, gix-path 0.14.1, gix-pathspec 0.22.1, gix-protocol 0.68.0, gix-quote 0.10.1, gix-ref 0.69.1, gix-refspec 0.47.1, gix-revision 0.52.0, gix-revwalk 0.38.0, gix-sec 0.16.1, gix-shallow 0.15.1, gix-status 0.37.0, gix-submodule 0.36.1, gix-tempfile 26.0.1, gix-trace 0.3.1, gix-transport 0.62.0, gix-traverse 0.64.0, gix-url 0.40.1, gix-utils 0.5.2, gix-validate 0.13.1, gix-worktree 0.59.0, gix-worktree-stream 0.39.0, gix-zlib 0.4.0, hermit-abi 0.1.19, hermit-abi 0.5.3, indoc 2.0.7, inventory 0.3.24, itoa 1.0.18, linux-raw-sys 0.12.1, lsp-server 0.7.9, once_cell 1.21.4, oxc_index 5.0.1, paste 1.0.15, pastey 0.1.1, pathdiff 0.2.3, pin-project-lite 0.2.17, portable-atomic 1.15.0, portable-atomic-util 0.2.8, prettyplease 0.2.37, proc-macro2 1.0.107, protox-parse 0.9.0, quote 1.0.47, ref-cast 1.0.27, ref-cast-impl 1.0.27, rowan 0.16.1, rustc-hash 1.1.0, rustc-hash 2.1.3, rustix 1.1.4, rustversion 1.0.23, salsa 0.28.2, salsa-macro-rules 0.28.2, salsa-macros 0.28.2, seahash 4.1.0, semver 1.0.28, seq-macro 0.3.6, serde 1.0.229, serde-content 0.1.2, serde_bytes 0.11.19, serde_core 1.0.229, serde_derive 1.0.229, serde_derive_internals 0.30.0, serde_json 1.0.151, serde_repr 0.1.21, serde_yaml 0.9.34+deprecated, servo_arc 0.4.3, smol_str 0.3.6, syn 1.0.109, syn 2.0.119, syn 3.0.4, text-size 1.1.1, thin-vec 0.2.19, thiserror 1.0.69, thiserror 2.0.20, thiserror-impl 1.0.69, thiserror-impl 2.0.20, tinyvec 1.12.0, typed-builder 0.21.2, typed-builder-macro 0.21.2, typed-path 0.12.3, typed-path 0.13.0, typeid 1.0.3, unic-char-property 0.9.0, unic-char-range 0.9.0, unic-common 0.9.0, unic-ucd 0.9.0, unic-ucd-age 0.9.0, unic-ucd-bidi 0.9.0, unic-ucd-block 0.9.0, unic-ucd-case 0.9.0, unic-ucd-category 0.9.0, unic-ucd-common 0.9.0, unic-ucd-hangul 0.9.0, unic-ucd-ident 0.9.0, unic-ucd-name 0.9.0, unic-ucd-name_aliases 0.9.0, unic-ucd-normal 0.9.0, unic-ucd-segment 0.9.0, unic-ucd-version 0.9.0, unicode-id-start 1.4.0, unicode-ident 1.0.24, unsafe-libyaml 0.2.11, utf8-zero 0.8.1, wasi 0.11.1+wasi-snapshot-preview1, wasip2 1.0.4+wasi-0.2.12, winnow 0.5.40, winnow 0.7.15, winnow 1.0.4, wit-bindgen 0.57.1, zmij 1.0.23, zmij_ecma 1.0.23
 
 From https://github.com/open-i18n/rust-unic/blob/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT
 From https://gitlab.redox-os.org/redox-os/seahash/-/blob/74c02182146d1edd7c91a9e6eddefc7390682a70/LICENSE
@@ -1436,7 +1457,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### aho-corasick 1.1.5, byteorder 1.5.0, globset 0.4.20, ignore 0.4.33, jiff 0.2.35, jiff-core 0.1.0, jiff-static 0.2.35, jiff-tzdb 0.1.8, jiff-tzdb-platform 0.1.3, memchr 2.8.3, same-file 1.0.6, termcolor 1.4.1, walkdir 2.5.0, winapi-util 0.1.11
+### aho-corasick 1.1.5, byteorder 1.5.0, globset 0.4.20, ignore 0.4.33, jiff 0.2.35, jiff-core 0.1.0, jiff-static 0.2.35, jiff-tzdb 0.1.8, jiff-tzdb-platform 0.1.3, memchr 2.8.3, same-file 1.0.6, termcolor 1.4.1, walkdir 2.5.0, walkdir 3.1.1, winapi-util 0.1.11
 
 ```text
 This is free and unencumbered software released into the public domain.
@@ -1465,7 +1486,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 ```
 
-### aho-corasick 1.1.5, byteorder 1.5.0, globset 0.4.20, ignore 0.4.33, jiff 0.2.35, jiff-core 0.1.0, jiff-static 0.2.35, jiff-tzdb 0.1.8, jiff-tzdb-platform 0.1.3, memchr 2.8.3, same-file 1.0.6, termcolor 1.4.1, walkdir 2.5.0, winapi-util 0.1.11
+### aho-corasick 1.1.5, byteorder 1.5.0, globset 0.4.20, ignore 0.4.33, jiff 0.2.35, jiff-core 0.1.0, jiff-static 0.2.35, jiff-tzdb 0.1.8, jiff-tzdb-platform 0.1.3, memchr 2.8.3, same-file 1.0.6, termcolor 1.4.1, walkdir 2.5.0, walkdir 3.1.1, winapi-util 0.1.11
 
 ```text
 This project is dual-licensed under the Unlicense and MIT licenses.
@@ -1473,7 +1494,7 @@ This project is dual-licensed under the Unlicense and MIT licenses.
 You may use this code under the terms of either license.
 ```
 
-### aho-corasick 1.1.5, byteorder 1.5.0, globset 0.4.20, ignore 0.4.33, jiff 0.2.35, jiff-core 0.1.0, jiff-static 0.2.35, jiff-tzdb 0.1.8, jiff-tzdb-platform 0.1.3, memchr 2.8.3, termcolor 1.4.1, walkdir 2.5.0
+### aho-corasick 1.1.5, byteorder 1.5.0, globset 0.4.20, ignore 0.4.33, jiff 0.2.35, jiff-core 0.1.0, jiff-static 0.2.35, jiff-tzdb 0.1.8, jiff-tzdb-platform 0.1.3, memchr 2.8.3, termcolor 1.4.1, walkdir 2.5.0, walkdir 3.1.1
 
 ```text
 The MIT License (MIT)
@@ -1499,7 +1520,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### allocator-api2 0.2.21, anyhow 1.0.104, constant_time_eq 0.4.2, dtoa 1.0.11, dyn-clone 1.0.20, ecow 0.2.6, etcetera 0.11.0, gix 0.90.0, gix-actor 0.44.1, gix-attributes 0.37.1, gix-bitmap 0.6.1, gix-chunk 0.10.1, gix-command 0.12.1, gix-commitgraph 0.42.0, gix-config 0.62.2, gix-config-value 0.21.1, gix-date 0.18.1, gix-diff 0.70.0, gix-dir 0.32.0, gix-discover 0.57.1, gix-error 0.5.2, gix-filter 0.36.1, gix-fs 0.24.1, gix-glob 0.29.1, gix-hash 0.28.1, gix-hashtable 0.18.1, gix-ignore 0.24.1, gix-index 0.58.0, gix-lock 26.0.1, gix-macros 0.2.0, gix-note 0.3.1, gix-object 0.66.1, gix-odb 0.87.0, gix-pack 0.77.0, gix-packetline 0.24.1, gix-parallel 0.50.1, gix-path 0.14.1, gix-pathspec 0.22.1, gix-protocol 0.68.0, gix-quote 0.10.1, gix-ref 0.69.1, gix-refspec 0.47.1, gix-revision 0.52.0, gix-revwalk 0.38.0, gix-sec 0.16.1, gix-shallow 0.15.1, gix-status 0.37.0, gix-submodule 0.36.1, gix-tempfile 26.0.1, gix-trace 0.3.1, gix-transport 0.62.0, gix-traverse 0.64.0, gix-url 0.40.1, gix-utils 0.5.2, gix-validate 0.13.1, gix-worktree 0.59.0, gix-worktree-stream 0.39.0, gix-zlib 0.4.0, indoc 2.0.7, inventory 0.3.24, itoa 1.0.18, libc 0.2.189, lsp-server 0.7.9, mago-allocator 1.47.6, mago-bytes 1.47.6, mago-casing 1.47.6, mago-collector 1.47.6, mago-database 1.47.6, mago-extension 1.47.6, mago-formatter 1.47.6, mago-linter 1.47.6, mago-names 1.47.6, mago-php-version 1.47.6, mago-phpdoc-syntax 1.47.6, mago-reporting 1.47.6, mago-span 1.47.6, mago-syntax 1.47.6, mago-syntax-core 1.47.6, mago-text-edit 1.47.6, mago-word 1.47.6, miniz_oxide 0.8.9, os_str_bytes 6.6.1, paste 1.0.15, pastey 0.1.1, pep440_rs 0.7.3, pep508_rs 0.9.2, pin-project-lite 0.2.17, portable-atomic 1.15.0, portable-atomic-util 0.2.8, prettyplease 0.2.37, proc-macro2 1.0.107, quote 1.0.47, ref-cast 1.0.27, ref-cast-impl 1.0.27, rustc-hash 2.1.3, rustversion 1.0.23, ryu 1.0.23, ryu-js 1.0.3, semver 1.0.28, seq-macro 0.3.6, serde 1.0.229, serde_bytes 0.11.19, serde_core 1.0.229, serde_derive 1.0.229, serde_derive_internals 0.30.0, serde_json 1.0.151, serde_repr 0.1.21, serde_yaml 0.9.34+deprecated, simdutf8 0.1.5, syn 2.0.119, syn 3.0.4, thin-vec 0.2.19, thiserror 1.0.69, thiserror 2.0.20, thiserror-impl 1.0.69, thiserror-impl 2.0.20, typed-path 0.12.3, typed-path 0.13.0, typeid 1.0.3, unicode-id-start 1.4.0, unicode-ident 1.0.24, unscanny 0.1.0, utf8-zero 0.8.1, utf8parse 0.2.2, vte 0.14.1
+### allocator-api2 0.2.21, anyhow 1.0.104, constant_time_eq 0.4.2, dtoa 1.0.11, dyn-clone 1.0.20, ecow 0.2.6, etcetera 0.11.0, gix 0.90.0, gix-actor 0.44.1, gix-attributes 0.37.1, gix-bitmap 0.6.1, gix-chunk 0.10.1, gix-command 0.12.1, gix-commitgraph 0.42.0, gix-config 0.62.2, gix-config-value 0.21.1, gix-date 0.18.1, gix-diff 0.70.0, gix-dir 0.32.0, gix-discover 0.57.1, gix-error 0.5.2, gix-filter 0.36.1, gix-fs 0.24.1, gix-glob 0.29.1, gix-hash 0.28.1, gix-hashtable 0.18.1, gix-ignore 0.24.1, gix-index 0.58.0, gix-lock 26.0.1, gix-macros 0.2.0, gix-note 0.3.1, gix-object 0.66.1, gix-odb 0.87.0, gix-pack 0.77.0, gix-packetline 0.24.1, gix-parallel 0.50.1, gix-path 0.14.1, gix-pathspec 0.22.1, gix-protocol 0.68.0, gix-quote 0.10.1, gix-ref 0.69.1, gix-refspec 0.47.1, gix-revision 0.52.0, gix-revwalk 0.38.0, gix-sec 0.16.1, gix-shallow 0.15.1, gix-status 0.37.0, gix-submodule 0.36.1, gix-tempfile 26.0.1, gix-trace 0.3.1, gix-transport 0.62.0, gix-traverse 0.64.0, gix-url 0.40.1, gix-utils 0.5.2, gix-validate 0.13.1, gix-worktree 0.59.0, gix-worktree-stream 0.39.0, gix-zlib 0.4.0, indoc 2.0.7, inventory 0.3.24, itoa 1.0.18, libc 0.2.192, lsp-server 0.7.9, mago-allocator 1.47.6, mago-bytes 1.47.6, mago-casing 1.47.6, mago-collector 1.47.6, mago-database 1.47.6, mago-extension 1.47.6, mago-formatter 1.47.6, mago-linter 1.47.6, mago-names 1.47.6, mago-php-version 1.47.6, mago-phpdoc-syntax 1.47.6, mago-reporting 1.47.6, mago-span 1.47.6, mago-syntax 1.47.6, mago-syntax-core 1.47.6, mago-text-edit 1.47.6, mago-word 1.47.6, miniz_oxide 0.8.9, os_str_bytes 6.6.1, paste 1.0.15, pastey 0.1.1, pep440_rs 0.7.3, pep508_rs 0.9.2, pin-project-lite 0.2.17, portable-atomic 1.15.0, portable-atomic-util 0.2.8, prettyplease 0.2.37, proc-macro2 1.0.107, quote 1.0.47, ref-cast 1.0.27, ref-cast-impl 1.0.27, rustc-hash 2.1.3, rustversion 1.0.23, ryu 1.0.23, ryu-js 1.0.3, semver 1.0.28, seq-macro 0.3.6, serde 1.0.229, serde_bytes 0.11.19, serde_core 1.0.229, serde_derive 1.0.229, serde_derive_internals 0.30.0, serde_json 1.0.151, serde_repr 0.1.21, serde_yaml 0.9.34+deprecated, simdutf8 0.1.5, syn 2.0.119, syn 3.0.4, thin-vec 0.2.19, thiserror 1.0.69, thiserror 2.0.20, thiserror-impl 1.0.69, thiserror-impl 2.0.20, typed-path 0.12.3, typed-path 0.13.0, typeid 1.0.3, unicode-id-start 1.4.0, unicode-ident 1.0.24, unscanny 0.1.0, utf8-zero 0.8.1, utf8parse 0.2.2, vte 0.14.1
 
 From https://github.com/carthage-software/mago/blob/ad48106b8d1dbf3140f3a4bd4d244a5e47c9e495/LICENSE-APACHE
 
@@ -3364,7 +3385,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### bitflags 1.3.2, bitflags 2.13.1, fraction 0.17.0, getopts 0.2.24, glob 0.3.4, log 0.4.34, num 0.4.3, num-bigint 0.4.8, num-complex 0.4.6, num-integer 0.1.47, num-iter 0.1.46, num-rational 0.4.2, num-traits 0.2.19, regex 1.13.1, regex-automata 0.4.18, regex-syntax 0.8.11, threadpool 1.8.1
+### bitflags 1.3.2, bitflags 2.13.1, fraction 0.17.0, getopts 0.2.24, glob 0.3.4, log 0.4.34, num 0.4.3, num-bigint 0.4.8, num-bigint 0.5.1, num-complex 0.4.6, num-integer 0.1.47, num-iter 0.1.46, num-rational 0.4.2, num-traits 0.2.19, regex 1.13.1, regex-automata 0.4.18, regex-syntax 0.8.11, threadpool 1.8.1
 
 ```text
 Copyright (c) 2014 The Rust Project Developers
@@ -7235,33 +7256,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### dprint-core 0.67.4
-
-```text
-The MIT License (MIT)
-
-Copyright (c) 2019-2023 David Sherret
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-### dprint-core 0.68.5, dprint-core 0.69.1
+### dprint-core 0.69.1, dprint-core 0.80.9
 
 ```text
 The MIT License (MIT)
@@ -7339,7 +7334,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### dprint-plugin-json 0.23.0, dprint-swc-ext 0.26.1, jsonc-parser 0.33.1
+### dprint-plugin-json 0.28.3, dprint-swc-ext 0.26.1, jsonc-parser 0.33.1, jsonc-parser 0.34.2
 
 From https://github.com/dprint/dprint-swc-ext/blob/9236c9292cd1f1e56ba2e55d592c69ef30fcaaba/LICENSE
 
@@ -7393,7 +7388,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### dprint-plugin-toml 0.8.0
+### dprint-plugin-toml 0.11.3
 
 ```text
 The MIT License (MIT)
@@ -7419,7 +7414,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### dprint-plugin-typescript 0.96.1
+### dprint-plugin-typescript 0.104.2
 
 ```text
 The MIT License (MIT)
@@ -8199,7 +8194,7 @@ DEALINGS IN THE SOFTWARE.
 # napi-rs/escape-simd publishes no license text: none in the escape-simd and json-escape-simd crates, and none in the repository at 4f54347555d2f520ac38b406cf69ff66d9570a57 or at HEAD (checked 2026-10-02). Its Cargo.toml declares `license = "MIT"`; no copyright line exists upstream to reproduce.
 ```
 
-### fancy-regex 0.17.0, fancy-regex 0.19.0
+### fancy-regex 0.17.0, fancy-regex 0.19.0, fancy-regex 0.21.0
 
 ```text
 # This is the list of Fancy Regex authors for copyright purposes.
@@ -8214,7 +8209,7 @@ Keith Hall
 Jon Perry
 ```
 
-### fancy-regex 0.17.0, fancy-regex 0.19.0
+### fancy-regex 0.17.0, fancy-regex 0.19.0, fancy-regex 0.21.0
 
 ```text
 The MIT License
@@ -9843,7 +9838,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### icu_collections 2.3.0, icu_locale_core 2.3.0, icu_normalizer 2.3.0, icu_normalizer_data 2.3.0, icu_properties 2.3.0, icu_properties_data 2.3.0, icu_provider 2.3.1, litemap 0.8.3, potential_utf 0.1.6, tinystr 0.8.4, writeable 0.6.4, yoke 0.8.3, yoke-derive 0.8.2, zerofrom 0.1.8, zerofrom-derive 0.1.7, zerotrie 0.2.5, zerovec 0.11.8, zerovec-derive 0.11.6
+### icu_casemap 2.4.0, icu_casemap_data 2.4.0, icu_collections 2.4.0, icu_locale_core 2.4.0, icu_normalizer 2.4.0, icu_normalizer_data 2.4.0, icu_properties 2.4.0, icu_properties_data 2.4.0, icu_provider 2.4.0, litemap 0.8.3, potential_utf 0.1.6, tinystr 0.8.5, writeable 0.6.4, yoke 0.8.4, yoke-derive 0.8.4, zerofrom 0.1.8, zerofrom-derive 0.1.7, zerotrie 0.2.5, zerovec 0.11.9, zerovec-derive 0.11.7
 
 ```text
 UNICODE LICENSE V3
@@ -10164,7 +10159,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### libc 0.2.189
+### libc 0.2.192
 
 ```text
 Copyright (c) The Rust Project Developers
@@ -13105,7 +13100,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### oxc_allocator 0.95.0, oxc_ast 0.95.0, oxc_ast_macros 0.95.0, oxc_ast_visit 0.95.0, oxc_codegen 0.95.0, oxc_compat 0.95.0, oxc_data_structures 0.95.0, oxc_diagnostics 0.95.0, oxc_ecmascript 0.95.0, oxc_estree 0.95.0, oxc_index 4.1.0, oxc_mangler 0.95.0, oxc_minifier 0.95.0, oxc_parser 0.95.0, oxc_regular_expression 0.95.0, oxc_semantic 0.95.0, oxc_sourcemap 6.1.1, oxc_span 0.95.0, oxc_syntax 0.95.0, oxc_traverse 0.95.0
+### oxc_allocator 0.160.0, oxc_allocator 0.95.0, oxc_ast 0.160.0, oxc_ast 0.95.0, oxc_ast_macros 0.160.0, oxc_ast_macros 0.95.0, oxc_ast_visit 0.160.0, oxc_ast_visit 0.95.0, oxc_codegen 0.95.0, oxc_compat 0.95.0, oxc_data_structures 0.160.0, oxc_data_structures 0.95.0, oxc_diagnostics 0.160.0, oxc_diagnostics 0.95.0, oxc_ecmascript 0.160.0, oxc_ecmascript 0.95.0, oxc_estree 0.160.0, oxc_estree 0.95.0, oxc_index 4.1.0, oxc_mangler 0.95.0, oxc_minifier 0.95.0, oxc_parser 0.160.0, oxc_parser 0.95.0, oxc_regular_expression 0.160.0, oxc_regular_expression 0.95.0, oxc_semantic 0.95.0, oxc_sourcemap 6.1.1, oxc_span 0.160.0, oxc_span 0.95.0, oxc_str 0.160.0, oxc_syntax 0.160.0, oxc_syntax 0.95.0, oxc_traverse 0.95.0
 
 From https://github.com/oxc-project/oxc-index-vec/blob/398e7357fdf40cc9e363b9269ba7e3c0abe6ca77/LICENSE
 From https://github.com/oxc-project/oxc-sourcemap/blob/0ec5dfd88b8903cb6bd46e5792e9c3c73b5ca011/LICENSE
@@ -13136,7 +13131,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### oxc_allocator 0.95.0, oxc_ast 0.95.0, oxc_ast_macros 0.95.0, oxc_ast_visit 0.95.0, oxc_codegen 0.95.0, oxc_compat 0.95.0, oxc_data_structures 0.95.0, oxc_diagnostics 0.95.0, oxc_ecmascript 0.95.0, oxc_estree 0.95.0, oxc_mangler 0.95.0, oxc_minifier 0.95.0, oxc_parser 0.95.0, oxc_regular_expression 0.95.0, oxc_semantic 0.95.0, oxc_span 0.95.0, oxc_syntax 0.95.0, oxc_traverse 0.95.0
+### oxc_allocator 0.160.0, oxc_allocator 0.95.0, oxc_ast 0.160.0, oxc_ast 0.95.0, oxc_ast_macros 0.160.0, oxc_ast_macros 0.95.0, oxc_ast_visit 0.160.0, oxc_ast_visit 0.95.0, oxc_codegen 0.95.0, oxc_compat 0.95.0, oxc_data_structures 0.160.0, oxc_data_structures 0.95.0, oxc_diagnostics 0.160.0, oxc_diagnostics 0.95.0, oxc_ecmascript 0.160.0, oxc_ecmascript 0.95.0, oxc_estree 0.160.0, oxc_estree 0.95.0, oxc_mangler 0.95.0, oxc_minifier 0.95.0, oxc_parser 0.160.0, oxc_parser 0.95.0, oxc_regular_expression 0.160.0, oxc_regular_expression 0.95.0, oxc_semantic 0.95.0, oxc_span 0.160.0, oxc_span 0.95.0, oxc_str 0.160.0, oxc_syntax 0.160.0, oxc_syntax 0.95.0, oxc_traverse 0.95.0
 
 From https://github.com/oxc-project/oxc/blob/454ee94ff30d8423520bba9488bed0e3f8d1c77b/THIRD-PARTY-LICENSE
 
@@ -13639,6 +13634,212 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+```
+
+### oxc_index 5.0.1
+
+```text
+                              Apache License
+                        Version 2.0, January 2004
+                     http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+   "License" shall mean the terms and conditions for use, reproduction,
+   and distribution as defined by Sections 1 through 9 of this document.
+
+   "Licensor" shall mean the copyright owner or entity authorized by
+   the copyright owner that is granting the License.
+
+   "Legal Entity" shall mean the union of the acting entity and all
+   other entities that control, are controlled by, or are under common
+   control with that entity. For the purposes of this definition,
+   "control" means (i) the power, direct or indirect, to cause the
+   direction or management of such entity, whether by contract or
+   otherwise, or (ii) ownership of fifty percent (50%) or more of the
+   outstanding shares, or (iii) beneficial ownership of such entity.
+
+   "You" (or "Your") shall mean an individual or Legal Entity
+   exercising permissions granted by this License.
+
+   "Source" form shall mean the preferred form for making modifications,
+   including but not limited to software source code, documentation
+   source, and configuration files.
+
+   "Object" form shall mean any form resulting from mechanical
+   transformation or translation of a Source form, including but
+   not limited to compiled object code, generated documentation,
+   and conversions to other media types.
+
+   "Work" shall mean the work of authorship, whether in Source or
+   Object form, made available under the License, as indicated by a
+   copyright notice that is included in or attached to the work
+   (an example is provided in the Appendix below).
+
+   "Derivative Works" shall mean any work, whether in Source or Object
+   form, that is based on (or derived from) the Work and for which the
+   editorial revisions, annotations, elaborations, or other modifications
+   represent, as a whole, an original work of authorship. For the purposes
+   of this License, Derivative Works shall not include works that remain
+   separable from, or merely link (or bind by name) to the interfaces of,
+   the Work and Derivative Works thereof.
+
+   "Contribution" shall mean any work of authorship, including
+   the original version of the Work and any modifications or additions
+   to that Work or Derivative Works thereof, that is intentionally
+   submitted to Licensor for inclusion in the Work by the copyright owner
+   or by an individual or Legal Entity authorized to submit on behalf of
+   the copyright owner. For the purposes of this definition, "submitted"
+   means any form of electronic, verbal, or written communication sent
+   to the Licensor or its representatives, including but not limited to
+   communication on electronic mailing lists, source code control systems,
+   and issue tracking systems that are managed by, or on behalf of, the
+   Licensor for the purpose of discussing and improving the Work, but
+   excluding communication that is conspicuously marked or otherwise
+   designated in writing by the copyright owner as "Not a Contribution."
+
+   "Contributor" shall mean Licensor and any individual or Legal Entity
+   on behalf of whom a Contribution has been received by Licensor and
+   subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   copyright license to reproduce, prepare Derivative Works of,
+   publicly display, publicly perform, sublicense, and distribute the
+   Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   (except as stated in this section) patent license to make, have made,
+   use, offer to sell, sell, import, and otherwise transfer the Work,
+   where such license applies only to those patent claims licensable
+   by such Contributor that are necessarily infringed by their
+   Contribution(s) alone or by combination of their Contribution(s)
+   with the Work to which such Contribution(s) was submitted. If You
+   institute patent litigation against any entity (including a
+   cross-claim or counterclaim in a lawsuit) alleging that the Work
+   or a Contribution incorporated within the Work constitutes direct
+   or contributory patent infringement, then any patent licenses
+   granted to You under this License for that Work shall terminate
+   as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the
+   Work or Derivative Works thereof in any medium, with or without
+   modifications, and in Source or Object form, provided that You
+   meet the following conditions:
+
+   (a) You must give any other recipients of the Work or
+       Derivative Works a copy of this License; and
+
+   (b) You must cause any modified files to carry prominent notices
+       stating that You changed the files; and
+
+   (c) You must retain, in the Source form of any Derivative Works
+       that You distribute, all copyright, patent, trademark, and
+       attribution notices from the Source form of the Work,
+       excluding those notices that do not pertain to any part of
+       the Derivative Works; and
+
+   (d) If the Work includes a "NOTICE" text file as part of its
+       distribution, then any Derivative Works that You distribute must
+       include a readable copy of the attribution notices contained
+       within such NOTICE file, excluding those notices that do not
+       pertain to any part of the Derivative Works, in at least one
+       of the following places: within a NOTICE text file distributed
+       as part of the Derivative Works; within the Source form or
+       documentation, if provided along with the Derivative Works; or,
+       within a display generated by the Derivative Works, if and
+       wherever such third-party notices normally appear. The contents
+       of the NOTICE file are for informational purposes only and
+       do not modify the License. You may add Your own attribution
+       notices within Derivative Works that You distribute, alongside
+       or as an addendum to the NOTICE text from the Work, provided
+       that such additional attribution notices cannot be construed
+       as modifying the License.
+
+   You may add Your own copyright statement to Your modifications and
+   may provide additional or different license terms and conditions
+   for use, reproduction, or distribution of Your modifications, or
+   for any such Derivative Works as a whole, provided Your use,
+   reproduction, and distribution of the Work otherwise complies with
+   the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise,
+   any Contribution intentionally submitted for inclusion in the Work
+   by You to the Licensor shall be under the terms and conditions of
+   this License, without any additional terms or conditions.
+   Notwithstanding the above, nothing herein shall supersede or modify
+   the terms of any separate license agreement you may have executed
+   with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade
+   names, trademarks, service marks, or product names of the Licensor,
+   except as required for reasonable and customary use in describing the
+   origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or
+   agreed to in writing, Licensor provides the Work (and each
+   Contributor provides its Contributions) on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+   implied, including, without limitation, any warranties or conditions
+   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+   PARTICULAR PURPOSE. You are solely responsible for determining the
+   appropriateness of using or redistributing the Work and assume any
+   risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory,
+   whether in tort (including negligence), contract, or otherwise,
+   unless required by applicable law (such as deliberate and grossly
+   negligent acts) or agreed to in writing, shall any Contributor be
+   liable to You for damages, including any direct, indirect, special,
+   incidental, or consequential damages of any character arising as a
+   result of this License or out of the use or inability to use the
+   Work (including but not limited to damages for loss of goodwill,
+   work stoppage, computer failure or malfunction, or any and all
+   other commercial damages or losses), even if such Contributor
+   has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing
+   the Work or Derivative Works thereof, You may choose to offer,
+   and charge a fee for, acceptance of support, warranty, indemnity,
+   or other liability obligations and/or rights consistent with this
+   License. However, in accepting such obligations, You may act only
+   on Your own behalf and on Your sole responsibility, not on behalf
+   of any other Contributor, and only if You agree to indemnify,
+   defend, and hold each Contributor harmless for any liability
+   incurred by, or claims asserted against, such Contributor by reason
+   of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+APPENDIX: How to apply the Apache License to your work.
+
+   To apply the Apache License to your work, attach the following
+   boilerplate notice, with the fields enclosed by brackets "[]"
+   replaced with your own identifying information. (Don't include
+   the brackets!)  The text should be enclosed in the appropriate
+   comment syntax for the file format. We also recommend that a
+   file or class name and description of purpose be included on the
+   same "printed page" as the copyright notice for easier
+   identification within third-party archives.
+
+Copyright 2016 The Miri Developers
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
 ```
 
 ### parcel_sourcemap 2.1.1
@@ -17452,9 +17653,9 @@ SOFTWARE.
 # Gankra/sptr publishes no license text: none in the sptr crate, and none in the repository at e59792814876b4948279ec3121921fbe827b1077 or at HEAD (checked 2026-10-02). Its Cargo.toml declares `license = "MIT OR Apache-2.0"`; no copyright line exists upstream to reproduce.
 ```
 
-### sqruff-lib 0.40.0, sqruff-lib-core 0.40.0, sqruff-lib-dialects 0.40.0
+### sqruff-lib 0.45.0, sqruff-lib-core 0.45.0, sqruff-lib-dialects 0.45.0
 
-From https://github.com/quarylabs/sqruff/blob/f52c46416977c65ad967956d883dedcf8210920d/LICENSE
+From https://github.com/quarylabs/sqruff/blob/903ee69ec7ce14ce49433a93c02ca2b3e30907f6/LICENSE
 
 ```text
                                  Apache License
@@ -17894,7 +18095,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### synstructure 0.13.2
+### synstructure 0.13.2, synstructure 0.14.0
 
 ```text
 Copyright 2016 Nika Layzell

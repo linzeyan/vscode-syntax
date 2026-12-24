@@ -96,27 +96,25 @@ ${agreeing.length ? `<details><summary>${agreeing.length} agreeing rows</summary
       }
     }
     const pictures = [...shots.entries()]
-      .map(([name, pair]) =>
-        `<figure><figcaption>${escape(name)} — ${escape(pair.caption ?? "")}</figcaption>
+      .map(([name, pair]) => `<figure><figcaption>${escape(name)} — ${escape(pair.caption ?? "")}</figcaption>
 <div class=pair>
 ${
-          ["original", "poly"].map((label) =>
-            `<div><div class=label>${label}</div>${
-              pair[label]
-                ? `<a href="${escape(pair[label])}"><img src="${escape(pair[label])}" loading=lazy></a>`
-                : "<p class=none>(no picture)</p>"
-            }</div>`
-          ).join("\n")
-        }
-</div></figure>`
-      )
+  ["original", "poly"].map((label) =>
+    `<div><div class=label>${label}</div>${
+      pair[label]
+        ? `<a href="${escape(pair[label])}"><img src="${escape(pair[label])}" loading=lazy></a>`
+        : "<p class=none>(no picture)</p>"
+    }</div>`
+  ).join("\n")
+}
+</div></figure>`)
       .join("\n");
 
     sections.push(`<section id="${escape(set.id)}">
 <h2>${escape(set.title)}</h2>
 <p>VSCode ${escape(diff[set.id].vscode ?? "?")} · original: ${
-      escape((original?.extensions ?? []).join(", ") || "-")
-    } · poly: ${escape((poly?.extensions ?? []).join(", ") || "-")}</p>
+  escape((original?.extensions ?? []).join(", ") || "-")
+} · poly: ${escape((poly?.extensions ?? []).join(", ") || "-")}</p>
 ${(result.problems ?? []).map((one) => `<p class=problem>!! ${escape(one)}</p>`).join("\n")}
 ${result.summary ? `<pre>${escape(JSON.stringify(result.summary, null, 2))}</pre>` : ""}
 ${(result.notes ?? []).map((one) => `<p class=note>${escape(one)}</p>`).join("\n")}

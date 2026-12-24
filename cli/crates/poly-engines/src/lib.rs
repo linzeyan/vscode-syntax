@@ -182,10 +182,14 @@ fn format_typescript(path: &Path, text: &str, opts: FormatOptions) -> Result<Opt
     dprint_plugin_typescript::format_text(dprint_plugin_typescript::FormatTextOptions {
         path,
         extension: None,
-        text: text.to_string(),
+        text,
         config,
-        external_formatter: Some(&embedded_in_typescript),
+        external_formatter: Some(&|lang, text, config| {
+            Ok(embedded_in_typescript(lang, text, config)?)
+        }),
+        memory: &Default::default(),
     })
+    .map_err(|e| anyhow!("{e}"))
 }
 
 /// A tagged template whose tag names a language poly formats.
@@ -217,7 +221,7 @@ fn embedded_in_typescript(
         ..FormatOptions::default()
     };
     let formatted = match lang {
-        "css" => embedded_css(&text, config),
+        "less" => embedded_css(&text, config),
         // markup_fmt's own `Language::Html`, with the inner callback poly uses
         // everywhere else, so a `<style>` inside an html`` template reaches
         // malva exactly as it would in a .html file.
@@ -271,11 +275,16 @@ fn embedded_css(
 fn format_json(path: &Path, text: &str, opts: FormatOptions) -> Result<Option<String>> {
     use dprint_plugin_json::configuration::{Configuration, ConfigurationBuilder};
     static CONFIG: OnceLock<Configuration> = OnceLock::new();
+    let keep_key_order = || {
+        let mut builder = ConfigurationBuilder::new();
+        builder.package_json_apply_conventions(false);
+        builder
+    };
     let overridden;
     let config = if opts.is_default() {
-        CONFIG.get_or_init(|| ConfigurationBuilder::new().build())
+        CONFIG.get_or_init(|| keep_key_order().build())
     } else {
-        let mut builder = ConfigurationBuilder::new();
+        let mut builder = keep_key_order();
         if let Some(width) = opts.line_width {
             builder.line_width(width.into());
         }
@@ -288,7 +297,14 @@ fn format_json(path: &Path, text: &str, opts: FormatOptions) -> Result<Option<St
         overridden = builder.build();
         &overridden
     };
-    dprint_plugin_json::format_text(path, text, config).map_err(Into::into)
+    let formatted = dprint_plugin_json::format_text(path, text, config, &Default::default())?;
+    // The formatter checks a bare word by its first character only, so on its
+    // own it lays out `{"on": nope}` as if it were JSON.
+    if let Err(e) = jsonc_parser::parse_to_ast(text, &Default::default(), &Default::default()) {
+        let (line, col) = line_col(text, e.range().start);
+        return Err(anyhow!("Line {line}, column {col}: {}", e.kind()));
+    }
+    Ok(formatted)
 }
 
 /// Languages `minify` can act on.
@@ -643,7 +659,7 @@ fn format_toml(path: &Path, text: &str, opts: FormatOptions) -> Result<Option<St
         overridden = builder.build();
         &overridden
     };
-    dprint_plugin_toml::format_text(path, text, config).map_err(Into::into)
+    dprint_plugin_toml::format_text(path, text, config, &Default::default()).map_err(Into::into)
 }
 
 fn format_css(text: &str, lang: &str, opts: FormatOptions) -> Result<Option<String>> {
@@ -1619,6 +1635,34 @@ mod tests {
                 "{broken:?}: {err:?} has no position"
             );
         }
+    }
+
+    /// A line of forty brackets formats in the time a line takes.
+    ///
+    /// The printers behind these three took twice as long, and twice the
+    /// memory, for every level: a value nested twenty-odd deep filled 2 GB and
+    /// the editor's daemon went with it.
+    #[test]
+    fn regression_fb20261225a_nested_values_do_not_double() {
+        for (name, before, open, close) in [
+            ("a.json", "", "{\"a\": ", "}"),
+            ("a.toml", "a = ", "[", "]"),
+            ("a.ts", "const a = ", "f({ a: [", "] })"),
+            ("a.tsx", "const a = ", "<A b={", "} />"),
+        ] {
+            let text = format!("{before}{}1{}\n", open.repeat(40), close.repeat(40));
+            format_file(Path::new(name), &text).unwrap_or_else(|e| panic!("{name}: {e}"));
+        }
+    }
+
+    /// dprint-plugin-json 0.28 reads a misspelled literal as a word and prints
+    /// it back; the file is still not JSON, and the author is still told where.
+    #[test]
+    fn a_misspelled_json_literal_is_an_error_with_a_position() {
+        let err = format_file(Path::new("a.json"), "{\n  \"on\": nope\n}\n")
+            .expect_err("`nope` is not a JSON value")
+            .to_string();
+        assert!(err.contains("Line 2, column 9"), "{err}");
     }
 
     /// PHP takes all three knobs, and like lua has no `honored` arm saying so,
