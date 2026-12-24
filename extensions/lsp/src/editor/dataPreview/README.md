@@ -19,6 +19,8 @@ own formatting and lint for the same reason. What differs:
 - `data.view.html` loads `perspective-viewer.js` from beside itself rather than from unpkg, which upstream's own copy in
   the VSIX was shadowed by. Nothing is loaded from the network, so the policy no longer allows scripts from `https:`.
 - `data.view.html` has no ko-fi link.
-- `data.view.js` drops a message that is not an array where it expects Arrow's bytes. VSCode's webview host sends the
+- `data.view.js` takes Arrow's bytes as a `Uint8Array`; upstream sent them as an array of numbers, which VSCode turns into
+  JSON on the way.
+- `data.view.js` drops a message that is not a `Uint8Array` where it expects Arrow's bytes. VSCode's webview host sends the
   first page in a window an empty string, which went to `viewer.load()` as an empty Arrow file: that preview's grid
   stayed blank, whatever the file.

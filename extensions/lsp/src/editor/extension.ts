@@ -1669,11 +1669,26 @@ function countReferencesInGutter(context: vscode.ExtensionContext): void {
    */
   const unanswered = new Map<string, Set<string>>();
 
+  /** Every refs lens whose last question went unanswered, drawn from a kept count or not. */
+  const silent = new Map<string, Set<string>>();
+  const noAnswer = (at: vscode.Uri, id: string) => {
+    const key = at.toString();
+    silent.set(key, (silent.get(key) ?? new Set<string>()).add(id));
+    askAgainLater(at, "no reference provider answered");
+  };
+  /** The retries start over once everything has been answered, or one lens nothing answers for is asked for ever. */
+  const answeredAgain = (at: vscode.Uri) => {
+    if (!silent.get(at.toString())?.size) {
+      retried.delete(at.toString());
+    }
+  };
+
   /** An answer: reused for `REUSE_MS`, and kept for the next session. */
   const settle = (at: vscode.Uri, id: string, count: number) => {
     counted.set(at.toString(), id, count);
     unanswered.get(at.toString())?.delete(id);
-    retried.delete(at.toString());
+    silent.get(at.toString())?.delete(id);
+    answeredAgain(at);
     const place = placeOf(at);
     if (place) {
       store.set(place.folder, place.file, id, count);
@@ -1695,7 +1710,7 @@ function countReferencesInGutter(context: vscode.ExtensionContext): void {
         // until it can answer rather than turning into a `no refs` that is
         // only a guess.
         if (!others && counts === "refs") {
-          askAgainLater(at, "no reference provider answered");
+          noAnswer(at, id);
           return;
         }
         const count = others?.length ?? 0;
@@ -1784,7 +1799,7 @@ function countReferencesInGutter(context: vscode.ExtensionContext): void {
         // probe would wait on a server that may still be loading, and that
         // wait is what the store is for.
       } else if (await answersReferences(document, targets, refsAnswer, token)) {
-        retried.delete(document.uri.toString());
+        answeredAgain(document.uri);
         if (place) {
           store.answer(place.folder, document.languageId, "refs");
         }
@@ -1904,7 +1919,7 @@ function countReferencesInGutter(context: vscode.ExtensionContext): void {
         if (!others && counts === "refs") {
           const hidden = unanswered.get(at.toString()) ?? new Set<string>();
           unanswered.set(at.toString(), hidden.add(id));
-          askAgainLater(at, "no reference provider answered");
+          noAnswer(at, id);
           redrawSoon();
           lens.command = { title: "", command: "" };
           return lens;
@@ -1948,6 +1963,7 @@ function countReferencesInGutter(context: vscode.ExtensionContext): void {
     vscode.workspace.onDidCloseTextDocument((document) => {
       counted.forget(document.uri.toString());
       unanswered.delete(document.uri.toString());
+      silent.delete(document.uri.toString());
       retried.delete(document.uri.toString());
     }),
   );

@@ -586,21 +586,22 @@ pub fn lint(lang: &str, path: &Path, text: &str) -> Option<Vec<Issue>> {
     let base = base_of(path)?;
     let read = |path: &Path| std::fs::read_to_string(path).ok();
     let mut files = Files::new(&read);
+    let places = crate::lint::Places::new(text);
     let mut found = Vec::new();
     for reference in references(text, &documents) {
         if reference.literal {
             continue;
         }
         if let Target::Missing(message) = files.resolve(&base, &documents, &reference) {
-            found.push(issue(text, &reference.at, message));
+            found.push(issue(&places, &reference.at, message));
         }
     }
     Some(found)
 }
 
-fn issue(text: &str, at: &Range<usize>, message: String) -> Issue {
-    let (line, col) = crate::lint::line_col(text, at.start);
-    let (end_line, end_col) = crate::lint::line_col(text, at.end);
+fn issue(places: &crate::lint::Places, at: &Range<usize>, message: String) -> Issue {
+    let (line, col) = places.line_col(at.start);
+    let (end_line, end_col) = places.line_col(at.end);
     Issue {
         line,
         col,

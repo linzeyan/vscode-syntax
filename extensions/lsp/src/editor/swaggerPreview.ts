@@ -65,6 +65,7 @@ export function parse(content: string, languageId: string): unknown {
 export async function isSpec(file: string): Promise<boolean> {
   try {
     const content = await fs.readFile(file, "utf8");
+    if (!/swagger|openapi/.test(content)) return false;
     const parsed: Versions = file.endsWith(".json") ? JSON.parse(content) : yaml.load(content);
     return !!parsed && (parsed.swagger === "2.0" || !!(parsed.openapi && parsed.openapi.match(/^3\.[01]\.\d/)));
   } catch {
@@ -74,6 +75,7 @@ export async function isSpec(file: string): Promise<boolean> {
 
 /** The schema redhat.vscode-yaml should validate a document against, as upstream's contributor names it. */
 export function schemaOf(text: string): string | null {
+  if (!/swagger|openapi/.test(text)) return null;
   const parsed = yaml.load(text) as Versions;
   if (parsed) {
     if (parsed.swagger === "2.0") return "swaggerviewer:swagger";
@@ -174,7 +176,16 @@ export function url(file: string): string {
   return `${origin}/${tokenOf(file)}`;
 }
 
-/** Whether a preview of the file was ever opened, so edits to it are worth bundling. */
+/** A framed preview went away: unless another page shows the file, its edits are no longer worth bundling. */
+export function closed(file: string): void {
+  const token = tokens.get(file.toLowerCase());
+  if (!token || (pages.get(token)?.size ?? 0) > 1) return;
+  tokens.delete(file.toLowerCase());
+  specs.delete(token);
+  pages.delete(token);
+}
+
+/** Whether a preview of the file is open, so edits to it are worth bundling. */
 export function previewed(file: string): boolean {
   return tokens.has(file.toLowerCase());
 }

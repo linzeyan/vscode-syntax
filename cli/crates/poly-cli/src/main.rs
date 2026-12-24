@@ -24,15 +24,23 @@ use poly_tools::run::FileIssue;
 use rayon::prelude::*;
 use report::Format;
 
+/// The parsers recurse once per level of nesting, and an overflow ends the
+/// process: every open file loses its diagnostics with the daemon. Reserved
+/// address space, not memory.
+const STACK: usize = 256 << 20;
+
 fn main() {
-    let code = match run() {
-        Ok(code) => code,
-        Err(err) => {
-            eprintln!("error: {err:#}");
-            2
-        }
-    };
-    std::process::exit(code);
+    let worker = std::thread::Builder::new()
+        .stack_size(STACK)
+        .spawn(|| match run() {
+            Ok(code) => code,
+            Err(err) => {
+                eprintln!("error: {err:#}");
+                2
+            }
+        })
+        .expect("a thread to work on");
+    std::process::exit(worker.join().unwrap_or(101));
 }
 
 fn run() -> Result<i32> {
@@ -212,6 +220,7 @@ fn init_thread_pool() {
         std::thread::available_parallelism().map_or(1, |n| n.get().saturating_sub(1).max(1));
     let _ = rayon::ThreadPoolBuilder::new()
         .num_threads(threads)
+        .stack_size(STACK)
         .build_global();
 }
 

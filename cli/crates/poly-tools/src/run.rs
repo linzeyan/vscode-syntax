@@ -60,6 +60,34 @@ fn run_impl(
     Ok(child.wait_with_output()?.stdout)
 }
 
+/// How many bytes of paths one command line is given. Windows runs a
+/// `node_modules/.bin/*.cmd` through cmd.exe, whose line ends at 8,191
+/// characters; macOS allows 1 MB, the environment included.
+const PATHS_PER_RUN: usize = if cfg!(windows) { 7_000 } else { 256 * 1024 };
+
+/// `lint` over `files`, in as many runs as the command line needs: a tool that
+/// does not start answers for none of them.
+fn in_batches(
+    files: &[PathBuf],
+    lint: impl Fn(&[PathBuf]) -> Result<Vec<FileIssue>>,
+) -> Result<Vec<FileIssue>> {
+    let mut issues = Vec::new();
+    let (mut start, mut bytes) = (0, 0);
+    for (at, file) in files.iter().enumerate() {
+        // The space before it and the quotes Windows may put around it.
+        let length = file.as_os_str().len() + 3;
+        if at > start && bytes + length > PATHS_PER_RUN {
+            issues.extend(lint(&files[start..at])?);
+            (start, bytes) = (at, 0);
+        }
+        bytes += length;
+    }
+    if start < files.len() {
+        issues.extend(lint(&files[start..])?);
+    }
+    Ok(issues)
+}
+
 /// Generic stdin->stdout formatter invocation (prettier, rustfmt, shfmt).
 /// Non-zero exit means the tool rejected the input (syntax error).
 pub fn format_stdin(cmd: &Path, args: &[&str], text: &str) -> Result<Option<String>> {
@@ -242,8 +270,10 @@ fn shellcheck_parse(
 }
 
 pub fn shellcheck_files(cmd: &Path, files: &[PathBuf]) -> Result<Vec<FileIssue>> {
-    let out = run(cmd, &["-f", "json"], files, None)?;
-    shellcheck_parse(&out, &|file| std::fs::read_to_string(file).ok())
+    in_batches(files, |files| {
+        let out = run(cmd, &["-f", "json"], files, None)?;
+        shellcheck_parse(&out, &|file| std::fs::read_to_string(file).ok())
+    })
 }
 
 pub fn shellcheck_stdin(cmd: &Path, text: &str) -> Result<Vec<Issue>> {
@@ -340,7 +370,9 @@ fn hadolint_parse(stdout: &[u8]) -> Result<Vec<FileIssue>> {
 }
 
 pub fn hadolint_files(cmd: &Path, files: &[PathBuf]) -> Result<Vec<FileIssue>> {
-    hadolint_parse(&run(cmd, &["--format", "json", "--no-fail"], files, None)?)
+    in_batches(files, |files| {
+        hadolint_parse(&run(cmd, &["--format", "json", "--no-fail"], files, None)?)
+    })
 }
 
 pub fn hadolint_stdin(cmd: &Path, text: &str) -> Result<Vec<Issue>> {
@@ -451,8 +483,9 @@ const NO_SHELLCHECK: &str = "-shellcheck=";
 
 pub fn actionlint_files(cmd: &Path, files: &[PathBuf]) -> Result<Vec<FileIssue>> {
     let args = ["-format", "{{json .}}", NO_SHELLCHECK];
-    let out = run(cmd, &args, files, None)?;
-    actionlint_parse(&out)
+    in_batches(files, |files| {
+        actionlint_parse(&run(cmd, &args, files, None)?)
+    })
 }
 
 pub fn actionlint_stdin(cmd: &Path, text: &str) -> Result<Vec<Issue>> {
@@ -524,8 +557,10 @@ fn swiftlint_parse(stdout: &[u8], fallback: &Path) -> Result<Vec<FileIssue>> {
 }
 
 pub fn swiftlint_files(cmd: &Path, files: &[PathBuf]) -> Result<Vec<FileIssue>> {
-    let stdout = run(cmd, &["lint", "--reporter", "json"], files, None)?;
-    swiftlint_parse(&stdout, Path::new(""))
+    in_batches(files, |files| {
+        let stdout = run(cmd, &["lint", "--reporter", "json"], files, None)?;
+        swiftlint_parse(&stdout, Path::new(""))
+    })
 }
 
 pub fn swiftlint_stdin(cmd: &Path, path: &Path, text: &str) -> Result<Vec<Issue>> {
@@ -1445,7 +1480,9 @@ struct EslintFile {
 }
 
 pub fn eslint_files(cmd: &Path, files: &[PathBuf]) -> Result<Vec<FileIssue>> {
-    eslint_parse(&run(cmd, &["--format", "json"], files, None)?)
+    in_batches(files, |files| {
+        eslint_parse(&run(cmd, &["--format", "json"], files, None)?)
+    })
 }
 
 /// Lint an unsaved buffer. eslint resolves its flat config from the *cwd*, so
@@ -1540,8 +1577,10 @@ fn biome_url(category: &str) -> Option<String> {
 /// and prints a human message to stderr), so lint always runs over real
 /// files. That is fine for lint-on-save, where the buffer is already on disk.
 pub fn biome_files(cmd: &Path, root: &Path, files: &[PathBuf]) -> Result<Vec<FileIssue>> {
-    let stdout = run_in(cmd, root, &["lint", "--reporter=json"], files, None)?;
-    biome_parse(&stdout, root)
+    in_batches(files, |files| {
+        let stdout = run_in(cmd, root, &["lint", "--reporter=json"], files, None)?;
+        biome_parse(&stdout, root)
+    })
 }
 
 fn biome_parse(stdout: &[u8], root: &Path) -> Result<Vec<FileIssue>> {
@@ -1842,14 +1881,10 @@ pub fn arity_dir(cmd: &Path, root: &Path, files: &[PathBuf]) -> Result<Vec<FileI
                 .unwrap_or_else(|_| file.clone())
         })
         .collect();
-    let stdout = run_in(
-        cmd,
-        root,
-        &["lint", "--output", "json", "--force-exclude"],
-        &relative,
-        None,
-    )?;
-    arity_parse(&stdout, root)
+    in_batches(&relative, |files| {
+        let args = ["lint", "--output", "json", "--force-exclude"];
+        arity_parse(&run_in(cmd, root, &args, files, None)?, root)
+    })
 }
 
 /// Distinguishes concurrent `buf format` calls. See `buf_format`.
@@ -1915,6 +1950,39 @@ pub fn buf_format(cmd: &Path, path: &Path, text: &str) -> Result<Option<String>>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A file list longer than a command line still gets every file linted.
+    ///
+    /// All of it was one command, and past the system's limit (a few hundred
+    /// files on Windows) the linter did not start: `poly check` reported that
+    /// it failed, and nothing about any file.
+    #[cfg(unix)]
+    #[test]
+    fn regression_fb20261225d_a_long_file_list_is_linted_whole() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::tempdir().unwrap();
+        let tool = dir.path().join("eslint");
+        std::fs::write(
+            &tool,
+            r#"#!/bin/sh
+shift 2
+printf '['
+for file; do
+  printf '%s{"filePath":"%s","messages":[{"ruleId":"r","severity":1,"message":"m","line":1,"column":1}]}' "$comma" "$file"
+  comma=,
+done
+printf ']'
+"#,
+        )
+        .unwrap();
+        std::fs::set_permissions(&tool, std::fs::Permissions::from_mode(0o755)).unwrap();
+        // 3 MB of paths: macOS allows a command 1 MB, Linux 2 MB.
+        let files: Vec<PathBuf> = (0..30_000)
+            .map(|n| PathBuf::from(format!("/work/{}/file-{n}.ts", "folder/".repeat(12))))
+            .collect();
+        let found = eslint_files(&tool, &files).expect("the linter has to start");
+        assert!(found.iter().map(|one| &one.file).eq(&files));
+    }
     // Asserted on rather than constructed here: what a parser reports is
     // `severity_of`'s answer now, and these tests are how that is pinned.
     use poly_core::diag::Severity;

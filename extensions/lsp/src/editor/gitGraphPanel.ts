@@ -239,6 +239,10 @@ class GraphPanel {
   private stale = false;
   private viewer = diffViewer();
   private timer: ReturnType<typeof setTimeout> | undefined;
+  /** The newest load, and the one still reading: an older one's answer is dropped. */
+  private turn = 0;
+  private reading = 0;
+  private changed = false;
   private watching = new Map<string, vscode.Disposable>();
   private readonly disposables: vscode.Disposable[] = [];
 
@@ -412,10 +416,22 @@ class GraphPanel {
       return;
     }
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => void this.load(), 250);
+    this.timer = setTimeout(() => {
+      if (this.reading) this.changed = true;
+      else void this.load();
+    }, 250);
   }
 
   async load(): Promise<void> {
+    const turn = this.reading = ++this.turn;
+    this.changed = false;
+    await this.read(turn);
+    if (turn !== this.turn) return;
+    this.reading = 0;
+    if (this.changed) this.refresh();
+  }
+
+  private async read(turn: number): Promise<void> {
     this.stale = false;
     const repo = this.repo;
     const repos = this.repos();
@@ -433,7 +449,7 @@ class GraphPanel {
         remotesOf(git),
         git(["config", "--get", "diff.tool"]).then((tool) => tool.trim() !== "", () => false),
       ]);
-      if (repo !== this.repo || scope !== this.scope) return;
+      if (turn !== this.turn) return;
       await this.post({
         type: "graph",
         repos,
@@ -452,6 +468,7 @@ class GraphPanel {
       });
       if (this.tab === "changes" && !readOnly) await this.patches(0, this.patchCount);
     } catch (error) {
+      if (turn !== this.turn) return;
       await this.post({ type: "error", message: String(error instanceof Error ? error.message : error) });
     }
   }

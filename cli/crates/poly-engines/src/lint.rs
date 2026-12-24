@@ -206,6 +206,47 @@ pub(crate) fn line_col(text: &str, offset: usize) -> (u32, u32) {
     (line, col)
 }
 
+/// `line_col` for a file with many findings: each one is counted from its line,
+/// or from the finding before it, rather than from the top of the file.
+pub(crate) struct Places<'a> {
+    text: &'a str,
+    starts: Vec<usize>,
+    last: std::cell::Cell<(usize, usize, usize)>,
+}
+
+impl<'a> Places<'a> {
+    pub(crate) fn new(text: &'a str) -> Self {
+        let starts = std::iter::once(0)
+            .chain(text.match_indices('\n').map(|(i, _)| i + 1))
+            .collect();
+        Places {
+            text,
+            starts,
+            last: Default::default(),
+        }
+    }
+
+    pub(crate) fn line_col(&self, offset: usize) -> (u32, u32) {
+        let offset = offset.min(self.text.len());
+        if !self.text.is_char_boundary(offset) {
+            return (0, 0);
+        }
+        let line = self.starts.partition_point(|&start| start <= offset) - 1;
+        let start = self.starts[line];
+        let chars = |from: usize, to: usize| self.text[from..to].chars().count();
+        let (at, at_line, at_col) = self.last.get();
+        let col = if at_line != line || at.abs_diff(offset) > offset - start {
+            chars(start, offset)
+        } else if at <= offset {
+            at_col + chars(at, offset)
+        } else {
+            at_col - chars(offset, at)
+        };
+        self.last.set((offset, line, col));
+        (line as u32, col as u32)
+    }
+}
+
 fn lint_sql(text: &str) -> Result<Vec<Issue>> {
     let linted = crate::sql_linter()?
         .lint_string(text, None, false)
@@ -425,6 +466,7 @@ fn lint_lua(path: &Path, text: &str) -> Result<Vec<Issue>> {
     // selene sorts by start position before printing, and `poly check` prints
     // findings in the order the linter hands them over.
     found.sort_by_key(|one| one.diagnostic.start_position());
+    let places = Places::new(text);
     Ok(found
         .into_iter()
         .filter_map(|one| {
@@ -436,8 +478,8 @@ fn lint_lua(path: &Path, text: &str) -> Result<Vec<Issue>> {
                 selene_lib::lints::Severity::Warning => severity_of("selene", Reported::Warning),
             };
             let diagnostic = one.diagnostic;
-            let (line, col) = line_col(text, diagnostic.primary_label.range.0 as usize);
-            let (end_line, end_col) = line_col(text, diagnostic.primary_label.range.1 as usize);
+            let (line, col) = places.line_col(diagnostic.primary_label.range.0 as usize);
+            let (end_line, end_col) = places.line_col(diagnostic.primary_label.range.1 as usize);
             Some(Issue {
                 line,
                 col,
@@ -980,8 +1022,9 @@ fn lint_typescript(path: &Path, text: &str) -> Result<Vec<Issue>> {
     });
     let (parsed, diagnostics) = match result {
         Ok(pair) => pair,
-        Err(parse) => return Ok(vec![js_parse_error(text, &parse)]),
+        Err(parse) => return Ok(vec![js_parse_error(&Places::new(text), &parse)]),
     };
+    let places = Places::new(text);
     // swc recovers from most syntax errors and keeps parsing, so a file can be
     // linted and invalid at once. Those recovered errors are reported too:
     // `Err` above is only the one swc could not get past, and a run that showed
@@ -990,7 +1033,7 @@ fn lint_typescript(path: &Path, text: &str) -> Result<Vec<Issue>> {
     let mut issues: Vec<Issue> = parsed
         .diagnostics()
         .iter()
-        .map(|d| js_parse_error(text, d))
+        .map(|d| js_parse_error(&places, d))
         .collect();
     issues.extend(diagnostics.iter().map(|d| {
         // Diagnostics with no range are about the whole file; deno_lint has
@@ -998,7 +1041,7 @@ fn lint_typescript(path: &Path, text: &str) -> Result<Vec<Issue>> {
         let (line, col, end_line, end_col) = d
             .range
             .as_ref()
-            .map_or((0, 0, 0, 0), |r| span(text, r.range));
+            .map_or((0, 0, 0, 0), |r| span(&places, r.range));
         Issue {
             line,
             col,
@@ -1030,13 +1073,13 @@ fn lint_typescript(path: &Path, text: &str) -> Result<Vec<Issue>> {
 }
 
 /// The file is not JavaScript. swc's message, at swc's position.
-fn js_parse_error(text: &str, parse: &deno_ast::ParseDiagnostic) -> Issue {
+fn js_parse_error(places: &Places, parse: &deno_ast::ParseDiagnostic) -> Issue {
     use deno_ast::diagnostics::Diagnostic;
 
     // Through `span` rather than `display_position`, which is 1-based and
     // counts a tab as two columns: a file indented with tabs would put the
     // squiggle in the wrong place, and only in that file.
-    let (line, col, end_line, end_col) = span(text, parse.range());
+    let (line, col, end_line, end_col) = span(places, parse.range());
     Issue {
         line,
         col,
@@ -1058,10 +1101,10 @@ fn js_parse_error(text: &str, parse: &deno_ast::ParseDiagnostic) -> Issue {
 /// as the position every parse starts at, so subtracting it gives the byte
 /// offset into the text poly handed over -- and `line_col` takes it from there,
 /// so a deno_lint finding is placed exactly as a ruff or selene one is.
-fn span(text: &str, range: deno_ast::SourceRange) -> (u32, u32, u32, u32) {
+fn span(places: &Places, range: deno_ast::SourceRange) -> (u32, u32, u32, u32) {
     let start = deno_ast::StartSourcePos::START_SOURCE_POS;
-    let (line, col) = line_col(text, range.start.as_byte_index(start));
-    let (end_line, end_col) = line_col(text, range.end.as_byte_index(start));
+    let (line, col) = places.line_col(range.start.as_byte_index(start));
+    let (end_line, end_col) = places.line_col(range.end.as_byte_index(start));
     (line, col, end_line, end_col)
 }
 
@@ -1086,16 +1129,17 @@ fn span(text: &str, range: deno_ast::SourceRange) -> (u32, u32, u32, u32) {
 /// shape of the project rather than a defect. The parser has no such problem:
 /// a file either is GraphQL or is not.
 fn lint_graphql(text: &str) -> Vec<Issue> {
+    let places = Places::new(text);
     apollo_parser::Parser::new(text)
         .parse()
         .errors()
         .map(|error| {
-            let (line, col) = line_col(text, error.index());
+            let (line, col) = places.line_col(error.index());
             // `data` is the token the parser choked on, so the squiggle covers
             // it. It is empty for the errors that are about the end of the file
             // rather than about a token, and there the range collapses to the
             // position -- which is the honest extent of "it stopped here".
-            let (end_line, end_col) = line_col(text, error.index() + error.data().len());
+            let (end_line, end_col) = places.line_col(error.index() + error.data().len());
             Issue {
                 line,
                 col,
@@ -1365,8 +1409,13 @@ fn lint_php(path: &Path, text: &str) -> Vec<Issue> {
     // seven rules below all reason about code that parsed, and reporting them
     // over a half-parsed tree is how a missing brace turns into a page of
     // findings that vanish when it is added.
+    let places = Places::new(text);
     if program.has_errors() {
-        return program.errors.iter().map(|e| php_syntax(text, e)).collect();
+        return program
+            .errors
+            .iter()
+            .map(|e| php_syntax(&places, e))
+            .collect();
     }
 
     let names = mago_names::resolver::NameResolver::new(&arena).resolve(program);
@@ -1385,8 +1434,8 @@ fn lint_php(path: &Path, text: &str) -> Vec<Issue> {
                 .find(|a| a.kind == AnnotationKind::Primary)
                 .map(|a| a.span);
             let (start, end) = span.map_or((0, 0), |s| (s.start.offset, s.end.offset));
-            let (line, col) = line_col(text, start as usize);
-            let (end_line, end_col) = line_col(text, end as usize);
+            let (line, col) = places.line_col(start as usize);
+            let (end_line, end_col) = places.line_col(end as usize);
             // mago's `Issue` has a `link` field and its rules leave it empty;
             // the documentation is one page with an anchor per rule, so the
             // code poly already prints is the whole of the address. Unversioned
@@ -1415,12 +1464,12 @@ fn lint_php(path: &Path, text: &str) -> Vec<Issue> {
 }
 
 /// One parse error, as `php/syntax`.
-fn php_syntax(text: &str, error: &mago_syntax::error::ParseError) -> Issue {
+fn php_syntax(places: &Places, error: &mago_syntax::error::ParseError) -> Issue {
     use mago_span::HasSpan;
 
     let span = error.span();
-    let (line, col) = line_col(text, span.start.offset as usize);
-    let (end_line, end_col) = line_col(text, span.end.offset as usize);
+    let (line, col) = places.line_col(span.start.offset as usize);
+    let (end_line, end_col) = places.line_col(span.end.offset as usize);
     Issue {
         line,
         col,
@@ -1448,7 +1497,7 @@ pub(crate) fn php_format_error(text: &str) -> String {
     let program = mago_syntax::parser::parse_file(&arena, &file);
     match program.errors.first() {
         Some(error) => {
-            let issue = php_syntax(text, error);
+            let issue = php_syntax(&Places::new(text), error);
             format!(
                 "syntax error at line {}, col {}: {}",
                 issue.line + 1,

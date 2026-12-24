@@ -254,7 +254,7 @@ class Preview {
     if (rows.length > 0) {
       if (rows instanceof Uint8Array) {
         this.postDataInfo();
-        this.post(Array.from(rows));
+        this.post(rows);
       } else {
         this.post({ command: "refresh", ...this.info, data: rows });
       }
@@ -362,9 +362,11 @@ class Preview {
       }
     } catch (error) {
       if (error instanceof NotSaved) void vscode.window.showWarningMessage(error.message);
-      else {void vscode.window.showErrorMessage(
+      else {
+        void vscode.window.showErrorMessage(
           `Unable to save data file: '${uri.fsPath}'. \n\t Error: ${message(error)}`,
-        );}
+        );
+      }
     }
   }
 

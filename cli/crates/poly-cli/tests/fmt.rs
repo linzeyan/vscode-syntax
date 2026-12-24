@@ -62,6 +62,24 @@ fn fmt_fixture_repo() {
     assert_eq!(code, 0, "second --check must be clean: {stdout}");
 }
 
+/// One deeply nested file does not take the run down with it.
+///
+/// Every parser and printer here recurses, and ten thousand levels overflowed
+/// the stack: `poly fmt` died on a signal with the files after it untouched,
+/// and in the editor the daemon did.
+#[test]
+fn regression_fb20261225c_deep_nesting_does_not_crash() {
+    let dir = tempfile::tempdir().unwrap();
+    let deep = |open: &str, close: &str| open.repeat(10_000) + "1" + &close.repeat(10_000) + "\n";
+    std::fs::write(dir.path().join("a.yaml"), format!("a: {}", deep("[", "]"))).unwrap();
+    std::fs::write(dir.path().join("b.html"), deep("<div>", "</div>")).unwrap();
+    std::fs::write(dir.path().join("c.ts"), "const  x = 1;").unwrap();
+    let (code, _, stderr) = poly(dir.path(), &["fmt", "."]);
+    assert_eq!(code, 0, "{stderr}");
+    let last = std::fs::read_to_string(dir.path().join("c.ts")).unwrap();
+    assert_eq!(last, "const x = 1;\n");
+}
+
 /// A file the formatter choked on is reported in the same shape `poly check`
 /// uses for a lint violation, and on the same stream: CI parses one format or
 /// it parses none.

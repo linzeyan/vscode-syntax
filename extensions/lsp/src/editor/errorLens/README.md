@@ -24,6 +24,7 @@ own formatting and lint for the same reason. What differs:
   returns the function that rereads the settings and redraws. That is how poly stands aside while usernamehw.errorlens
   is installed and enabled: upstream's own configuration listener redraws too, and it would draw again otherwise.
 - `gutter.ts` reads the icons from `media/errorLens/` rather than `img/`.
+- `codeLens.ts` disposes its lens once, half a second after it is asked to. Upstream does it every half second from then on.
 - lodash is lodash-es, which poly already ships: `tsconfig.errorLens.json` and the build map `lodash/debounce` and
   `lodash/throttle` onto it, as they map the `src/...` imports onto this directory.
 

@@ -169,6 +169,8 @@ export class LanguageParser
 
   private disposeDocument(document: TextDocument) {
     this._parseData.delete(document)
+    this._parseFuncs.get(document)?.cancel()
+    this._parseFuncs.delete(document)
 
     if (this._activeEditor?.document === document) {
       this.emit('activeEditorDisposed', this._activeEditor)

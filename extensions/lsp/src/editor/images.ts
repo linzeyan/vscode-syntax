@@ -19,13 +19,20 @@ export interface ImageReference {
 // No `:` in the class, so a URL contributes only its path part -- which will
 // not resolve on disk, which is the answer we wanted anyway. The trailing
 // guard is what stops `.png` matching inside `a.pngx`.
-const IMAGE = /[\w.~@/\\-]+\.(?:png|jpe?g|gif|webp|svg|bmp|ico|avif)(?![A-Za-z0-9])/gi;
+//
+// Two patterns rather than one: as one, a run with no extension in it (a
+// base64 `data:` URL) is tried again from each of its characters.
+const WORD = /[\w.~@/\\-]+/g;
+const EXTENSION = /\.(?:png|jpe?g|gif|webp|svg|bmp|ico|avif)(?![A-Za-z0-9])/gi;
 
 export function imageReferences(line: string): ImageReference[] {
   const found: ImageReference[] = [];
-  for (const match of line.matchAll(IMAGE)) {
-    const start = match.index ?? 0;
-    found.push({ start, end: start + match[0].length, path: match[0] });
+  for (const word of line.matchAll(WORD)) {
+    const last = [...word[0].matchAll(EXTENSION)].at(-1);
+    if (last?.index) {
+      const path = word[0].slice(0, last.index + last[0].length);
+      found.push({ start: word.index, end: word.index + path.length, path });
+    }
   }
   return found;
 }

@@ -28,6 +28,9 @@ export class TodoTree implements vscode.TreeDataProvider<Node> {
   private files: { uri: vscode.Uri; todos: Todo[] }[] = [];
   private truncated = false;
   private scanning: Promise<void> | undefined;
+  /** What each file held when last read: a save reads again only the files that changed. */
+  private read = new Map<string, { mtime: number; size: number; todos: Todo[] }>();
+  private readTags = "";
 
   async refresh(): Promise<void> {
     // One scan at a time: a save during a scan should join it, not start a
@@ -49,24 +52,31 @@ export class TodoTree implements vscode.TreeDataProvider<Node> {
     const uris = await vscode.workspace.findFiles("**/*", undefined, MAX_FILES);
     this.truncated = uris.length >= MAX_FILES;
 
+    const before = this.readTags === tags.join() ? this.read : new Map<string, never>();
+    this.readTags = tags.join();
+    this.read = new Map();
     const found: { uri: vscode.Uri; todos: Todo[] }[] = [];
     for (const uri of uris) {
-      let bytes: Uint8Array;
+      let todos: Todo[];
       try {
         const stat = await vscode.workspace.fs.stat(uri);
         if (stat.size > MAX_BYTES) {
           continue;
         }
-        bytes = await vscode.workspace.fs.readFile(uri);
+        const key = uri.toString();
+        const kept = before.get(key);
+        // A binary file decodes to replacement characters rather than throwing,
+        // and replacement characters contain no tags -- so nothing extra is
+        // needed to skip them.
+        todos = kept?.mtime === stat.mtime && kept.size === stat.size
+          ? kept.todos
+          : findTodos(new TextDecoder().decode(await vscode.workspace.fs.readFile(uri)), tags);
+        this.read.set(key, { mtime: stat.mtime, size: stat.size, todos });
       } catch {
         // Deleted between the walk and the read, or not readable. Neither is
         // this view's problem.
         continue;
       }
-      // A binary file decodes to replacement characters rather than throwing,
-      // and replacement characters contain no tags -- so nothing extra is
-      // needed to skip them.
-      const todos = findTodos(new TextDecoder().decode(bytes), tags);
       if (todos.length > 0) {
         found.push({ uri, todos });
       }

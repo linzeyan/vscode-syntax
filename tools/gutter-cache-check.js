@@ -14,8 +14,12 @@
 // exact, and the bounds it asserts are what is visible rather than a threshold
 // somebody picked.
 //
+// The reference counts are driven here too, for the same reason: whether they
+// ever stop asking is timers and glue. See `regression_fb20261225f`.
+//
 // Usage: node tools/gutter-cache-check.js
 const Module = require("node:module");
+const { mock } = require("node:test");
 const { mkdirSync, rmSync, writeFileSync } = require("node:fs");
 const { tmpdir } = require("node:os");
 const { join, resolve } = require("node:path");
@@ -351,6 +355,74 @@ function load() {
   }
 }
 
+/**
+ * A lens nothing answers for is asked for three more times and then left alone.
+ *
+ * Beside one that is answered, it was asked for ever: each answer put the
+ * retries back to none spent, so the whole file's counts were asked again
+ * every 22 seconds for as long as it was open.
+ */
+async function regression_fb20261225f_retries_end(extension) {
+  const asked = [];
+  let minute = 0;
+  let drawing = Promise.resolve();
+  const at = (line) => new Range(new Position(line, 0), new Position(line, 5));
+  // 11 is a function; the ranges are `lineAt`'s, which this never needs.
+  const symbol = (name, line) => ({
+    name,
+    kind: 11,
+    range: new Range(line, 0, line + 1, 0),
+    selectionRange: { ...at(line), isEqual: () => false },
+    children: [],
+  });
+  vscode.workspace.getWorkspaceFolder = () => undefined;
+  vscode.workspace.getConfiguration = () => ({
+    get: (setting, fallback) => setting === "referencesCodeLens.enabled" || fallback,
+    inspect: () => undefined,
+  });
+  vscode.commands.executeCommand = (command, uri, position) => {
+    if (command === "vscode.executeDocumentSymbolProvider") {
+      return Promise.resolve([symbol("used", 0), symbol("silent", 2)]);
+    }
+    if (command !== "vscode.executeReferenceProvider") return Promise.resolve(undefined);
+    asked[minute] = (asked[minute] ?? 0) + 1;
+    return Promise.resolve(position.line === 0 ? [new vscode.Location(uri, new Range(5, 0, 5, 4))] : []);
+  };
+  const document = openDocument(join(WORKSPACE, "a.ts"), ["used()", "", "silent()", "", "", "used"]);
+  document.languageId = "typescript";
+  const live = { isCancellationRequested: false, onCancellationRequested: () => nothing };
+  vscode.languages.registerCodeLensProvider = (_, provider) => {
+    const draw = () => {
+      drawing = drawing.then(async () => {
+        const lenses = await provider.provideCodeLenses(document, live) ?? [];
+        for (const lens of lenses) if (!lens.command) await provider.resolveCodeLens(lens, live);
+      });
+    };
+    provider.onDidChangeCodeLenses?.(draw);
+    draw();
+    return nothing;
+  };
+
+  mock.timers.enable({ apis: ["setTimeout", "Date"] });
+  extension.activate({
+    subscriptions: [],
+    extensionUri: Uri.file(LSP),
+    extension: { id: "ricky.poly-lsp", packageJSON: { contributes: { commands: [] } } },
+  });
+  for (let second = 0; second < 600; second++) {
+    minute = Math.floor(second / 60);
+    mock.timers.tick(1000);
+    for (let turn = 0; turn < 5; turn++) await new Promise(setImmediate);
+    await drawing;
+  }
+  mock.timers.reset();
+  console.log(
+    `\nreference questions per minute, one of two lenses unanswered: ${Array.from(asked, (n) => n ?? 0).join(" ")}`,
+  );
+  if (!asked[0]) return ["the reference counts asked nothing, so whether they stop was not checked"];
+  return asked.length > 5 ? [`a file nobody touches is still being asked about after ${asked.length - 1} minutes`] : [];
+}
+
 async function main() {
   const lines = fixture();
   const extension = load();
@@ -430,6 +502,8 @@ async function main() {
       `closing the second editor left ${gutterTypes().length} types, wanted the ${WINDOW} still on screen`,
     );
   }
+
+  problems.push(...await regression_fb20261225f_retries_end(extension));
 
   if (problems.length > 0) {
     console.error(`\n${problems.length} problem(s):`);

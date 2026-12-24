@@ -1029,6 +1029,8 @@ tr.commit.selected td.graph > svg.graph > path:last-of-type {
 }
 
 .hunks {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(var(--lines, 20) * 1.45em);
   overflow-x: auto;
   font-family: var(--vscode-editor-font-family);
   font-size: var(--vscode-editor-font-size);

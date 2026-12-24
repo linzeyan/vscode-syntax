@@ -45,6 +45,7 @@ function inline(previewUrl: string, filename: string) {
     },
   );
   const zoomStyle = `zoom: ${config().get<number>("zoomLevel") || 100}%`;
+  panel.onDidDispose(() => load().closed(filename));
   panel.webview.html = `
 			<!DOCTYPE html>
 			<html>
@@ -178,8 +179,11 @@ async function previewFromUrl(context: vscode.ExtensionContext) {
 class SwaggerFiles implements vscode.TreeDataProvider<vscode.TreeItem> {
   private changed = new vscode.EventEmitter<void>();
   readonly onDidChangeTreeData = this.changed.event;
+  /** Which files are specs, read again only when they change on disk. */
+  private specs = new Map<string, Promise<boolean>>();
 
-  refresh() {
+  refresh(file: vscode.Uri) {
+    this.specs.delete(file.fsPath);
     this.changed.fire();
   }
 
@@ -195,7 +199,9 @@ class SwaggerFiles implements vscode.TreeDataProvider<vscode.TreeItem> {
     const files = await vscode.workspace.findFiles("**/*.{json,yaml,yml}", "**/node_modules/**");
     const items: vscode.TreeItem[] = [];
     for (const file of files) {
-      if (!await load().isSpec(file.fsPath)) continue;
+      const known = this.specs.get(file.fsPath) ?? load().isSpec(file.fsPath);
+      this.specs.set(file.fsPath, known);
+      if (!await known) continue;
       const item = new vscode.TreeItem(vscode.workspace.asRelativePath(file), vscode.TreeItemCollapsibleState.None);
       item.resourceUri = file;
       item.tooltip = file.fsPath;
@@ -262,6 +268,15 @@ export function registerSwaggerViewer(context: vscode.ExtensionContext) {
   standDown();
   const files = new SwaggerFiles();
   const watcher = vscode.workspace.createFileSystemWatcher("**/*.{json,yaml,yml}");
+  // Bundling a large spec takes longer than the gap between two keystrokes.
+  let typing: NodeJS.Timeout | undefined;
+  const updateSoon = (document: vscode.TextDocument) => {
+    clearTimeout(typing);
+    typing = setTimeout(() => {
+      const content = server?.parse(document.getText(), document.languageId);
+      if (content) void server?.update(document.fileName, content);
+    }, 300);
+  };
   context.subscriptions.push(
     vscode.extensions.onDidChange(standDown),
     vscode.commands.registerCommand("poly.swaggerPreview", (uri?: vscode.Uri) => previewFile(context, uri)),
@@ -277,20 +292,24 @@ export function registerSwaggerViewer(context: vscode.ExtensionContext) {
     // preview was opened has a page to send it to.
     vscode.workspace.onDidChangeTextDocument(({ document }) => {
       if (document !== vscode.window.activeTextEditor?.document || !server?.previewed(document.fileName)) return;
-      void server.update(document.fileName, server.parse(document.getText(), document.languageId));
+      updateSoon(document);
     }),
     vscode.window.createTreeView("polySwaggerFiles", { treeDataProvider: files }),
     watcher,
-    watcher.onDidCreate(() => files.refresh()),
-    watcher.onDidDelete(() => files.refresh()),
-    watcher.onDidChange(() => {
-      files.refresh();
+    watcher.onDidCreate((file) => files.refresh(file)),
+    watcher.onDidDelete((file) => files.refresh(file)),
+    watcher.onDidChange((file) => {
+      files.refresh(file);
       const document = vscode.window.activeTextEditor?.document;
       if (!document || !server?.previewed(document.fileName)) return;
-      const content = server.parse(document.getText(), document.languageId);
-      if (content) void server.update(document.fileName, content);
+      updateSoon(document);
     }),
-    { dispose: () => server?.stop() },
+    {
+      dispose: () => {
+        clearTimeout(typing);
+        server?.stop();
+      },
+    },
   );
   contributeSchemas(context);
 }

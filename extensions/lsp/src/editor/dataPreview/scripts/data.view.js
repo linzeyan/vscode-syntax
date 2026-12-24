@@ -25,9 +25,8 @@ window.addEventListener('message', event => {
 			refresh(event.data);
 			break;
 		default: // raw byte array
-			if (!Array.isArray(event.data)) break;
-			// convert byte array to typed data array for loading into data view
-			viewData = Uint8Array.from(event.data);
+			if (!(event.data instanceof Uint8Array)) break;
+			viewData = event.data;
 			logMessage(`data size in bytes: ${viewData.byteLength.toLocaleString()}`);
 			// update data viewer
 			viewer.load(viewData.buffer);

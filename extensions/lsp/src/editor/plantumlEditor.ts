@@ -173,10 +173,9 @@ function limiter(limit: () => number): <T>(task: () => Promise<T>) => Promise<T>
 }
 
 /** One JVM: `input` on stdin, the picture from stdout, stderr as the verdict. */
-function runJava(java: string, args: string[], input: string, procs?: cp.ChildProcess[]): Promise<Buffer> {
+function runJava(java: string, args: string[], input: string, signal?: AbortSignal): Promise<Buffer> {
   return new Promise((resolve, reject) => {
-    const child = cp.spawn(java, args);
-    procs?.push(child);
+    const child = cp.spawn(java, args, { signal });
     const out: Buffer[] = [];
     const err: Buffer[] = [];
     child.stdout.on("data", (chunk: Buffer) => out.push(chunk));
@@ -254,6 +253,7 @@ async function fromServer(server: string, format: string, page: number, text: st
 /** Java, the jar, and the two renderers, shared by every feature below. */
 class Renderer {
   private readonly jars = new Map<string, Promise<string>>();
+  private readonly limit = limiter(() => settings(undefined).get<number>("exportConcurrency", 3));
 
   constructor(private readonly poly: string) {}
 
@@ -327,11 +327,11 @@ class Renderer {
   }
 
   /**
-   * Each page of `one` in `format`, or each page's image map, all started at
-   * once and answered in page order. `procs` collects the JVMs, so that a
-   * newer render can stop an older one.
+   * Each page of `one` in `format`, or each page's image map, asked for at
+   * once and answered in page order. `signal` lets a newer render stop an
+   * older one.
    */
-  pages(one: Diagram, origin: Origin, format: string, map: boolean, procs?: cp.ChildProcess[]): Promise<Buffer>[] {
+  pages(one: Diagram, origin: Origin, format: string, map: boolean, signal?: AbortSignal): Promise<Buffer>[] {
     const pages = [...Array(one.pageCount).keys()];
     if (usesServer(origin.uri)) {
       const server = serverOf(settings(origin.uri).get<string>("server", ""));
@@ -346,7 +346,7 @@ class Renderer {
       const { java: command, run } = await java;
       const args = renderArgs(run, page, map ? "-pipemap" : "-pipe", map ? undefined : format, origin.file);
       try {
-        return await runJava(command, args, one.content, procs);
+        return await this.limit(() => runJava(command, args, one.content, signal));
       } catch (error) {
         const out = error instanceof RenderError ? error.out : undefined;
         throw new RenderError(`Error found in diagram ${one.name}\n${messageOf(error)}`, out);
@@ -354,8 +354,8 @@ class Renderer {
     });
   }
 
-  render(one: Diagram, origin: Origin, format: string, map: boolean, procs?: cp.ChildProcess[]): Promise<Buffer[]> {
-    return Promise.all(this.pages(one, origin, format, map, procs));
+  render(one: Diagram, origin: Origin, format: string, map: boolean, signal?: AbortSignal): Promise<Buffer[]> {
+    return Promise.all(this.pages(one, origin, format, map, signal));
   }
 }
 
@@ -374,7 +374,7 @@ class Preview {
   private images = "";
   private error = "";
   private imageError = "";
-  private procs: cp.ChildProcess[] = [];
+  private rendering = new AbortController();
   /** Which update is the newest; an older one finishing late is dropped. */
   private generation = 0;
   private watching: vscode.Disposable[] = [];
@@ -414,10 +414,9 @@ class Preview {
   }
 
   private update(processing: boolean): void {
-    for (const proc of this.procs) {
-      proc.kill();
-    }
-    const procs: cp.ChildProcess[] = (this.procs = []);
+    this.rendering.abort();
+    this.rendering = new AbortController();
+    const { signal } = this.rendering;
     const generation = ++this.generation;
     const editor = vscode.window.activeTextEditor;
     const one = editor && current(editor);
@@ -432,9 +431,9 @@ class Preview {
     }
     const origin = originOf(editor.document.uri);
     Promise.all([
-      this.renderer.render(one, origin, "svg", false, procs),
+      this.renderer.render(one, origin, "svg", false, signal),
       // A map that fails costs the links, not the picture (jebbs #579).
-      this.renderer.render(one, origin, "svg", true, procs).catch(() => []),
+      this.renderer.render(one, origin, "svg", true, signal).catch(() => []),
     ]).then(
       ([pages, maps]) => {
         if (generation !== this.generation) {
@@ -489,9 +488,7 @@ class Preview {
       this.panel.onDidDispose(() => {
         this.panel = undefined;
         this.generation++;
-        for (const proc of this.procs) {
-          proc.kill();
-        }
+        this.rendering.abort();
         for (const one of this.watching) {
           one.dispose();
         }
@@ -588,7 +585,6 @@ class Fences {
   /** What each fence last showed, so an edit does not flash back to source. */
   private readonly last = new Map<string, string>();
   private readonly pending = new Set<string>();
-  private readonly limit = limiter(() => settings(undefined).get<number>("exportConcurrency", 3));
 
   constructor(private readonly renderer: Renderer) {}
 
@@ -620,7 +616,7 @@ class Fences {
     }
     if (!this.pending.has(key)) {
       this.pending.add(key);
-      void this.limit(() => this.renderer.render(one, origin, png ? "png" : "svg", false)).then(
+      void this.renderer.render(one, origin, png ? "png" : "svg", false).then(
         (pages) =>
           pages
             .map((page) =>
@@ -698,10 +694,13 @@ class Exporter {
         fs.mkdirSync(path.dirname(target), { recursive: true });
         const map = target.slice(0, target.length - path.extname(target).length) + ".cmapx";
         const written: string[] = [];
-        const procs: cp.ChildProcess[] = [];
-        const runs: [Promise<Buffer>[], string][] = [[this.renderer.pages(one, origin, format, false, procs), target]];
+        const running = new AbortController();
+        const runs: [Promise<Buffer>[], string][] = [[
+          this.renderer.pages(one, origin, format, false, running.signal),
+          target,
+        ]];
         if (mapFile) {
-          runs.push([this.renderer.pages(one, origin, format, true, procs), map]);
+          runs.push([this.renderer.pages(one, origin, format, true, running.signal), map]);
         }
         // The picture and its map are separate chains, as in jebbs: a diagram
         // that fails still gets the map PlantUML drew of its error page.
@@ -729,7 +728,7 @@ class Exporter {
         }));
         const failed = failures.find((error) => error !== undefined);
         if (failed === undefined) return written;
-        procs.forEach((proc) => proc.kill());
+        running.abort();
         errors.push(messageOf(failed));
         return [];
       })

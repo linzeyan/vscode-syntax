@@ -25,6 +25,8 @@
 //!
 //! actionlint stays wired in alongside this. See the module doc on `lint`.
 
+use std::collections::{HashMap, HashSet};
+
 use poly_core::diag::{Fix, Issue, Severity};
 use rowan::ast::AstNode;
 use yaml_parser::ast;
@@ -1449,13 +1451,17 @@ fn cycles(text: &str, all: &Node, found: &mut Vec<Issue>) {
         })
         .collect();
 
+    let mut needs: HashMap<&str, &[&str]> = HashMap::new();
+    for (_, name, edges) in &graph {
+        needs.entry(name).or_insert(edges);
+    }
     let mut reported: Vec<&str> = Vec::new();
     for (node, name, _) in &graph {
         if reported.contains(name) {
             continue;
         }
         let mut path = vec![*name];
-        if !closes_loop(&graph, name, name, &mut path) {
+        if !closes_loop(&needs, name, name, &mut path, &mut HashSet::from([*name])) {
             continue;
         }
         reported.extend(path.iter().copied());
@@ -1471,28 +1477,28 @@ fn cycles(text: &str, all: &Node, found: &mut Vec<Issue>) {
 
 /// Depth-first from `current`, looking for a way back to `start`.
 ///
-/// `path` is both the answer and the visited set: a job already on it is a
-/// branch being explored, so revisiting it would loop forever without finding
-/// anything new. That bounds the recursion at the number of jobs.
+/// `path` is the answer, `seen` every job already reached: one that did not
+/// lead back to `start` the first time does not lead there by another way.
 fn closes_loop<'a>(
-    graph: &[(&Node, &'a str, Vec<&'a str>)],
+    needs: &HashMap<&str, &[&'a str]>,
     current: &str,
     start: &str,
     path: &mut Vec<&'a str>,
+    seen: &mut HashSet<&'a str>,
 ) -> bool {
-    let Some((_, _, edges)) = graph.iter().find(|(_, name, _)| *name == current) else {
+    let Some(edges) = needs.get(current) else {
         return false;
     };
-    for edge in edges {
+    for edge in *edges {
         if *edge == start {
             path.push(edge);
             return true;
         }
-        if path.contains(edge) {
+        if !seen.insert(edge) {
             continue;
         }
         path.push(edge);
-        if closes_loop(graph, edge, start, path) {
+        if closes_loop(needs, edge, start, path, seen) {
             return true;
         }
         path.pop();
@@ -2533,6 +2539,25 @@ jobs:
             &workflow("      - run: x\n"),
             "actions-duplicate-key"
         ));
+    }
+
+    /// Forty stages of four jobs, each needing the whole stage before it: an
+    /// ordinary release pipeline, whose jobs have 4^40 ways back to the start.
+    /// The search for a loop walked each of them.
+    #[test]
+    fn regression_fb20261225b_a_long_needs_chain_is_checked() {
+        let mut text = String::from("on: push\njobs:\n");
+        for stage in 0..40 {
+            for job in 0..4 {
+                text += &format!("  s{stage}-j{job}:\n    runs-on: ubuntu-latest\n");
+                if stage > 0 {
+                    let needs: Vec<_> = (0..4).map(|n| format!("s{}-j{n}", stage - 1)).collect();
+                    text += &format!("    needs: [{}]\n", needs.join(", "));
+                }
+                text += "    steps:\n      - run: make\n";
+            }
+        }
+        assert!(codes(&text).is_empty());
     }
 
     /// An id is a key in the `needs` and `steps` contexts, so one outside

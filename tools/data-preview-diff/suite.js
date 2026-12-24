@@ -198,13 +198,15 @@ module.exports.run = async function() {
     posted.push(message);
     return postMessage.call(this, message);
   };
-  const isData = (message) => Array.isArray(message) || message?.command === "refresh";
+  // Upstream posts Arrow's bytes as an array of numbers, poly as a Uint8Array.
+  const isBytes = (message) => Array.isArray(message) || message instanceof Uint8Array;
+  const isData = (message) => isBytes(message) || message?.command === "refresh";
   /** The messages since `from`, keyed by their order, bytes as their size and digest. */
   const messages = (from = 0) =>
     Object.fromEntries(
       posted.slice(from).map((message, index) => [
         index,
-        Array.isArray(message)
+        isBytes(message)
           ? { bytes: message.length, sha: sha(Buffer.from(message)) }
           : JSON.parse(where(JSON.stringify(message))),
       ]),

@@ -11,6 +11,7 @@ import {
 } from "vscode-languageclient/node";
 import { firstCodeLine } from "./anchor";
 import { activate as activateEditor } from "./editor/extension";
+import { restarter } from "./editor/restarter";
 import { toolsEnv } from "./editor/toolsEnv";
 import { mayRun } from "./editor/trust";
 import { commonRoot, useLines } from "./gowork";
@@ -886,6 +887,8 @@ export async function activate(context: vscode.ExtensionContext) {
     },
   );
 
+  const restartDaemon = restarter(client, (err) => logLine(`[daemon] could not restart: ${err}`));
+
   syncSnapshots(context.globalState);
   void keepBlock().catch((err) => logLine(`[settings] could not write the poly block: ${err}`));
   status = vscode.window.createStatusBarItem(
@@ -927,11 +930,11 @@ export async function activate(context: vscode.ExtensionContext) {
       // the findings already on screen: the client drops its diagnostics when
       // it stops, and a daemon started with lint off publishes none.
       if (affects(event, "poly.lintOnSave")) {
-        void client?.restart();
+        restartDaemon();
       }
       if (affects(event, "poly.tools")) {
         server.options.env = { ...process.env, ...toolsEnv() };
-        void client?.restart();
+        restartDaemon();
       }
     }),
     // The workspace's own poly settings were ignored until now (they are
@@ -939,7 +942,7 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.workspace.onDidGrantWorkspaceTrust(() => {
       server.command = resolveServerPath(context);
       server.options.env = { ...process.env, ...toolsEnv() };
-      void client?.restart();
+      restartDaemon();
     }),
     vscode.window.onDidChangeActiveTextEditor(() => {
       refreshStatus();

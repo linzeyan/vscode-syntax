@@ -141,7 +141,7 @@ export class ErrorLensCodeLens implements CodeLensProvider {
 	dispose(): void {
 		this.update();
 
-		setInterval(() => {
+		setTimeout(() => {
 			for (const disposable of this.disposables) {
 				disposable?.dispose();
 			}

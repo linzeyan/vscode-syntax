@@ -32,3 +32,4 @@ own formatting and lint for the same reason. What differs:
 - `utils.ts` recognises no document while `poly.marp.enabled` is off, and `extension.ts` refreshes the preview when it
   changes. Every Marp feature (the preview, diagnostics, completion, export) starts from that one check, so the switch
   reaches all of them without an edit at each.
+- `language/parser.ts` forgets a closed document's debounced parse as well, which kept the document in memory.

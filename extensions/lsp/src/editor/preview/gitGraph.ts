@@ -444,99 +444,141 @@ function labels(commit: GraphCommit, graph: Graph, colour: string): HTMLElement[
   return found;
 }
 
+/** What each row or section was drawn from, so the next graph redraws only what it changes. */
+const drawn = new WeakMap<Element, string>();
+
 function renderRows(): void {
   const graph = state.graph;
-  rows.replaceChildren();
-  if (!graph) return;
+  if (!graph) return rows.replaceChildren();
   const ancestors = ancestorsOfHead(graph);
   const columns = visible();
-  graph.commits.forEach((commit, index) => {
-    const viewModel = state.layout![index];
-    const colour = asCssVariable(getHistoryItemColor(viewModel));
-    const uncommitted = commit.hash === UNCOMMITTED;
-    const row = el("tr", {
-      class: [
-        "commit",
-        uncommitted ? "uncommitted" : "",
-        commit.stash ? "stash-row" : "",
-        state.columns.muteMerges && isMerge(commit) ? "muted" : "",
-        commit.hash === graph.head ? "head" : "",
-      ].filter(Boolean).join(" "),
-      "data-index": String(index),
-      "data-hash": commit.hash,
-      tabindex: "-1",
-      "data-vscode-context": context(
-        uncommitted
-          ? { webviewSection: "uncommitted" }
-          : commit.stash
-          ? { webviewSection: "stash", hash: commit.hash, selector: commit.stash.selector }
-          : {
-            webviewSection: "commit",
-            hash: commit.hash,
-            subject: commit.subject,
-            parents: commit.parents,
-            polyMerge: isMerge(commit),
-            polyRoot: commit.parents.length === 0,
-            polyHead: commit.hash === graph.head,
-            polyAncestor: ancestors.has(commit.hash),
-          },
-      ),
-    });
-    for (const column of columns) {
-      switch (column) {
-        case "graph":
-          // The kind is a class on the cell, as VS Code puts it on the
-          // graph's container: the stylesheet hollows HEAD's circle by it.
-          row.append(el(
-            "td",
-            { class: `graph ${viewModel.kind === "HEAD" ? "current" : viewModel.kind}`, "aria-hidden": "true" },
-            renderSCMHistoryItemGraph(viewModel),
-          ));
-          break;
-        case "description": {
-          const subject = el("span", { class: "subject" });
-          if (uncommitted) {
-            subject.textContent = commit.subject;
-          } else {
-            subject.innerHTML = state.subjects[index] ?? "";
-          }
-          row.append(el("td", { class: "description" }, ...labels(commit, graph, colour), subject));
-          break;
-        }
-        case "date": {
-          const date = new Date(commit.date * 1000);
-          row.append(
-            el(
-              "td",
-              { class: "date", title: `${FULL_DATE.format(date)} (${relative(commit.date)})` },
-              DATE_FORMAT.format(date),
-            ),
-          );
-          break;
-        }
-        case "author":
-          row.append(
-            el(
-              "td",
-              { class: "author", title: uncommitted ? undefined : `${commit.author} <${commit.email}>` },
-              uncommitted ? "*" : commit.author,
-            ),
-          );
-          break;
-        case "commit":
-          row.append(
-            el(
-              "td",
-              { class: "commit-hash", title: uncommitted ? undefined : commit.hash },
-              uncommitted ? "*" : short(commit.hash),
-            ),
-          );
-          break;
-      }
-    }
-    rows.append(row);
-    if (commit.hash === state.open) rows.append(detailsRow(columns.length, viewModel));
+  const keys = graph.commits.map((commit, index) => {
+    const { kind, inputSwimlanes, outputSwimlanes } = state.layout![index];
+    return JSON.stringify([
+      commit,
+      state.subjects[index],
+      kind,
+      inputSwimlanes,
+      outputSwimlanes,
+      ancestors.has(commit.hash),
+      commit.hash === graph.head,
+      commit.heads.length > 0 && graph.headBranch,
+      state.remotes,
+      columns,
+      state.columns.muteMerges,
+    ]);
   });
+  const wanted = new Set(keys);
+  const kept = new Map<string, HTMLElement>();
+  for (const row of [...rows.children] as HTMLElement[]) {
+    const key = drawn.get(row);
+    if (key !== undefined && wanted.has(key)) kept.set(key, row);
+    else row.remove();
+  }
+  let next = rows.firstElementChild;
+  keys.forEach((key, index) => {
+    const row = kept.get(key) ?? commitRow(index, columns, ancestors);
+    drawn.set(row, key);
+    row.dataset.index = String(index);
+    if (row === next) next = next.nextElementSibling;
+    else rows.insertBefore(row, next);
+  });
+  renderOpen();
+}
+
+function commitRow(index: number, columns: string[], ancestors: Set<string>): HTMLElement {
+  const graph = state.graph!;
+  const commit = graph.commits[index];
+  const viewModel = state.layout![index];
+  const colour = asCssVariable(getHistoryItemColor(viewModel));
+  const uncommitted = commit.hash === UNCOMMITTED;
+  const row = el("tr", {
+    class: [
+      "commit",
+      uncommitted ? "uncommitted" : "",
+      commit.stash ? "stash-row" : "",
+      state.columns.muteMerges && isMerge(commit) ? "muted" : "",
+      commit.hash === graph.head ? "head" : "",
+    ].filter(Boolean).join(" "),
+    "data-hash": commit.hash,
+    tabindex: "-1",
+    "data-vscode-context": context(
+      uncommitted
+        ? { webviewSection: "uncommitted" }
+        : commit.stash
+        ? { webviewSection: "stash", hash: commit.hash, selector: commit.stash.selector }
+        : {
+          webviewSection: "commit",
+          hash: commit.hash,
+          subject: commit.subject,
+          parents: commit.parents,
+          polyMerge: isMerge(commit),
+          polyRoot: commit.parents.length === 0,
+          polyHead: commit.hash === graph.head,
+          polyAncestor: ancestors.has(commit.hash),
+        },
+    ),
+  });
+  for (const column of columns) {
+    switch (column) {
+      case "graph":
+        // The kind is a class on the cell, as VS Code puts it on the
+        // graph's container: the stylesheet hollows HEAD's circle by it.
+        row.append(el(
+          "td",
+          { class: `graph ${viewModel.kind === "HEAD" ? "current" : viewModel.kind}`, "aria-hidden": "true" },
+          renderSCMHistoryItemGraph(viewModel),
+        ));
+        break;
+      case "description": {
+        const subject = el("span", { class: "subject" });
+        if (uncommitted) {
+          subject.textContent = commit.subject;
+        } else {
+          subject.innerHTML = state.subjects[index] ?? "";
+        }
+        row.append(el("td", { class: "description" }, ...labels(commit, graph, colour), subject));
+        break;
+      }
+      case "date": {
+        const date = new Date(commit.date * 1000);
+        row.append(
+          el(
+            "td",
+            { class: "date", title: `${FULL_DATE.format(date)} (${relative(commit.date)})` },
+            DATE_FORMAT.format(date),
+          ),
+        );
+        break;
+      }
+      case "author":
+        row.append(
+          el(
+            "td",
+            { class: "author", title: uncommitted ? undefined : `${commit.author} <${commit.email}>` },
+            uncommitted ? "*" : commit.author,
+          ),
+        );
+        break;
+      case "commit":
+        row.append(
+          el(
+            "td",
+            { class: "commit-hash", title: uncommitted ? undefined : commit.hash },
+            uncommitted ? "*" : short(commit.hash),
+          ),
+        );
+        break;
+    }
+  }
+  return row;
+}
+
+/** The details under the open commit's row, in place of any shown before. */
+function renderOpen(): void {
+  rows.querySelector(".details-row")?.remove();
+  const index = state.open === undefined ? -1 : state.graph!.commits.findIndex((c) => c.hash === state.open);
+  if (index >= 0) rows.children[index].after(detailsRow(visible().length, state.layout![index]));
   markSelection();
 }
 
@@ -843,7 +885,7 @@ function select(hash: string | undefined, compare: boolean): void {
     state.compare = undefined;
   }
   state.details = state.open ? { hash: state.open, loading: true } : undefined;
-  renderRows();
+  renderOpen();
   if (!state.open) return;
   request();
   const row = rows.querySelector<HTMLElement>(`tr.commit[data-hash="${CSS.escape(state.open)}"]`);
@@ -896,6 +938,7 @@ const entryOf = ({ lines: _lines, omitted: _omitted, ...file }: PatchEntry): Fil
  */
 function hunkLines(lines: string[]): HTMLElement {
   const body = el("div", { class: "hunks" });
+  body.style.setProperty("--lines", String(lines.length));
   let before = 0;
   let after = 0;
   for (const line of lines) {
@@ -1144,6 +1187,7 @@ function patchSection(
     ...meta,
   );
   const section = el("section", { class: "patch-commit" }, header);
+  drawn.set(section, JSON.stringify(menu));
   const toggle = () => {
     if (folded.has(key)) folded.delete(key);
     else folded.add(key);
@@ -1162,7 +1206,19 @@ function patchSection(
   return section;
 }
 
-function commitPatches(commit: PatchCommit, subject: string, head: string): HTMLElement {
+// Only HEAD's history is read here, so every commit is one HEAD reaches.
+const commitMenu = (commit: PatchCommit, head: string) => ({
+  webviewSection: "commit",
+  hash: commit.hash,
+  subject: commit.subject,
+  parents: commit.parents,
+  polyMerge: commit.parents.length > 1,
+  polyRoot: commit.parents.length === 0,
+  polyHead: commit.hash === head,
+  polyAncestor: true,
+});
+
+function commitPatches(commit: PatchCommit, subject: string, menu: Record<string, unknown>): HTMLElement {
   const date = new Date(commit.date * 1000);
   const title = el("span", { class: "subject" });
   title.innerHTML = subject;
@@ -1178,17 +1234,7 @@ function commitPatches(commit: PatchCommit, subject: string, head: string): HTML
       ),
       el("code", { class: "selectable", title: commit.hash }, short(commit.hash)),
     ],
-    // Only HEAD's history is read here, so every commit is one HEAD reaches.
-    {
-      webviewSection: "commit",
-      hash: commit.hash,
-      subject: commit.subject,
-      parents: commit.parents,
-      polyMerge: commit.parents.length > 1,
-      polyRoot: commit.parents.length === 0,
-      polyHead: commit.hash === head,
-      polyAncestor: true,
-    },
+    menu,
     commit.files.map((file) => ({ ...file, from: commit.parents[0] ?? "", to: commit.hash })),
   );
 }
@@ -1200,9 +1246,13 @@ function renderChanges(from = 0): void {
   const patches = state.patches;
   morePatches?.disconnect();
   changesFooter.replaceChildren();
+  // A commit's diff never changes, so a refresh draws only the commits new to the list.
+  const kept = new Map<string, Element>();
   if (from === 0) {
+    for (const section of changesList.querySelectorAll(":scope > .patch-commit")) {
+      kept.set(drawn.get(section)!, section);
+    }
     changesList.replaceChildren();
-    viewerBodies.clear();
   }
   if (!patches) {
     changesList.append(el("div", { class: "notice" }, icon("loading"), el("span", {}, "Loading…")));
@@ -1222,7 +1272,14 @@ function renderChanges(from = 0): void {
     ));
   }
   for (let i = from; i < patches.commits.length; i++) {
-    changesList.append(commitPatches(patches.commits[i], patches.subjects[i] ?? "", patches.head));
+    const commit = patches.commits[i];
+    const menu = commitMenu(commit, patches.head);
+    changesList.append(
+      kept.get(JSON.stringify(menu)) ?? commitPatches(commit, patches.subjects[i] ?? "", menu),
+    );
+  }
+  for (const [id, { body }] of viewerBodies) {
+    if (!body.isConnected) viewerBodies.delete(id);
   }
   if (patches.commits.length === 0 && patches.uncommitted.length === 0) {
     changesList.append(el(
@@ -1305,9 +1362,10 @@ function findMatches(): void {
 function showMatches(scroll: boolean): void {
   const { matches, current, query } = state.find;
   const current_ = matches[current];
+  const matched = new Set(matches);
   for (const row of rows.querySelectorAll<HTMLElement>("tr.commit")) {
     const index = Number(row.dataset.index);
-    row.classList.toggle("match", matches.includes(index));
+    row.classList.toggle("match", matched.has(index));
     row.classList.toggle("current-match", index === current_);
   }
   findCount.textContent = !query ? "" : matches.length === 0 ? "No results" : `${current + 1} of ${matches.length}`;
@@ -1769,6 +1827,7 @@ window.addEventListener("message", (event: MessageEvent) => {
     case "diffViewer":
       state.diffViewer = message.viewer as DiffViewer;
       forgetRendered(() => true);
+      changesList.replaceChildren();
       if (state.tab === "changes" && state.patches) renderChanges();
       return;
     case "rendered": {

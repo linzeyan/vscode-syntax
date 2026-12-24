@@ -147,6 +147,9 @@ enum Built {
     Failed(String, Instant),
 }
 
+/// By schema, with the modification time of the file it was built from.
+type Validators = HashMap<String, (Option<SystemTime>, Built)>;
+
 /// How long a schema that failed to load is believed to still be failing.
 ///
 /// Long enough that a dead URL costs `poly check` one timeout rather than one per
@@ -157,39 +160,44 @@ const RETRY_AFTER: Duration = Duration::from_secs(60);
 /// The validator for `schema`, built once per process.
 ///
 /// Building one means fetching the schema and every schema it `$ref`s, and one
-/// run lints many files against few schemas. A local schema is keyed by its
-/// modification time too, so editing it takes effect at the next lint rather
-/// than at the next daemon restart.
+/// run lints many files against few schemas. A local schema is built again once
+/// its modification time moves, so editing it takes effect at the next lint
+/// rather than at the next daemon restart.
 ///
 /// ponytail: one lock for every schema, held while one is built; per-schema
 /// cells if a slow fetch ever holds up files that name a different schema.
 fn validator(schema: &str, fetch: Fetch) -> Result<Arc<Validator>> {
-    static BUILT: OnceLock<Mutex<HashMap<String, Built>>> = OnceLock::new();
-    let key = match local(schema) {
-        Some(path) => {
-            let modified = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
-            format!("{schema}@{:?}", modified.unwrap_or(SystemTime::UNIX_EPOCH))
-        }
-        None => schema.to_string(),
-    };
+    static BUILT: OnceLock<Mutex<Validators>> = OnceLock::new();
+    let modified = local(schema)
+        .and_then(|path| std::fs::metadata(path).ok())
+        .and_then(|file| file.modified().ok());
     let mut built = BUILT
         .get_or_init(Default::default)
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());
-    match built.get(&key) {
-        Some(Built::Ready(validator)) => return Ok(Arc::clone(validator)),
-        Some(Built::Failed(why, at)) if at.elapsed() < RETRY_AFTER => return Err(anyhow!("{why}")),
+    match built.get(schema) {
+        Some((at, _)) if *at != modified => {}
+        Some((_, Built::Ready(validator))) => return Ok(Arc::clone(validator)),
+        Some((_, Built::Failed(why, at))) if at.elapsed() < RETRY_AFTER => {
+            return Err(anyhow!("{why}"))
+        }
         _ => {}
     }
     match build(schema, fetch) {
         Ok(validator) => {
             let validator = Arc::new(validator);
-            built.insert(key, Built::Ready(Arc::clone(&validator)));
+            built.insert(
+                schema.to_string(),
+                (modified, Built::Ready(Arc::clone(&validator))),
+            );
             Ok(validator)
         }
         Err(error) => {
             let why = format!("{error:#}");
-            built.insert(key, Built::Failed(why.clone(), Instant::now()));
+            built.insert(
+                schema.to_string(),
+                (modified, Built::Failed(why.clone(), Instant::now())),
+            );
             Err(anyhow!(why))
         }
     }
