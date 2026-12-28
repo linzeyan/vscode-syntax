@@ -267,17 +267,18 @@ RandomFractalsInc.vscode-data-preview 的替代：資料檔開成可排序、篩
 
 ### 工具箱
 
-[transform](https://github.com/linzeyan/transform) 的工具，類似 DevToys：活動列上的工具箱列出轉換、編碼、產生器三組，
-點一下在編輯器分頁裡開那個工具。分頁裡是 transform 網站的同一套頁面，配色跟著 VSCode 的主題；頁面與它的 wasm
-隨擴充一起出貨，不連網路。設定是 `poly.toolbox.enabled`。
+[transform](https://github.com/linzeyan/transform) 的工具，類似 DevToys：活動列上的工具箱列出轉換、編碼、產生器、檢視四組，
+點一下在編輯器分頁裡開那個工具。分頁裡是 transform 網站的同一套頁面，配色跟著 VSCode 的主題，VSCode 是正體中文時
+頁面也是；頁面與它的 wasm 隨擴充一起出貨，不連網路。設定是 `poly.toolbox.enabled`。
 
 - **工具**：格式轉換（JSON、YAML、TOML、XML、JSON Schema、Go struct、GraphQL、Protobuf、TOON、MsgPack，另有
-  CSV、Parquet、Avro、Arrow 資料檔互轉）、圖片轉換、HTML ↔ Markdown、進位、單位、時間戳、IP；Base 編碼與解碼、
+  CSV、Parquet、Avro、Arrow 資料檔互轉）、圖片轉換（也讀 SVG）、HTML ↔ Markdown、進位、單位、時間戳、IP、文字比對、
+  顏色（各種 CSS 寫法、對比度與深淺色階）、cURL 轉成九種語言的程式碼；Base 編碼與解碼、
   雜湊、URL、JWT、bcrypt／Argon2、加解密、憑證檢視；UUID／ULID、隨機字串、TOTP、Cron 排程、QR Code 產生與讀取、ASCII 藝術字、
-  User-Agent、SQL INSERT。命令面板的 **`Open Toolbox Tool`** 也能挑工具。
+  User-Agent、SQL INSERT；正規表示式測試、JSON Path 查詢。命令面板的 **`Open Toolbox Tool`** 也能挑工具。
 - 同一個工具再點一次會回到已開的分頁。頁面上的下載會跳出存檔對話框；重新載入視窗後，開著的工具分頁會還原。
 - **`Open Selection In Toolbox`**（選取文字後的右鍵選單）：挑一個工具，在旁邊的分頁開啟，選取的文字已經填進去；
-  格式轉換會照文件的語言選好來源格式。格式轉換、HTML ↔ Markdown、URL、ASCII 藝術字的結果旁有
+  格式轉換會照文件的語言選好來源格式。格式轉換、HTML ↔ Markdown、URL、ASCII 藝術字、cURL 轉程式碼的結果旁有
   **Replace Selection**，按下去把結果寫回原本的選取範圍；之後檔案改過的話，會請你重新選取。
 - **`Transform Selection`**（選取文字後的右鍵選單）：把選取範圍就地編碼、解碼、雜湊、URL 編碼或解碼，或把時間戳、
   數字換成另一種寫法；多個游標一次處理。解碼只列出文字真的解得開的編碼；JWT 解開後另開一份 JSON。
@@ -293,8 +294,8 @@ RandomFractalsInc.vscode-data-preview 的替代：資料檔開成可排序、篩
   檔案的語言不在上面時從 quicktype 的 27 種輸出裡挑；VSCode 1.97 以前沒有貼上小工具，只有這兩個命令。
   quicktype 原本的 Paste TypeScript as Code 沒有接過來。
 
-transform 網站上的 Browser Fingerprint 與 Text Diff 不在工具箱裡：前者在這裡量到的是 VSCode 本身，後者 VSCode
-內建的比較已經有了。
+transform 網站上的 Browser Fingerprint 與 HTML / SVG Preview 不在工具箱裡：前者在這裡量到的是 VSCode 本身，後者的
+沙箱在工具箱的分頁裡開不起來。
 
 ### Swagger 預覽
 

@@ -17,8 +17,8 @@
         "icon": "file-media",
         "en": "Image Converter",
         "zh": "圖片轉換",
-        "enHint": "JPG, PNG, WebP and AVIF, keeping transparency",
-        "zhHint": "JPG、PNG、WebP、AVIF 互轉，保留透明"
+        "enHint": "JPG, PNG, WebP and AVIF, and from SVG, keeping transparency",
+        "zhHint": "JPG、PNG、WebP、AVIF 互轉，也讀 SVG，保留透明"
       },
       {
         "id": "converter-html-md",
@@ -70,6 +70,24 @@
         "zh": "文字比對",
         "enHint": "Two texts side by side, the changed words marked",
         "zhHint": "兩段文字並排比對，標出改動的字詞",
+        "input": true
+      },
+      {
+        "id": "converter-color",
+        "icon": "symbol-color",
+        "en": "Colour",
+        "zh": "顏色",
+        "enHint": "HEX, rgb(), hsl(), oklch(), color() and the rest, with contrast and shades",
+        "zhHint": "HEX、rgb()、hsl()、oklch()、color() 等寫法，還有對比度和深淺色階",
+        "input": true
+      },
+      {
+        "id": "converter-curl",
+        "icon": "terminal",
+        "en": "cURL to Code",
+        "zh": "cURL 轉程式碼",
+        "enHint": "A curl command as code in JavaScript, Python, Go and six more",
+        "zhHint": "把 curl 指令寫成 JavaScript、Python、Go 等九種語言的程式碼",
         "input": true
       }
     ]
@@ -136,8 +154,8 @@
         "icon": "lock",
         "en": "Encrypt / Decrypt",
         "zh": "加密／解密",
-        "enHint": "AES-GCM and (X)ChaCha20, text or files",
-        "zhHint": "AES-GCM 與 (X)ChaCha20，文字或檔案"
+        "enHint": "With a key, a password or a key pair: AES-GCM, ChaCha20, Ascon or age",
+        "zhHint": "用金鑰、密碼或金鑰對：AES-GCM、ChaCha20、Ascon、age"
       },
       {
         "id": "security-ssl",
@@ -192,8 +210,8 @@
         "icon": "remote",
         "en": "SSH Key",
         "zh": "SSH 金鑰",
-        "enHint": "Ed25519 or RSA key pairs in OpenSSH format",
-        "zhHint": "OpenSSH 格式的 Ed25519 或 RSA 金鑰對"
+        "enHint": "ECDSA P-521, P-384 or RSA 4096 key pairs in OpenSSH format",
+        "zhHint": "OpenSSH 格式的 ECDSA P-521、P-384 或 RSA 4096 金鑰對"
       },
       {
         "id": "generator-qr",
@@ -235,6 +253,30 @@
         "zh": "SQL INSERT",
         "enHint": "INSERT statements from a MySQL schema",
         "zhHint": "依 MySQL schema 產生 INSERT 語句",
+        "input": true
+      }
+    ]
+  },
+  {
+    "en": "Inspectors",
+    "zh": "檢視",
+    "tools": [
+      {
+        "id": "regex",
+        "icon": "regex",
+        "en": "Regex",
+        "zh": "正規表示式",
+        "enHint": "Test a JavaScript regular expression: its matches, groups and replacements",
+        "zhHint": "測試 JavaScript 正規表示式：比對結果、群組與取代",
+        "input": true
+      },
+      {
+        "id": "json-path",
+        "icon": "list-tree",
+        "en": "JSON Path",
+        "zh": "JSON Path",
+        "enHint": "Pick parts out of a JSON document with a path",
+        "zhHint": "用路徑從 JSON 取出需要的部分",
         "input": true
       }
     ]

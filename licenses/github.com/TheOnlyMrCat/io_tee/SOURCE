@@ -1,0 +1,1 @@
+# TheOnlyMrCat/io_tee publishes no license text: none in the io_tee crate, whose README says only "Apache License, Version 2.0" and "MIT license", and none in the repository at 8a7adecebf3429cbc58a0368751d1851dfaf58ed or at HEAD (checked 2026-12-28). Its Cargo.toml declares `license = "MIT OR Apache-2.0"`; no copyright line exists upstream to reproduce.

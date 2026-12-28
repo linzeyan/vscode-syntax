@@ -108,6 +108,8 @@ async function html(webview: vscode.Webview, tool: string): Promise<string> {
     // The wasm is compiled from fetched bytes, which CSP counts as eval.
     `script-src ${webview.cspSource} 'nonce-${nonce}' 'wasm-unsafe-eval'`,
     `connect-src ${webview.cspSource}`,
+    // Regex runs its pattern in a worker, to stop one that never ends.
+    "worker-src blob:",
   ].join("; ");
   // Before transform's module script, which reads the route at start-up and
   // asks for the API itself: a page may acquire it only once, so the one
@@ -119,7 +121,7 @@ async function html(webview: vscode.Webview, tool: string): Promise<string> {
     window.acquireVsCodeApi = () => api;`;
   return (
     template
-      .replace("<html ", "<html class=\"embed\" ")
+      .replace(/<html[^>]*>/, `<html class="embed" lang="${zh() ? "zh-Hant" : "en-US"}">`)
       .replace(
         "<head>",
         `<head>\n<meta http-equiv="Content-Security-Policy" content="${csp}">\n<script nonce="${nonce}">${boot}</script>`,
