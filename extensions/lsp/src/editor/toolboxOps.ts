@@ -152,6 +152,13 @@ export function entries(value: unknown): [string, string][] {
   return pairs.filter((pair): pair is [string, string] => typeof pair[1] === "string");
 }
 
+const PREVIEW = 200;
+
+/** The start of a result, for a list's row: the row shows one line, and VSCode sends every row to the window whole. */
+export function preview(text: string): string {
+  return text.length > PREVIEW ? `${text.slice(0, PREVIEW).replace(/[\uD800-\uDBFF]$/, "")}…` : text;
+}
+
 const ENCODINGS: Record<string, string> = {
   base32_standard: "Base32",
   base32_standard_no_padding: "Base32, no padding",

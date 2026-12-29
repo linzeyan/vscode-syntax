@@ -21,6 +21,7 @@ import {
   labelOf,
   numberBase,
   placeLocally,
+  preview,
   TEXT_FORMATS,
   textFormatOf,
   timestampEntries,
@@ -28,6 +29,21 @@ import {
 
 let engine: typeof import("./transformEngine") | undefined;
 const load = () => engine ??= require(path.join(__dirname, "transformEngine.js")) as typeof import("./transformEngine");
+
+const KEPT_MEMORY = 64 * 1024 * 1024;
+
+/** Drops an engine a large file has grown: wasm memory never shrinks, and this process lives as long as the window. */
+function release() {
+  if (!engine || engine.memory.buffer.byteLength <= KEPT_MEMORY) return;
+  engine = undefined;
+  const file = path.join(__dirname, "transformEngine.js");
+  const loaded = require.cache[file];
+  delete require.cache[file];
+  for (const { children } of Object.values(require.cache).filter((one) => one !== undefined)) {
+    const at = loaded ? children.indexOf(loaded) : -1;
+    if (at >= 0) children.splice(at, 1);
+  }
+}
 
 const zh = () => /^zh-(tw|hant)/.test(vscode.env.language.toLowerCase());
 const say = (en: string, zhText: string) => (zh() ? zhText : en);
@@ -169,7 +185,7 @@ async function transformSelection(operation?: unknown, choice?: unknown) {
         // to the same thing, and two identical rows read as a choice that is not.
         [...new Set(first.map(([, value]) => value))].map((value) => {
           const named = first.filter((pair) => pair[1] === value).map(([name]) => name);
-          return { label: value, description: named.map(labelOf).join(", "), name: named[0] };
+          return { label: preview(value), description: named.map(labelOf).join(", "), name: named[0] };
         }),
         { placeHolder: say("Replace the selection with", "以此取代選取範圍"), matchOnDescription: true },
       ))?.name;
@@ -193,6 +209,8 @@ async function transformSelection(operation?: unknown, choice?: unknown) {
     }
   } catch (error) {
     void vscode.window.showErrorMessage(`Toolbox: ${message(error)}`);
+  } finally {
+    release();
   }
 }
 
@@ -222,6 +240,8 @@ async function convertDocument(target?: unknown) {
     );
   } catch (error) {
     void vscode.window.showErrorMessage(`Toolbox: ${message(error)}`);
+  } finally {
+    release();
   }
 }
 
@@ -272,6 +292,8 @@ async function convertFile(resource?: unknown, target?: unknown) {
   } catch (error) {
     void vscode.window.showErrorMessage(`Toolbox: ${message(error)}`);
     return;
+  } finally {
+    release();
   }
   // Not awaited: the command is done once the file is, whether or not anyone
   // answers the notification.

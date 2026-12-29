@@ -8,6 +8,7 @@ import {
   labelOf,
   numberBase,
   placeLocally,
+  preview,
   textFormatOf,
   timestampEntries,
 } from "./toolboxOps";
@@ -109,4 +110,11 @@ test("a result's name reads as the encoding, digest or format it is", () => {
   assert.equal(labelOf("local_rfc2822"), "local RFC2822");
   assert.equal(labelOf("unix_seconds"), "unix seconds");
   assert.equal(labelOf("hex"), "hex");
+});
+
+test("a list's row carries the start of a long result, not megabytes of it", () => {
+  assert.equal(preview("aGVsbG8="), "aGVsbG8=");
+  assert.equal(preview("x".repeat(200)), "x".repeat(200));
+  assert.equal(preview("x".repeat(5_000_000)), `${"x".repeat(200)}…`);
+  assert.equal(preview(`${"x".repeat(199)}😀 and more`), `${"x".repeat(199)}…`);
 });

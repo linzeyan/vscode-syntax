@@ -17,7 +17,7 @@ import type { Reading, Written } from "./toolboxOps";
 // `require` with a type written here: the glue is generated, ships without
 // its typings, and only exists once tools/transform-assets.js has run.
 const glue = require("../../dist/transform/pkg/wasm_core.js") as {
-  initSync(input: { module: Uint8Array }): unknown;
+  initSync(input: { module: Uint8Array }): { memory: { buffer: ArrayBuffer } };
   encode_content(input: string): unknown;
   decode_content(kind: string, input: string): string;
   hash_content(input: string): unknown;
@@ -36,7 +36,9 @@ const glue = require("../../dist/transform/pkg/wasm_core.js") as {
 // VSCode 1.85-1.89 lacks without a flag; Avro's sync marker then panics.
 globalThis.crypto ??= webcrypto as Crypto;
 
-glue.initSync({ module: readFileSync(path.join(__dirname, "transform", "pkg", "wasm_core_bg.wasm")) });
+export const { memory } = glue.initSync({
+  module: readFileSync(path.join(__dirname, "transform", "pkg", "wasm_core_bg.wasm")),
+});
 
 export const {
   encode_content,
