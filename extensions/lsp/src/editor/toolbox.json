@@ -201,8 +201,8 @@
         "icon": "remote",
         "en": "SSH Key",
         "zh": "SSH 金鑰",
-        "enHint": "ECDSA P-521, P-384 or RSA 4096 key pairs in OpenSSH format",
-        "zhHint": "OpenSSH 格式的 ECDSA P-521、P-384 或 RSA 4096 金鑰對"
+        "enHint": "Post-quantum (PQC) or ECDSA key pairs in OpenSSH format",
+        "zhHint": "OpenSSH 格式的後量子（PQC）或 ECDSA 金鑰對"
       },
       {
         "id": "generator-qr",
