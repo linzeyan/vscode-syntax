@@ -124,7 +124,7 @@
   0.4）同它的，但不從網路載入任何東西。設定在 `poly.dataPreview.*`，名稱同它的。不綁快捷鍵；兩個都裝著時
   poly 的按鈕與選單讓出來。
 - **工具箱**：[transform](https://github.com/linzeyan/transform) 的工具，類似 DevToys。活動列上列出格式轉換、
-  圖片轉換、Base 編碼／解碼、雜湊、URL、JWT、時間戳、進位、UUID、QR Code、正規表示式、JSON Path、顏色、cURL 轉程式碼等三十個
+  圖片轉換、Base 編碼／解碼、雜湊、URL、JWT、時間戳、進位、UUID、QR Code、正規表示式、JSON Path、顏色、cURL 轉程式碼等
   工具，各自開在編輯器分頁，配色與語言跟著 VSCode，不連網路。選取文字的右鍵 `Open Selection In Toolbox` 帶著文字開工具，結果可以寫回原處；
   `Transform Selection` 就地編碼、解碼、雜湊或換寫法；
   `Convert Document To Another Format` 把 JSON、YAML、TOML、XML 等轉成另一種格式；檔案總管的

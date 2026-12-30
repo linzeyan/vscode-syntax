@@ -97,21 +97,12 @@
     "zh": "編碼",
     "tools": [
       {
-        "id": "coder-encode",
+        "id": "coder-base",
         "icon": "file-binary",
-        "en": "Base Encoders",
-        "zh": "Base 編碼",
-        "enHint": "Base16, 32, 64, 85 and 91",
-        "zhHint": "Base16、32、64、85、91",
-        "input": true
-      },
-      {
-        "id": "coder-decode",
-        "icon": "file-binary",
-        "en": "Base Decoders",
-        "zh": "Base 解碼",
-        "enHint": "Any of the Base encodings back to text",
-        "zhHint": "把 Base 編碼還原成文字",
+        "en": "Base Encode/Decode",
+        "zh": "Base 編碼／解碼",
+        "enHint": "Base16, 32, 64, 85 and 91, both ways",
+        "zhHint": "Base16、32、64、85、91 互轉",
         "input": true
       },
       {
@@ -154,8 +145,8 @@
         "icon": "lock",
         "en": "Encrypt / Decrypt",
         "zh": "加密／解密",
-        "enHint": "With a key, a password or a key pair: AES-GCM, ChaCha20, Ascon or age",
-        "zhHint": "用金鑰、密碼或金鑰對：AES-GCM、ChaCha20、Ascon、age"
+        "enHint": "With a key, a password or a post-quantum (PQC) key pair: AES-GCM, ChaCha20, ML-KEM",
+        "zhHint": "用金鑰、密碼或後量子（PQC）金鑰對：AES-GCM、ChaCha20、ML-KEM"
       },
       {
         "id": "security-ssl",

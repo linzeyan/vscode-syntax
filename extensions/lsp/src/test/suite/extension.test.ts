@@ -1161,11 +1161,11 @@ suite("poly-lsp in a real editor", () => {
       vscode.window.tabGroups.all
         .flatMap((group) => group.tabs)
         .filter((tab) => tab.input instanceof vscode.TabInputWebview && tab.input.viewType.endsWith("poly.toolbox"));
-    await vscode.commands.executeCommand("poly.toolbox.open", "coder-encode");
+    await vscode.commands.executeCommand("poly.toolbox.open", "coder-base");
     await eventually("the tool's tab", () => (tabs().length === 1 ? true : undefined));
-    await vscode.commands.executeCommand("poly.toolbox.open", "coder-encode");
+    await vscode.commands.executeCommand("poly.toolbox.open", "coder-base");
     await new Promise((done) => setTimeout(done, 500));
-    assert.deepStrictEqual(tabs().map((tab) => tab.label), ["Base Encoders"]);
+    assert.deepStrictEqual(tabs().map((tab) => tab.label), ["Base Encode/Decode"]);
     await vscode.window.tabGroups.close(tabs());
   });
 
