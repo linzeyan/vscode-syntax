@@ -33,6 +33,7 @@ function repositories(names: string[] = []) {
     git(repo, "config", "user.email", "ada@example.com");
     git(repo, "config", "commit.gpgsign", "false");
     git(repo, "config", "pull.rebase", "false");
+    git(repo, "config", "pull.ff", "true");
   };
   const work = join(at, "work");
   execFileSync("git", ["init", "-q", "-b", "main", work]);
