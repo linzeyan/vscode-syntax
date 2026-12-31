@@ -140,8 +140,8 @@ class Preview {
     const webview = this.panel.webview;
     const values: Record<string, string> = {
       cspSource: webview.cspSource,
-      // Upstream put the file name in as it was, and the page runs inline
-      // handlers: a file named like an <img onerror> ran script in it.
+      // Upstream put the file name in as it was: a file named like an <img>
+      // became one.
       title: escapeHtml(this.fileName),
       scripts: webview.asWebviewUri(vscode.Uri.file(path.join(ROOT, "scripts"))).toString(true),
       styles: webview.asWebviewUri(vscode.Uri.file(path.join(ROOT, "styles"))).toString(true),

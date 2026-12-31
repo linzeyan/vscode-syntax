@@ -40,7 +40,6 @@ function inline(previewUrl: string, filename: string) {
       enableScripts: true,
       retainContextWhenHidden: true,
       localResourceRoots: [],
-      enableCommandUris: true,
       enableFindWidget: true,
     },
   );

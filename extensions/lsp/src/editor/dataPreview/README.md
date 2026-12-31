@@ -17,8 +17,12 @@ The files are kept as upstream wrote them, so that a new release can be diffed i
 own formatting and lint for the same reason. What differs:
 
 - `data.view.html` loads `perspective-viewer.js` from beside itself rather than from unpkg, which upstream's own copy in
-  the VSIX was shadowed by. Nothing is loaded from the network, so the policy no longer allows scripts from `https:`.
+  the VSIX was shadowed by.
+- `data.view.html`'s policy allows no inline script and no `data:` one, and lets the page reach nothing but its own files
+  and Google Fonts, which Perspective's stylesheets import. Its toolbar's handlers are therefore attached in
+  `data.view.js`. `tools/data-preview-check.js` checks both.
 - `data.view.html` has no ko-fi link.
+- `data.view.js` writes the table selector's options as text; upstream put the names in as HTML.
 - `data.view.js` takes Arrow's bytes as a `Uint8Array`; upstream sent them as an array of numbers, which VSCode turns into
   JSON on the way.
 - `data.view.js` drops a message that is not a `Uint8Array` where it expects Arrow's bytes. VSCode's webview host sends the

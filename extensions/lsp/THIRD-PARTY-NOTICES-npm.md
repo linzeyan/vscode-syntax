@@ -274,7 +274,7 @@ publishes none is given its repository's, from the URL shown.
 - cosmiconfig 9.0.2 (MIT) — https://github.com/cosmiconfig/cosmiconfig#readme
 - crc-32 0.3.0 (Apache-2.0) — https://github.com/SheetJS/js-crc32#readme
 - cross-env 7.0.3 (MIT) — https://github.com/kentcdodds/cross-env#readme
-- cross-spawn 7.0.6 (MIT) — https://github.com/moxystudio/node-cross-spawn
+- cross-spawn 7.1.2 (MIT) — https://github.com/moxystudio/node-cross-spawn
 - css-select 5.2.2 (BSD-2-Clause) — https://github.com/fb55/css-select#readme
 - css-what 6.2.2 (BSD-2-Clause) — https://github.com/fb55/css-what#readme
 - cssesc 3.0.0 (MIT) — https://mths.be/cssesc
@@ -342,7 +342,7 @@ publishes none is given its repository's, from the URL shown.
 - dom-serializer 2.0.0 (MIT) — https://github.com/cheeriojs/dom-serializer#readme
 - domelementtype 2.3.0 (BSD-2-Clause) — https://github.com/fb55/domelementtype#readme
 - domhandler 5.0.3 (BSD-2-Clause) — https://github.com/fb55/domhandler#readme
-- dompurify 3.4.17 (MPL-2.0 OR Apache-2.0) — https://github.com/cure53/DOMPurify
+- dompurify 3.5.2 (MPL-2.0 OR Apache-2.0) — https://github.com/cure53/DOMPurify
 - domutils 3.2.2 (BSD-2-Clause) — https://github.com/fb55/domutils#readme
 - dunder-proto 1.0.1 (MIT) — https://github.com/es-shims/dunder-proto#readme
 - ee-first 1.1.1 (MIT) — https://github.com/jonathanong/ee-first#readme
@@ -358,7 +358,7 @@ publishes none is given its repository's, from the URL shown.
 - es-define-property 1.0.1 (MIT) — https://github.com/ljharb/es-define-property#readme
 - es-errors 1.3.0 (MIT) — https://github.com/ljharb/es-errors#readme
 - es-object-atoms 1.1.2 (MIT) — https://github.com/ljharb/es-object-atoms#readme
-- es-toolkit 1.52.0 (MIT) — https://es-toolkit.dev
+- es-toolkit 1.54.0 (MIT) — https://es-toolkit.dev
 - es6-promise-pool 2.5.0 (MIT) — https://github.com/timdp/es6-promise-pool#readme
 - escalade 3.2.0 (MIT) — https://github.com/lukeed/escalade#readme
 - escape-html 1.0.3 (MIT) — https://github.com/component/escape-html#readme
@@ -458,7 +458,7 @@ publishes none is given its repository's, from the URL shown.
 - jquery 4.0.0 (MIT) — https://jquery.com
 - js-base64 3.7.7 (BSD-3-Clause) — https://github.com/dankogai/js-base64#readme
 - js-tokens 4.0.0 (MIT) — https://github.com/lydell/js-tokens#readme
-- js-yaml 4.3.2 (MIT) — https://github.com/nodeca/js-yaml#readme
+- js-yaml 4.3.3 (MIT) — https://github.com/nodeca/js-yaml#readme
 - js-yaml 5.4.2 (MIT) — https://github.com/nodeca/js-yaml#readme
 - json-bignum 0.0.3 (MIT) — https://github.com/datalanche/json-bignum
 - json-parse-even-better-errors 2.3.1 (MIT) — https://github.com/npm/json-parse-even-better-errors#readme
@@ -781,7 +781,7 @@ publishes none is given its repository's, from the URL shown.
 - wrap-ansi 7.0.0 (MIT) — https://github.com/chalk/wrap-ansi#readme
 - wrap-ansi 9.0.2 (MIT) — https://github.com/chalk/wrap-ansi#readme
 - wrappy 1.0.2 (ISC) — https://github.com/npm/wrappy
-- ws 8.21.3 (MIT) — https://github.com/websockets/ws
+- ws 8.23.4 (MIT) — https://github.com/websockets/ws
 - wsl-utils 0.3.1 (MIT) — https://github.com/sindresorhus/wsl-utils#readme
 - xlsx 0.20.3 (Apache-2.0) — https://sheetjs.com/
 - xss 1.0.15 (MIT) — https://github.com/leizongmin/js-xss
@@ -931,7 +931,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @chevrotain/cst-dts-gen 11.0.3, @chevrotain/gast 11.0.3, @chevrotain/regexp-to-ast 11.0.3, @chevrotain/types 11.0.3, @chevrotain/types 11.1.2, @chevrotain/utils 11.0.3, b4a 1.9.0, bare-events 2.9.2, bare-fs 4.8.2, bare-path 3.1.2, bare-stream 2.13.4, bare-url 2.5.4, browser-fs-access 0.29.1, bson 4.7.2, chevrotain 11.0.3, chromium-bidi 14.0.0, dompurify 3.4.17, events-universal 1.0.1, mathjax-full 3.2.2, mj-context-menu 0.6.1, swagger-ui-dist 5.30.3, text-decoder 1.2.7
+### @chevrotain/cst-dts-gen 11.0.3, @chevrotain/gast 11.0.3, @chevrotain/regexp-to-ast 11.0.3, @chevrotain/types 11.0.3, @chevrotain/types 11.1.2, @chevrotain/utils 11.0.3, b4a 1.9.0, bare-events 2.9.2, bare-fs 4.8.2, bare-path 3.1.2, bare-stream 2.13.4, bare-url 2.5.4, browser-fs-access 0.29.1, bson 4.7.2, chevrotain 11.0.3, chromium-bidi 14.0.0, dompurify 3.5.2, events-universal 1.0.1, mathjax-full 3.2.2, mj-context-menu 0.6.1, swagger-ui-dist 5.30.3, text-decoder 1.2.7
 
 From https://github.com/zorkow/context-menu/blob/2156b7db7cac02ca8451deb4ee6075d55b591d37/LICENSE
 
@@ -6476,7 +6476,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### cross-spawn 7.0.6
+### cross-spawn 7.1.2
 
 ```text
 The MIT License (MIT)
@@ -7530,7 +7530,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### dompurify 3.4.17
+### dompurify 3.5.2
 
 ```text
 Mozilla Public License Version 2.0
@@ -8062,7 +8062,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### es-toolkit 1.52.0
+### es-toolkit 1.54.0
 
 ```text
 MIT License
@@ -8088,7 +8088,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### es-toolkit 1.52.0
+### es-toolkit 1.54.0
 
 ```text
 es-toolkit
@@ -10703,7 +10703,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### js-yaml 4.3.2, js-yaml 5.4.2
+### js-yaml 4.3.3, js-yaml 5.4.2
 
 ```text
 (The MIT License)
@@ -17568,7 +17568,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### ws 8.21.3
+### ws 8.23.4
 
 ```text
 Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>

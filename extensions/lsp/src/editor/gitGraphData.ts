@@ -138,7 +138,7 @@ export async function loadGraph(run: Git, view: ViewOptions, max: number, scope 
   ]);
 
   const revisions = view.branches.length > 0
-    ? view.branches
+    ? view.branches.map((name) => name.startsWith("remotes/") ? `refs/${name}` : `refs/heads/${name}`)
     : [
       "--branches",
       ...view.showTags ? ["--tags"] : [],

@@ -82,6 +82,7 @@ function initializeDataView() {
 	dataUrlInput = document.getElementById('data-url-input');
 	saveFileTypeSelector = document.getElementById('save-file-type-selector');
 	viewer = document.getElementsByTagName('perspective-viewer')[0];
+	wireToolbar();
 	try {
 		// request first data update
 		vscode.postMessage({command: 'refresh'});
@@ -110,6 +111,23 @@ function initializeDataView() {
 		console.error(`data.view:vscode:error ${error.message}`);
 	}
 } // end of initializeDataView()
+
+/**
+ * Adds toolbar action handlers.
+ */
+function wireToolbar() {
+	const onClick = (id, action) => document.getElementById(id).addEventListener('click', () => action());
+	onClick('data-preview-button', loadDataPreview);
+	onClick('data-view-log-button', toggleDataViewConsoleDisplay);
+	onClick('view-data-source-button', viewDataSource);
+	onClick('title', loadConfig);
+	onClick('refresh-data-button', reloadData);
+	onClick('open-file-button', openFile);
+	onClick('help-button', loadHelp);
+	tableSelector.addEventListener('change', loadTableData);
+	saveFileTypeSelector.addEventListener('change', saveData);
+	dataUrlInput.addEventListener('keypress', loadDataPreviewForUrl);
+}
 
 /**
  * Updates data stats on view config changes or data load/update.
@@ -286,7 +304,10 @@ function loadTableList(dataTableNames, dataTable) {
 	if (tableNames.length <= 0) {
 		logMessage(`loadTableList(\n tableNames = [${dataTableNames}]\n requestedDataTable = '${dataTable}'\n)`);
 		dataTableNames.forEach(tableName => {
-			tableSelector.innerHTML += `<option value="${tableName}">${tableName}</option>"`;
+			const option = document.createElement('option');
+			option.value = tableName;
+			option.textContent = tableName;
+			tableSelector.appendChild(option);
 			tableNames.push(tableName);
 		});
 		if (tableNames.length > 0) {

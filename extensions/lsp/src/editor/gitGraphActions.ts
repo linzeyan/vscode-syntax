@@ -9,7 +9,7 @@
  *
  * Kept apart from `vscode` so that comparison can load it.
  */
-import type { Git } from "./gitGraphData";
+import { type Git, GitError } from "./gitGraphData";
 import type { Remote } from "./gitGraphProtocol";
 
 export { gitIn } from "./gitGraphData";
@@ -21,6 +21,14 @@ export type PullMode = "merge" | "no-ff" | "squash";
 export type ResetMode = "soft" | "mixed" | "hard";
 export type ForceMode = "" | "force-with-lease" | "force";
 
+/** A remote may name a branch or tag like an option, and git would read it as one. */
+export function named(name: string): string {
+  if (name.startsWith("-")) {
+    throw new GitError(`"${name}" starts with "-", which git would read as an option`);
+  }
+  return name;
+}
+
 /** After a squash, commit what it staged -- if it staged anything -- as Git Graph does. */
 async function commitSquash(run: Git, message: string): Promise<void> {
   const staged = await run(["diff-index", "--cached", "--name-only", "HEAD"]);
@@ -29,29 +37,35 @@ async function commitSquash(run: Git, message: string): Promise<void> {
   }
 }
 
-export const checkoutBranch = (run: Git, branch: string) => run(["checkout", branch]);
+export const checkoutBranch = async (run: Git, branch: string) => await run(["checkout", named(branch)]);
 
-export const checkoutRemoteBranch = (run: Git, remoteBranch: string, local: string) =>
-  run(["checkout", "-b", local, remoteBranch]);
+export const checkoutRemoteBranch = async (run: Git, remoteBranch: string, local: string) =>
+  await run(["checkout", "-b", local, named(remoteBranch)]);
 
 export const checkoutCommit = (run: Git, hash: string) => run(["checkout", hash]);
 
-export const createBranch = (run: Git, name: string, at: string, checkout: boolean) =>
-  run(checkout ? ["checkout", "-b", name, at] : ["branch", name, at]);
+export const createBranch = async (run: Git, name: string, at: string, checkout: boolean) =>
+  await run(checkout ? ["checkout", "-b", name, named(at)] : ["branch", named(name), named(at)]);
 
-export const deleteBranch = (run: Git, name: string, force: boolean) =>
-  run(["branch", "--delete", ...force ? ["--force"] : [], name]);
+export const deleteBranch = async (run: Git, name: string, force: boolean) =>
+  await run(["branch", "--delete", ...force ? ["--force"] : [], named(name)]);
 
-export const renameBranch = (run: Git, from: string, to: string) => run(["branch", "-m", from, to]);
+export const renameBranch = async (run: Git, from: string, to: string) =>
+  await run(["branch", "-m", named(from), named(to)]);
 
 export const deleteRemoteBranch = (run: Git, remote: string, branch: string) =>
-  run(["push", remote, "--delete", branch]);
+  run(["push", remote, "--delete", `refs/heads/${branch}`]);
 
 export const fetchIntoLocalBranch = (run: Git, remote: string, remoteBranch: string, local: string, force: boolean) =>
-  run(["fetch", ...force ? ["-f"] : [], remote, `${remoteBranch}:${local}`]);
+  run(["fetch", ...force ? ["-f"] : [], remote, `refs/heads/${remoteBranch}:refs/heads/${local}`]);
 
 export async function pullBranch(run: Git, remote: string, branch: string, mode: PullMode): Promise<void> {
-  await run(["pull", remote, branch, ...mode === "no-ff" ? ["--no-ff"] : mode === "squash" ? ["--squash"] : []]);
+  await run([
+    "pull",
+    remote,
+    `refs/heads/${branch}`,
+    ...mode === "no-ff" ? ["--no-ff"] : mode === "squash" ? ["--squash"] : [],
+  ]);
   if (mode === "squash") {
     await commitSquash(run, `Merge branch '${remote}/${branch}'`);
   }
@@ -59,15 +73,15 @@ export async function pullBranch(run: Git, remote: string, branch: string, mode:
 
 export async function merge(run: Git, ref: string, kind: MergeKind, mode: MergeMode): Promise<void> {
   const options = { "no-ff": ["--no-ff"], ff: [], squash: ["--squash"], "no-commit": ["--no-ff", "--no-commit"] }[mode];
-  await run(["merge", ref, ...options]);
+  await run(["merge", named(ref), ...options]);
   if (mode === "squash") {
     await commitSquash(run, `Merge ${kind} '${ref}'`);
   }
 }
 
 /** Author dates are reset by default, as Git Graph's dialog has it: the rebased commits are new work. */
-export const rebase = (run: Git, onto: string, ignoreDate = true) =>
-  run(["rebase", onto, ...ignoreDate ? ["--ignore-date"] : []]);
+export const rebase = async (run: Git, onto: string, ignoreDate = true) =>
+  await run(["rebase", named(onto), ...ignoreDate ? ["--ignore-date"] : []]);
 
 /** `parent` is 1-based and only for a merge commit: the side it is taken against. */
 export const cherryPick = (
@@ -93,18 +107,21 @@ export const drop = (run: Git, hash: string) => run(["rebase", "--onto", `${hash
 export const reset = (run: Git, to: string, mode: ResetMode) => run(["reset", `--${mode}`, to]);
 
 /** Annotated when it has a message, lightweight when it has none. */
-export const addTag = (run: Git, name: string, at: string, message: string | undefined) =>
-  run(message === undefined ? ["tag", name, at] : ["tag", "-a", name, "-m", message, at]);
+export const addTag = async (run: Git, name: string, at: string, message: string | undefined) =>
+  await run(
+    message === undefined ? ["tag", named(name), named(at)] : ["tag", "-a", named(name), "-m", message, named(at)],
+  );
 
 /** On the remote first: if that fails, the local tag is still there to try again with. */
 export async function deleteTag(run: Git, name: string, remote?: string): Promise<void> {
+  const local = named(name);
   if (remote) {
-    await run(["push", remote, "--delete", name]);
+    await run(["push", remote, "--delete", `refs/tags/${name}`]);
   }
-  await run(["tag", "-d", name]);
+  await run(["tag", "-d", local]);
 }
 
-export const pushTag = (run: Git, remote: string, name: string) => run(["push", remote, name]);
+export const pushTag = (run: Git, remote: string, name: string) => run(["push", remote, `refs/tags/${name}`]);
 
 export const pushBranch = (
   run: Git,
@@ -115,7 +132,7 @@ export const pushBranch = (
   run([
     "push",
     remote,
-    branch,
+    `refs/heads/${branch}`,
     ...options.setUpstream ? ["--set-upstream"] : [],
     ...options.force ? [`--${options.force}`] : [],
   ]);
@@ -129,8 +146,8 @@ export const fetch = (run: Git, remote: string | undefined, options: { prune: bo
     ...options.pruneTags ? ["--prune-tags"] : [],
   ]);
 
-export const archive = (run: Git, ref: string, file: string, format: "zip" | "tar") =>
-  run(["archive", `--format=${format}`, "-o", file, ref]);
+export const archive = async (run: Git, ref: string, file: string, format: "zip" | "tar") =>
+  await run(["archive", `--format=${format}`, "-o", file, named(ref)]);
 
 export const applyStash = (run: Git, selector: string, reinstateIndex: boolean) =>
   run(["stash", "apply", ...reinstateIndex ? ["--index"] : [], selector]);

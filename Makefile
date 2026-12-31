@@ -34,7 +34,7 @@ export CARGO_PROFILE_RELEASE_LTO CARGO_PROFILE_RELEASE_CODEGEN_UNITS
 .DEFAULT_GOAL := help
 .PHONY: help build test lint notices pins config dogfood smoke e2e gates \
 	version grammars tokdeps grammar-diff grammar-fuzz grammar-corpus grammar-real editor-diff ext-diff mermaid-diff engine-diff \
-	lsp-fmt-diff ref-lens lens-probe toc-fuzz list-fuzz gutter-cache git-embed bump control clean
+	lsp-fmt-diff ref-lens lens-probe toc-fuzz list-fuzz gutter-cache data-preview git-embed bump control clean
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | sort | \
@@ -171,6 +171,13 @@ list-fuzz: build ## List keystrokes against the formatter that has to accept the
 # visible lines".
 gutter-cache: ## The image gutter cache stays the size of what is on screen
 	node tools/gutter-cache-check.js
+
+# Data Preview's page as the extension serves it, in a headless Chrome: Perspective
+# writes column names in as HTML, so only the page's policy keeps a CSV header
+# from running as script. Skips loudly without Chrome (`CHROME=` names one); CI
+# passes `--require`.
+data-preview: ## Data Preview draws every chart and runs nothing a data file says
+	node tools/data-preview-check.js
 
 # Where there is no git, Git History hands its questions to `poly git`. Every
 # view, details pane, comparison and tag it reads, through each, compared on the
@@ -388,7 +395,7 @@ version: build ## Check every version string agrees, binary included
 # grammars, then extensions. CI runs them in parallel and a developer cannot, so
 # this is the serial reading of the same list rather than the same order; what
 # still holds is that a failure here lands on the gate CI would name.
-gates: lint test notices pins config nls smoke dogfood version lens-probe go tf rust deadcode grammars e2e editor ref-lens gutter-cache git-embed toc-fuzz list-fuzz ## Everything above, grouped as CI's jobs are
+gates: lint test notices pins config nls smoke dogfood version lens-probe go tf rust deadcode grammars e2e editor ref-lens gutter-cache data-preview git-embed toc-fuzz list-fuzz ## Everything above, grouped as CI's jobs are
 	@echo "all gates passed"
 
 # make bump VERSION=0.8.0

@@ -1031,7 +1031,11 @@ async function rebaseOnto(ctx: Context, ref: string, label: string): Promise<voi
     },
   ]);
   if (how === "interactive") {
-    terminal(ctx.repo, `Rebase on ${label}`, `${quote(api?.git.path || "git")} rebase --interactive ${quote(ref)}`);
+    terminal(
+      ctx.repo,
+      `Rebase on ${label}`,
+      `${quote(api?.git.path || "git")} rebase --interactive ${quote(act.named(ref))}`,
+    );
   } else if (how) {
     await attempt(ctx.repo, `Rebasing ${branch} on ${label}`, (git) => act.rebase(git, ref, how === "rebase"));
   }

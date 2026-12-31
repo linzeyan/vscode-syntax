@@ -1,6 +1,6 @@
 import * as assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -107,5 +107,20 @@ test("stashes stay out of a narrowed history", async () => {
     assert.equal(whole.commits.some((c) => c.stash), true);
   } finally {
     git("stash", "pop", "-q");
+  }
+});
+
+test("regression_fb20261231c a history narrowed to a branch named like an option only reads it", async () => {
+  // A clone checks out the remote's default branch under the name it has
+  // there, and `git log --output=<file>` writes over the file it names.
+  const name = "--output=docs/x.md";
+  git("update-ref", `refs/heads/${name}`, second);
+  try {
+    const before = readFileSync(join(repo, "docs/x.md"), "utf8");
+    const graph = await loadGraph(run, { ...DEFAULT_VIEW, branches: [name] }, 100);
+    assert.equal(readFileSync(join(repo, "docs/x.md"), "utf8"), before);
+    assert.deepEqual(graph.commits.map((c) => c.hash).filter((hash) => hash !== UNCOMMITTED), [second, first]);
+  } finally {
+    git("update-ref", "-d", `refs/heads/${name}`);
   }
 });

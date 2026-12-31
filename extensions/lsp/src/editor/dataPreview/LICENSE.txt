@@ -7,11 +7,13 @@ https://github.com/RandomFractals/vscode-data-preview
 Copyright 2019 Random Fractals Inc.
 data.view.html and scripts/data.view.js are modified by poly:
   - data.view.html loads perspective-viewer.js from beside itself rather than
-    from unpkg, its content security policy no longer allows scripts from
-    https:, and it has no ko-fi link;
-  - scripts/data.view.js takes Arrow's bytes as a Uint8Array rather than an
-    array of numbers, and ignores any other message there, rather than loading
-    it as an empty Arrow file.
+    from unpkg, its content security policy allows no inline script and no
+    host but its own and Google Fonts, and it has no inline handlers and no
+    ko-fi link;
+  - scripts/data.view.js attaches the toolbar's handlers, writes table names as
+    text, takes Arrow's bytes as a Uint8Array rather than an array of numbers,
+    and ignores any other message there, rather than loading it as an empty
+    Arrow file.
 
 The grid and charts (scripts/perspective.js, scripts/perspective.wasm.worker.js,
 scripts/psp.async.wasm, scripts/perspective-viewer.js,

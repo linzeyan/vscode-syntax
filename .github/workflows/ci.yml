@@ -505,6 +505,11 @@ jobs:
       # esbuild the e2e step installed rather than a window.
       - name: Image gutter cache stays the size of the screen
         run: node tools/gutter-cache-check.js
+      # A browser rather than an editor: the runner's own Chrome, headless, over
+      # the page the e2e step built. `--require`, because a skip here means the
+      # runner image lost its Chrome.
+      - name: Data Preview draws, and runs nothing a data file says
+        run: node tools/data-preview-check.js --require
       # Git History's reads through `poly git` against git's own, for where
       # there is no git. Here for the poly this job built and the esbuild the
       # e2e step installed; the checkout is shallow, so its own history adds
