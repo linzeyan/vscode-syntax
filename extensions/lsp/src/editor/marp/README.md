@@ -32,6 +32,11 @@ own formatting and lint for the same reason. What differs:
 - `utils.ts` recognises no document while `poly.marp.enabled` is off, and `extension.ts` refreshes the preview when it
   changes. Every Marp feature (the preview, diagnostics, completion, export) starts from that one check, so the switch
   reaches all of them without an edit at each.
-- `workspace-proxy-server.ts` answers 403 to a request whose `Host` is not the address it listens on, or whose path,
-  with `.`, `/` and `\` percent-decoded, leaves the workspace folder.
+- `workspace-proxy-server.ts` answers 403 to a request whose `Host` is not the address it listens on, or whose decoded
+  path leaves the workspace folder. It looks files up by the decoded path, and `requestPathOf` encodes the deck's own
+  path for the base URL `commands/export.ts` makes: upstream finds no file with a space or a non-ASCII letter in its
+  path, and none at all on Windows when the folder was opened with an upper-case drive letter.
+- With a base URL, the bundled marp-cli puts the deck into the server's `/` instead of a `data:` page
+  (`tools/marp-cli-page.js` changes that call after bundling). Chrome lets no `data:` page load from this machine. `/`
+  is empty and sandboxed without an origin, so a script in the deck still cannot read what the server serves.
 - `language/parser.ts` forgets a closed document's debounced parse as well, which kept the document in memory.

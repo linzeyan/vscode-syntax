@@ -13,6 +13,8 @@ type Folder = { uri: ReturnType<typeof uri> };
 const files = new Map([
   ["/a/work/slide.png", "inside"],
   ["/a/work/sub/pic.png", "nested"],
+  ["/a/work/圖 pics/綠 色 #1?.png", "named"],
+  ["/a/work/100%25.png", "percent"],
 ]);
 const touched: string[] = [];
 
@@ -36,7 +38,12 @@ const vscode = {
   },
 };
 
-function load(): (folder: Folder) => Promise<Server> {
+type Marp = {
+  createWorkspaceProxyServer: (folder: Folder) => Promise<Server>;
+  requestPathOf: (folder: Folder, uri: { path: string }) => string;
+};
+
+function load(): Marp {
   const bundle = buildSync({
     entryPoints: [join(__dirname, "../../src/editor/marp/src/workspace-proxy-server.ts")],
     bundle: true,
@@ -45,28 +52,36 @@ function load(): (folder: Folder) => Promise<Server> {
     format: "cjs",
     write: false,
   }).outputFiles[0].text;
-  const module = { exports: {} as { createWorkspaceProxyServer: (folder: Folder) => Promise<Server> } };
+  const module = { exports: {} as Marp };
   new Function("require", "module", "exports", bundle)(
     (name: string) => name === "vscode" ? vscode : require(name),
     module,
     module.exports,
   );
-  return module.exports.createWorkspaceProxyServer;
+  return module.exports;
 }
 
+const marp = load();
 let server: Server;
 before(async () => {
-  server = await load()({ uri: uri("/a/work") });
+  server = await marp.createWorkspaceProxyServer({ uri: uri("/a/work") });
 });
 after(() => server.dispose());
 
 /** `path` goes on the wire as written, with no client normalising it first. */
 function get(path: string, host = `127.0.0.1:${server.port}`): Promise<{ status: number; body: string }> {
+  return fetchPage(path, host).then(({ status, body }) => ({ status, body }));
+}
+
+function fetchPage(
+  path: string,
+  host = `127.0.0.1:${server.port}`,
+): Promise<{ status: number; body: string; headers: http.IncomingHttpHeaders }> {
   return new Promise((resolve, reject) => {
     http.get({ host: "127.0.0.1", port: server.port, path, headers: { host } }, (response) => {
       let body = "";
       response.setEncoding("utf8").on("data", (chunk: string) => body += chunk);
-      response.on("end", () => resolve({ status: response.statusCode!, body }));
+      response.on("end", () => resolve({ status: response.statusCode!, body, headers: response.headers }));
     }).on("error", reject);
   });
 }
@@ -76,6 +91,37 @@ test("serves the workspace's own files", async () => {
   assert.deepEqual(await get("/sub/pic.png?v=1"), { status: 200, body: "nested" });
   assert.deepEqual(await get("/sub/../slide.png"), { status: 200, body: "inside" });
   assert.equal((await get("/none.png")).status, 404);
+});
+
+// A deck whose pictures have a space, CJK, `#` or `?` in their path exported without them.
+test("regression_fb20270101b finds a file whose name the browser had to encode", async () => {
+  assert.deepEqual(await get("/" + ["圖 pics", "綠 色 #1?.png"].map(encodeURIComponent).join("/")), {
+    status: 200,
+    body: "named",
+  });
+  // Decoded once: `%2525` is the file named `100%25.png`, not `100%.png`.
+  assert.deepEqual(await get("/100%2525.png"), { status: 200, body: "percent" });
+  assert.equal((await get("/100%.png")).status, 400);
+});
+
+test("regression_fb20270101b asks for the deck by a path the server finds it under", () => {
+  const path = (folder: string, deck: string) => marp.requestPathOf({ uri: uri(folder) }, { path: deck });
+  assert.equal(path("/a/work", "/a/work/one #1/100%?.md"), "/one%20%231/100%25%3F.md");
+  assert.equal(path("/", "/deck.md"), "/deck.md");
+  // Windows: VSCode writes a document's drive letter in lower case, a folder's as it was opened.
+  assert.equal(path("/C:/Users/me/work", "/c:/Users/me/work/sub/deck.md"), "/sub/deck.md");
+});
+
+// Chrome lets only a page from this machine load from this server, and the deck goes into this page.
+// A script in the deck may not read the workspace through it, so the page has no origin of its own.
+test("gives the browser an empty page to put the deck in", async () => {
+  touched.length = 0;
+  const { status, body, headers } = await fetchPage("/");
+  assert.deepEqual({ status, body }, { status: 200, body: "" });
+  assert.match(headers["content-type"]!, /^text\/html/);
+  assert.equal(headers["content-security-policy"], "sandbox allow-scripts");
+  assert.equal(headers["referrer-policy"], "no-referrer");
+  assert.deepEqual(touched, []);
 });
 
 test("refuses a path that leaves the workspace, however it is written", async () => {
@@ -93,6 +139,7 @@ test("refuses a path that leaves the workspace, however it is written", async ()
       "/sub%5c..%5c..%5csecret",
       "/../work2/slide.png",
       "/..%2fwork2%2fslide.png",
+      "/%E5%9C%96%20pics/..%2f..%2fsecret",
     ]
   ) {
     assert.equal((await get(path)).status, 403, path);

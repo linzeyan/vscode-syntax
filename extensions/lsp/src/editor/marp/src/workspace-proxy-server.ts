@@ -9,15 +9,22 @@ export interface WorkspaceProxyServer {
   port: number
 }
 
-const leavesFolder = (root: string, requestUrl: string) => {
-  const requested = requestUrl
-    .split(/[?#]/, 1)[0]
-    .replace(/%2e/gi, '.')
-    .replace(/%2f/gi, '/')
-    .replace(/%5c|\\/gi, '/')
+export const requestPathOf = (workspaceFolder: WorkspaceFolder, uri: Uri) =>
+  path.posix
+    .join('/', uri.path.slice(workspaceFolder.uri.path.length))
+    .split('/')
+    .map(encodeURIComponent)
+    .join('/')
+
+const requestedPath = (requestUrl: string) =>
+  decodeURIComponent(requestUrl.split(/[?#]/, 1)[0])
+
+const leavesFolder = (root: string, requested: string) => {
   const base = path.posix.join(root, '/')
 
-  return !path.posix.join(base, requested, '/').startsWith(base)
+  return !path.posix
+    .join(base, requested.replace(/\\/g, '/'), '/')
+    .startsWith(base)
 }
 
 export const createWorkspaceProxyServer = async (
@@ -28,24 +35,35 @@ export const createWorkspaceProxyServer = async (
   })
 
   const app = express().get('*all', async (req, res) => {
+    const requested = requestedPath(req.url)
+
     if (
       req.headers.host !== `127.0.0.1:${port}` ||
-      leavesFolder(workspaceFolder.uri.path, req.url)
+      leavesFolder(workspaceFolder.uri.path, requested)
     ) {
       console.debug(`[Proxy request]: ${req.url} (403)`)
       res.status(403).send('Forbidden')
       return
     }
 
+    if (requested === '/') {
+      res
+        .header('Content-Security-Policy', 'sandbox allow-scripts')
+        .header('Referrer-Policy', 'no-referrer')
+        .type('html')
+        .send('')
+      return
+    }
+
     const url = new URL(req.url, `http://${req.headers.host}`)
     const vscodeUri = workspaceFolder.uri.with({
       fragment: url.hash,
-      path: Uri.joinPath(workspaceFolder.uri, url.pathname).path,
+      path: Uri.joinPath(workspaceFolder.uri, requested).path,
       query: url.search,
     })
 
     try {
-      const urlExt = path.extname(url.pathname)
+      const urlExt = path.extname(requested)
       if (urlExt) res.type(urlExt)
 
       const fileStat = await workspace.fs.stat(vscodeUri)

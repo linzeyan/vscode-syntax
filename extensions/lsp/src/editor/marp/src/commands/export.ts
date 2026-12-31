@@ -18,6 +18,7 @@ import marpCli, {
 import { marpConfiguration, unlink, hasToString } from '../utils'
 import {
   createWorkspaceProxyServer,
+  requestPathOf,
   WorkspaceProxyServer,
 } from '../workspace-proxy-server'
 
@@ -117,15 +118,10 @@ export const doExport = async (
     if (workspaceFolder) {
       proxyServer = await createWorkspaceProxyServer(workspaceFolder)
 
-      let baseUrlPath = document.uri.path
-      if (baseUrlPath.startsWith(workspaceFolder.uri.path)) {
-        baseUrlPath = baseUrlPath.slice(workspaceFolder.uri.path.length)
-      }
-      if (!baseUrlPath.startsWith('/')) {
-        baseUrlPath = `/${baseUrlPath}`
-      }
-
-      baseUrl = `http://127.0.0.1:${proxyServer.port}${baseUrlPath}`
+      baseUrl = `http://127.0.0.1:${proxyServer.port}${requestPathOf(
+        workspaceFolder,
+        document.uri,
+      )}`
 
       console.debug(
         `Proxy server for the workspace ${workspaceFolder.name} has created (port: ${proxyServer.port} / baseUrl: ${baseUrl})`,
