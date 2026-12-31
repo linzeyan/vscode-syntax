@@ -32,4 +32,6 @@ own formatting and lint for the same reason. What differs:
 - `utils.ts` recognises no document while `poly.marp.enabled` is off, and `extension.ts` refreshes the preview when it
   changes. Every Marp feature (the preview, diagnostics, completion, export) starts from that one check, so the switch
   reaches all of them without an edit at each.
+- `workspace-proxy-server.ts` answers 403 to a request whose `Host` is not the address it listens on, or whose path,
+  with `.`, `/` and `\` percent-decoded, leaves the workspace folder.
 - `language/parser.ts` forgets a closed document's debounced parse as well, which kept the document in memory.

@@ -9,6 +9,17 @@ export interface WorkspaceProxyServer {
   port: number
 }
 
+const leavesFolder = (root: string, requestUrl: string) => {
+  const requested = requestUrl
+    .split(/[?#]/, 1)[0]
+    .replace(/%2e/gi, '.')
+    .replace(/%2f/gi, '/')
+    .replace(/%5c|\\/gi, '/')
+  const base = path.posix.join(root, '/')
+
+  return !path.posix.join(base, requested, '/').startsWith(base)
+}
+
 export const createWorkspaceProxyServer = async (
   workspaceFolder: WorkspaceFolder,
 ): Promise<WorkspaceProxyServer> => {
@@ -17,6 +28,15 @@ export const createWorkspaceProxyServer = async (
   })
 
   const app = express().get('*all', async (req, res) => {
+    if (
+      req.headers.host !== `127.0.0.1:${port}` ||
+      leavesFolder(workspaceFolder.uri.path, req.url)
+    ) {
+      console.debug(`[Proxy request]: ${req.url} (403)`)
+      res.status(403).send('Forbidden')
+      return
+    }
+
     const url = new URL(req.url, `http://${req.headers.host}`)
     const vscodeUri = workspaceFolder.uri.with({
       fragment: url.hash,
