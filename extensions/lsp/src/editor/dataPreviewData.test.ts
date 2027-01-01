@@ -1,11 +1,12 @@
 import { Int32Vector, Table, Utf8Vector } from "apache-arrow";
 import * as avro from "avsc";
 import * as assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { createWriteStream, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
+import { pipeline } from "node:stream/promises";
 import { test } from "node:test";
 import { ParquetSchema, ParquetWriter } from "parquets";
 import * as xlsx from "xlsx";
@@ -162,11 +163,9 @@ test("an Avro file's records are rows, and its schema is written beside it", asy
       { name: "tag", type: { type: "record", name: "Tag", fields: [{ name: "v", type: "string" }] } },
     ],
   };
-  await new Promise((resolve, reject) => {
-    const encoder = avro.createFileEncoder(file, schema).on("finish", resolve).on("error", reject);
-    encoder.write({ id: 1, tag: { v: "x" } });
-    encoder.end();
-  });
+  const encoder = new avro.streams.BlockEncoder(schema);
+  encoder.end({ id: 1, tag: { v: "x" } });
+  await pipeline(encoder, createWriteStream(file));
   const loaded = await getData(file, { ...OPTIONS, createJsonSchema: true });
   assert.deepEqual(loaded.data, [{ id: "1", v: "x" }]);
   assert.equal(JSON.parse(readFileSync(path.join(dir, "rows.schema.json"), "utf8")).name, "Row");
