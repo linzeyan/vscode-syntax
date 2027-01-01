@@ -500,7 +500,12 @@ function exportPdf(
       }
       const launchOptions = {
         executablePath: resolution.path,
-        args: ["--lang=" + vscode.env.language, "--no-sandbox", "--disable-setuid-sandbox"],
+        args: [
+          "--lang=" + vscode.env.language,
+          "--no-sandbox",
+          "--disable-setuid-sandbox",
+          "--disable-features=AutofillAiWalletPrivatePasses",
+        ],
         // Setting Up Chrome Linux Sandbox
         // https://github.com/puppeteer/puppeteer/blob/master/docs/troubleshooting.md#setting-up-chrome-linux-sandbox
       };

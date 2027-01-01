@@ -37,6 +37,10 @@ own formatting and lint for the same reason. What differs:
   path for the base URL `commands/export.ts` makes: upstream finds no file with a space or a non-ASCII letter in its
   path, and none at all on Windows when the folder was opened with an upper-case drive letter.
 - With a base URL, the bundled marp-cli puts the deck into the server's `/` instead of a `data:` page
-  (`tools/marp-cli-page.js` changes that call after bundling). Chrome lets no `data:` page load from this machine. `/`
+  (`tools/marp-cli-patch.js` changes that call after bundling). Chrome lets no `data:` page load from this machine. `/`
   is empty and sandboxed without an origin, so a script in the deck still cannot read what the server serves.
+- The same script has the bundled marp-cli make the profile of Ubuntu's Firefox, a snap, in `~/snap/firefox/common`: a
+  snap does not see `/tmp`, so Firefox did not start. It also removes a browser's profile once the browser is closed;
+  marp-cli left one in the temporary folder for every export. And it turns off the feature that had Chrome and Edge
+  try an empty Windows password for every new profile: ten exports in ten minutes locked the Windows account.
 - `language/parser.ts` forgets a closed document's debounced parse as well, which kept the document in memory.
